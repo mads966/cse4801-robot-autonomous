@@ -1,0 +1,7 @@
+sudo apt update
+sudo apt install ros-jazzy-slam-toolbox
+source /opt/ros/jazzy/setup.bash
+source ./install/setup.bash
+source Scripts/helpers.sh
+python3 Scripts/slam_eval.py --ros-args -p use_sim_time:=true
+

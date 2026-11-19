@@ -1,0 +1,31 @@
+[1.830s] Invoking command in '/home/myname/shared/shared/cse4801-robot-autonomous/build/project1_bringup': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/myname/shared/shared/cse4801-robot-autonomous/build/project1_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/myname/shared/shared/cse4801-robot-autonomous/build/project1_bringup/build --no-deps symlink_data
+[2.147s] running develop
+[2.352s] running egg_info
+[2.353s] creating project1_bringup.egg-info
+[2.382s] writing project1_bringup.egg-info/PKG-INFO
+[2.385s] writing dependency_links to project1_bringup.egg-info/dependency_links.txt
+[2.387s] writing requirements to project1_bringup.egg-info/requires.txt
+[2.388s] writing top-level names to project1_bringup.egg-info/top_level.txt
+[2.391s] writing manifest file 'project1_bringup.egg-info/SOURCES.txt'
+[2.412s] reading manifest file 'project1_bringup.egg-info/SOURCES.txt'
+[2.419s] writing manifest file 'project1_bringup.egg-info/SOURCES.txt'
+[2.450s] running build_ext
+[2.466s] Creating /home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/lib/python3.12/site-packages/project1-bringup.egg-link (link to .)
+[2.472s] 
+[2.473s] Installed /home/myname/shared/shared/cse4801-robot-autonomous/build/project1_bringup
+[2.474s] running symlink_data
+[2.475s] creating /home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/share/ament_index
+[2.476s] creating /home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/share/ament_index/resource_index
+[2.477s] creating /home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/share/ament_index/resource_index/packages
+[2.478s] symbolically linking /home/myname/shared/shared/cse4801-robot-autonomous/build/project1_bringup/resource/project1_bringup -> /home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/share/ament_index/resource_index/packages
+[2.479s] symbolically linking /home/myname/shared/shared/cse4801-robot-autonomous/build/project1_bringup/package.xml -> /home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/share/project1_bringup
+[2.480s] creating /home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/share/project1_bringup/urdf
+[2.481s] symbolically linking /home/myname/shared/shared/cse4801-robot-autonomous/build/project1_bringup/urdf/robot.urdf.xacro -> /home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/share/project1_bringup/urdf
+[2.482s] creating /home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/share/project1_bringup/worlds
+[2.483s] symbolically linking /home/myname/shared/shared/cse4801-robot-autonomous/build/project1_bringup/worlds/room.sdf -> /home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/share/project1_bringup/worlds
+[2.484s] creating /home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/share/project1_bringup/config
+[2.486s] symbolically linking /home/myname/shared/shared/cse4801-robot-autonomous/build/project1_bringup/config/bridge.yaml -> /home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/share/project1_bringup/config
+[2.487s] symbolically linking /home/myname/shared/shared/cse4801-robot-autonomous/build/project1_bringup/config/robot.rviz -> /home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/share/project1_bringup/config
+[2.488s] creating /home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/share/project1_bringup/launch
+[2.489s] symbolically linking /home/myname/shared/shared/cse4801-robot-autonomous/build/project1_bringup/launch/sim.launch.py -> /home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/share/project1_bringup/launch
+[2.530s] Invoked command in '/home/myname/shared/shared/cse4801-robot-autonomous/build/project1_bringup' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/myname/shared/shared/cse4801-robot-autonomous/build/project1_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/myname/shared/shared/cse4801-robot-autonomous/install/project1_bringup/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/myname/shared/shared/cse4801-robot-autonomous/build/project1_bringup/build --no-deps symlink_data

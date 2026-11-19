@@ -1,0 +1,6 @@
+source /opt/ros/jazzy/setup.bash
+source ./install/setup.bash
+source Scripts/helpers.sh
+python3 Scripts/tour.py --ros-args -p use_sim_time:=true
+
+

@@ -1,0 +1,15 @@
+package.xml
+setup.cfg
+setup.py
+config/bridge.yaml
+config/robot.rviz
+launch/sim.launch.py
+project1_bringup.egg-info/PKG-INFO
+project1_bringup.egg-info/SOURCES.txt
+project1_bringup.egg-info/dependency_links.txt
+project1_bringup.egg-info/requires.txt
+project1_bringup.egg-info/top_level.txt
+project1_bringup.egg-info/zip-safe
+resource/project1_bringup
+urdf/robot.urdf.xacro
+worlds/room.sdf
