@@ -1,0 +1,8 @@
+source /opt/ros/jazzy/setup.bash
+source ./install/setup.bash
+source Scripts/helpers.sh
+
+ros2 run nav2_map_server map_saver_cli -f maps/world_map
+ros2 launch nav2_bringup localization_launch.py map:=$(pwd)/maps/world_map.yaml params_file:=nav2.yaml use_sim_time:=True
+
+
