@@ -33,3 +33,95 @@ slam_toolbox optimizer (Ceres) runs, from logs/slam_terminal.txt: t = 136.8 s (j
 
 Plots: img/slam_error.png, img/map.png
 
+## Task 2: AMCL from a wrong initial pose
+
+```
+initial pose sent at sim t = 5.546 s
+truth   x=-0.000 y=-0.000 yaw=-0.0000 rad
+guess   x=+0.500 y=-0.350 yaw=+0.3500 rad
+error   0.610 m, 20.1 deg
+covariance  var_x=var_y=0.25  var_yaw=0.12  (sigma_xy=0.50 m, sigma_yaw=19.8 deg)
+```
+
+Log: logs/amcl_run.csv, 1733 rows over 346.4 s.
+Initial AMCL error (first row): 57.3 cm, 19.2 deg.
+**t_conv = 19.8 s** (first time after which the error stays below 15 cm).
+**Mean error after convergence = 8.2 cm** (max 14.3 cm; mean heading error 1.09 deg).
+
+Plot: img/amcl_error.png; screenshots: img/cloud_start.png, cloud_mid.png, cloud_end.png
+
+## Task 3: goal-to-goal autonomy
+
+| # | goal (x, y, yaw) | status | time [s] | path driven [m] | final position error [cm] | final heading error [deg] |
+|---|---|---|---|---|---|---|
+| 1 | (7.0, 0.0, 90 deg) | SUCCEEDED | 16.4 | 7.13 | 2.5 | 14.2 |
+| 2 | (7.0, 7.0, 180 deg) | SUCCEEDED | 17.0 | 7.14 | 7.8 | 13.9 |
+| 3 | (3.5, 7.0, 180 deg) | SUCCEEDED | 7.2 | 3.24 | 27.4 | 0.3 |
+| 4 | (0.0, 7.0, -90 deg) | SUCCEEDED | 10.9 | 3.92 | 11.0 | 19.6 |
+| 5 | (0.0, 0.0, 0 deg) | SUCCEEDED | 16.5 | 7.03 | 11.5 | 14.8 |
+
+5 of 5 goals reached (status SUCCEEDED; errors measured from /truth).
+
+## Task 4 (optional): replanning and recovery
+
+```
+Part A: replanning around a box that is not on the map
+goal (0.0, 0.0), box 0.4 m at (2.05, -0.27) dropped 8.0 s after the goal
+t_drop = 306.276 s
+t_replan = 306.801 s
+reaction time t_replan - t_drop = 0.525 s
+plan length before = 3.608 m
+plan length after  = 3.867 m
+result: SUCCEEDED
+
+Part B: unreachable goal
+goal (3.5, 3.5) (center of the 4 m x 4 m inner block)
+result: ABORTED after 14.2 s
+final distance robot -> goal: 4.798 m
+number_of_recoveries (action feedback): 15
+behavior tree / server log lines:
+  1795142586.9  [bt_navigator] Goal succeeded
+  1795142587.0  [planner_server] GridBased plugin failed to plan from (0.10, 0.08) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142587.0  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142587.2  [planner_server] GridBased plugin failed to plan from (0.08, 0.08) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142587.2  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142588.3  [planner_server] GridBased plugin failed to plan from (0.09, 0.07) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142588.3  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142589.3  [planner_server] GridBased plugin failed to plan from (0.09, 0.07) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142589.3  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142589.3  [behavior_server] Running spin
+  1795142589.3  [behavior_server] Turning 1.57 for spin behavior.
+  1795142592.8  [behavior_server] spin completed successfully
+  1795142592.8  [planner_server] GridBased plugin failed to plan from (0.09, 0.07) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142592.8  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142593.2  [planner_server] GridBased plugin failed to plan from (0.09, 0.06) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142593.2  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142593.3  [behavior_server] Running wait
+  1795142603.8  [behavior_server] wait completed successfully
+  1795142603.8  [planner_server] GridBased plugin failed to plan from (0.06, 0.08) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142603.8  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142604.2  [planner_server] GridBased plugin failed to plan from (0.06, 0.08) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142604.2  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142604.2  [behavior_server] Running backup
+  1795142608.5  [behavior_server] backup completed successfully
+  1795142608.5  [planner_server] GridBased plugin failed to plan from (-0.03, 0.37) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142608.5  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142609.2  [planner_server] GridBased plugin failed to plan from (-0.03, 0.38) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142609.2  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142610.2  [planner_server] GridBased plugin failed to plan from (-0.02, 0.37) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142610.2  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142611.2  [planner_server] GridBased plugin failed to plan from (-0.02, 0.37) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142611.2  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142611.2  [behavior_server] Running spin
+  1795142611.2  [behavior_server] Turning 1.57 for spin behavior.
+  1795142615.4  [behavior_server] spin completed successfully
+  1795142615.4  [planner_server] GridBased plugin failed to plan from (-0.03, 0.39) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142615.4  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142616.2  [planner_server] GridBased plugin failed to plan from (-0.02, 0.40) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142616.2  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142616.2  [bt_navigator] [navigate_to_pose] [ActionServer] Aborting handle.
+  1795142616.2  [bt_navigator] Goal failed
+```
+
+Plot: img/replan_plans.png
+
