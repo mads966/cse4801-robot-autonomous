@@ -1,5 +1,15 @@
 <?xml version="1.0"?>
-<!-- A small walled room with two obstacles, for Gazebo Harmonic (gz-sim). -->
+<!-- Milestone 2 world "room" (extended from the Milestone 1 room).
+     A 10 m x 10 m hall around a 4 m x 4 m inner block, so the robot can drive a closed loop
+     (3 m wide corridors) and loses sight of its start while it is on the far side of the block.
+     That makes odometry drift accumulate, so the SLAM loop closure is visible.
+     The robot spawns at the world origin, in the south-west corner of the loop, facing +x,
+     so the map frame of slam_toolbox equals the world frame (no spawn offset to subtract).
+       hall:   x, y in [-1.5, 8.5]       inner block: x, y in [1.5, 5.5]
+       corridor center lines: x = 0, x = 7, y = 0, y = 7
+     Three small obstacles sit close to the outer walls, off the corridor center lines, so the
+     loop is not symmetric (AMCL) and the tour along the center lines stays collision free.
+     The world name stays "room": truth_pose.py and the box spawner use /world/room/... -->
 <sdf version="1.10">
   <world name="room">
     <physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size>
@@ -18,35 +28,45 @@
 
     <model name="ground"><static>true</static>
       <link name="link"><collision name="c"><geometry><plane><normal>0 0 1</normal>
-        <size>20 20</size></plane></geometry></collision>
-        <visual name="v"><geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+        <size>30 30</size></plane></geometry></collision>
+        <visual name="v"><geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
           <material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material></visual>
       </link></model>
 
-    <!-- Four perimeter walls forming a 6x6 m room -->
-    <model name="wall_n"><static>true</static><pose>0 3 0.5 0 0 0</pose>
-      <link name="l"><collision name="c"><geometry><box><size>6 0.1 1</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>6 0.1 1</size></box></geometry>
+    <!-- Outer walls: a 10 x 10 m hall, inner faces at x, y = -1.45 and 8.45 -->
+    <model name="wall_s"><static>true</static><pose>3.5 -1.5 0.5 0 0 0</pose>
+      <link name="l"><collision name="c"><geometry><box><size>10.1 0.1 1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>10.1 0.1 1</size></box></geometry>
         <material><diffuse>0.5 0.55 0.6 1</diffuse></material></visual></link></model>
-    <model name="wall_s"><static>true</static><pose>0 -3 0.5 0 0 0</pose>
-      <link name="l"><collision name="c"><geometry><box><size>6 0.1 1</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>6 0.1 1</size></box></geometry>
+    <model name="wall_n"><static>true</static><pose>3.5 8.5 0.5 0 0 0</pose>
+      <link name="l"><collision name="c"><geometry><box><size>10.1 0.1 1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>10.1 0.1 1</size></box></geometry>
         <material><diffuse>0.5 0.55 0.6 1</diffuse></material></visual></link></model>
-    <model name="wall_e"><static>true</static><pose>3 0 0.5 0 0 0</pose>
-      <link name="l"><collision name="c"><geometry><box><size>0.1 6 1</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>0.1 6 1</size></box></geometry>
+    <model name="wall_w"><static>true</static><pose>-1.5 3.5 0.5 0 0 0</pose>
+      <link name="l"><collision name="c"><geometry><box><size>0.1 10.1 1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.1 10.1 1</size></box></geometry>
         <material><diffuse>0.5 0.55 0.6 1</diffuse></material></visual></link></model>
-    <model name="wall_w"><static>true</static><pose>-3 0 0.5 0 0 0</pose>
-      <link name="l"><collision name="c"><geometry><box><size>0.1 6 1</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>0.1 6 1</size></box></geometry>
+    <model name="wall_e"><static>true</static><pose>8.5 3.5 0.5 0 0 0</pose>
+      <link name="l"><collision name="c"><geometry><box><size>0.1 10.1 1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.1 10.1 1</size></box></geometry>
         <material><diffuse>0.5 0.55 0.6 1</diffuse></material></visual></link></model>
 
-    <!-- Two interior obstacles (for avoidance / mapping / planning labs) -->
-    <model name="box1"><static>true</static><pose>1.2 0.8 0.3 0 0 0</pose>
+    <!-- Inner block: the loop goes around it -->
+    <model name="inner_block"><static>true</static><pose>3.5 3.5 0.5 0 0 0</pose>
+      <link name="l"><collision name="c"><geometry><box><size>4 4 1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4 4 1</size></box></geometry>
+        <material><diffuse>0.35 0.4 0.5 1</diffuse></material></visual></link></model>
+
+    <!-- Landmarks near the outer walls (clear of the corridor center lines by >= 0.5 m) -->
+    <model name="box1"><static>true</static><pose>8.0 3.0 0.3 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><box><size>0.5 0.5 0.6</size></box></geometry></collision>
         <visual name="v"><geometry><box><size>0.5 0.5 0.6</size></box></geometry>
         <material><diffuse>0.78 0.35 0.08 1</diffuse></material></visual></link></model>
-    <model name="cyl1"><static>true</static><pose>-1.0 -1.2 0.3 0 0 0</pose>
+    <model name="box2"><static>true</static><pose>-1.0 4.5 0.3 0 0 0</pose>
+      <link name="l"><collision name="c"><geometry><box><size>0.5 0.5 0.6</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.5 0.5 0.6</size></box></geometry>
+        <material><diffuse>0.15 0.55 0.25 1</diffuse></material></visual></link></model>
+    <model name="cyl1"><static>true</static><pose>3.0 8.0 0.3 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><cylinder><radius>0.3</radius><length>0.6</length></cylinder></geometry></collision>
         <visual name="v"><geometry><cylinder><radius>0.3</radius><length>0.6</length></cylinder></geometry>
         <material><diffuse>0.78 0.35 0.08 1</diffuse></material></visual></link></model>

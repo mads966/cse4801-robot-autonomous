@@ -1,0 +1,15 @@
+# Milestone 2 Task 1: slam_toolbox, online asynchronous mapping, with the Lab 19 settings.
+# Every parameter not listed keeps slam_toolbox's default (config/mapper_params_online_async.yaml).
+slam_toolbox:
+  ros__parameters:
+    mode: mapping
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_footprint
+    scan_topic: /scan
+    resolution: 0.05              # map cell [m]
+    max_laser_range: 8.0          # the LiDAR's range
+    map_update_interval: 2.0      # republish /map every 2 s
+    minimum_travel_distance: 0.3  # add a scan to the pose graph after 0.3 m ...
+    minimum_travel_heading: 0.3   # ... or 0.3 rad (17 deg) of turning
+    do_loop_closing: true

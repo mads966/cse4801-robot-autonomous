@@ -1,0 +1,13 @@
+Pose-graph reload check (slam_toolbox localization mode, map_start_pose = [0, 0, 0])
+pose graph file: /ws/project/m2/maps/world_pg.posegraph + .data
+/map received: YES, 200 x 200 cells at 0.050 m, 1280 occupied cells
+map -> base_footprint: (+0.000, -0.010);  /truth: (-0.000, -0.000);  error 1.0 cm
+RESULT: RELOADABLE - the saved pose graph was loaded and the robot localized in it
+[INFO] [localization_slam_toolbox_node-1]: process started with pid [2568]
+[localization_slam_toolbox_node-1] [INFO] [1795142684.271988851] [slam_toolbox]: Configuring
+[localization_slam_toolbox_node-1] [INFO] [1795142684.284743557] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[localization_slam_toolbox_node-1] Load From File /ws/project/m2/maps/world_pg.posegraph 
+[localization_slam_toolbox_node-1] Mapper <- Module
+[localization_slam_toolbox_node-1] Mapper <- m_pSequentialScanMatcher
+[localization_slam_toolbox_node-1] Mapper <- m_pGraph
+[localization_slam_toolbox_node-1] MapperGraph <- Graph; Graph <- m_Edges; Graph <- m_Vertices

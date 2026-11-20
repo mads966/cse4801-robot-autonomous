@@ -1,0 +1,63 @@
+[INFO] [1795142543.432263139] [replan_test]: Part A: goal (+0.00, +0.00); the box drops after 8.0 s
+[INFO] [1795142561.269040692] [replan_test]: >>> TAKE SCREENSHOT img/replan_before.png NOW (plan before the box)
+[INFO] [1795142561.874385811] [replan_test]: box dropped at (+2.05, -0.27), t_drop = 306.28 s  [data: true]
+[INFO] [1795142562.916377682] [replan_test]: >>> REPLAN after 0.53 s (max deviation 0.94 m). TAKE SCREENSHOT img/replan_after.png NOW
+[INFO] [1795142586.948831807] [replan_test]: Part B: unreachable goal (+3.50, +3.50) - this can take a minute or two
+Part A: replanning around a box that is not on the map
+goal (0.0, 0.0), box 0.4 m at (2.05, -0.27) dropped 8.0 s after the goal
+t_drop = 306.276 s
+t_replan = 306.801 s
+reaction time t_replan - t_drop = 0.525 s
+plan length before = 3.608 m
+plan length after  = 3.867 m
+result: SUCCEEDED
+
+Part B: unreachable goal
+goal (3.5, 3.5) (center of the 4 m x 4 m inner block)
+result: ABORTED after 14.2 s
+final distance robot -> goal: 4.798 m
+number_of_recoveries (action feedback): 15
+behavior tree / server log lines:
+  1795142586.9  [bt_navigator] Goal succeeded
+  1795142587.0  [planner_server] GridBased plugin failed to plan from (0.10, 0.08) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142587.0  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142587.2  [planner_server] GridBased plugin failed to plan from (0.08, 0.08) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142587.2  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142588.3  [planner_server] GridBased plugin failed to plan from (0.09, 0.07) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142588.3  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142589.3  [planner_server] GridBased plugin failed to plan from (0.09, 0.07) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142589.3  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142589.3  [behavior_server] Running spin
+  1795142589.3  [behavior_server] Turning 1.57 for spin behavior.
+  1795142592.8  [behavior_server] spin completed successfully
+  1795142592.8  [planner_server] GridBased plugin failed to plan from (0.09, 0.07) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142592.8  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142593.2  [planner_server] GridBased plugin failed to plan from (0.09, 0.06) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142593.2  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142593.3  [behavior_server] Running wait
+  1795142603.8  [behavior_server] wait completed successfully
+  1795142603.8  [planner_server] GridBased plugin failed to plan from (0.06, 0.08) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142603.8  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142604.2  [planner_server] GridBased plugin failed to plan from (0.06, 0.08) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142604.2  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142604.2  [behavior_server] Running backup
+  1795142608.5  [behavior_server] backup completed successfully
+  1795142608.5  [planner_server] GridBased plugin failed to plan from (-0.03, 0.37) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142608.5  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142609.2  [planner_server] GridBased plugin failed to plan from (-0.03, 0.38) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142609.2  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142610.2  [planner_server] GridBased plugin failed to plan from (-0.02, 0.37) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142610.2  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142611.2  [planner_server] GridBased plugin failed to plan from (-0.02, 0.37) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142611.2  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142611.2  [behavior_server] Running spin
+  1795142611.2  [behavior_server] Turning 1.57 for spin behavior.
+  1795142615.4  [behavior_server] spin completed successfully
+  1795142615.4  [planner_server] GridBased plugin failed to plan from (-0.03, 0.39) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142615.4  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142616.2  [planner_server] GridBased plugin failed to plan from (-0.02, 0.40) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+  1795142616.2  [planner_server] [compute_path_to_pose] [ActionServer] Aborting handle.
+  1795142616.2  [bt_navigator] [navigate_to_pose] [ActionServer] Aborting handle.
+  1795142616.2  [bt_navigator] Goal failed
+
+[INFO] [1795142617.207474801] [replan_test]: written /ws/project/m2/logs/replan.txt and replan_plans.csv

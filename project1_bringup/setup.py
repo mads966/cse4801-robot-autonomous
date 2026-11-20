@@ -20,7 +20,16 @@ setup(
     zip_safe=True,
     maintainer='AI Robotics Course',
     maintainer_email='msilaghi@fit.edu',
-    description='Shared diff-drive robot (URDF + Gazebo Harmonic) for the labs and project.',
+    description='CSE4801 project robot (URDF + Gazebo Harmonic), Milestone 2 SLAM / AMCL / Nav2 tools.',
     license='MIT',
-    entry_points={'console_scripts': []},
+    entry_points={'console_scripts': [
+        'truth_pose = project1_bringup.truth_pose:main',
+        'pose_logger = project1_bringup.pose_logger:main',
+        'tour = project1_bringup.tour:main',
+        'set_initial_pose = project1_bringup.set_initial_pose:main',
+        'nav_goals = project1_bringup.nav_goals:main',
+        'replan_test = project1_bringup.replan_test:main',
+        'check_platform = project1_bringup.check_platform:main',
+        'analyze = project1_bringup.analyze:main',
+    ]},
 )

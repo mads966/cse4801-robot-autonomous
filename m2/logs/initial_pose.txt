@@ -1,0 +1,5 @@
+initial pose sent at sim t = 5.546 s
+truth   x=-0.000 y=-0.000 yaw=-0.0000 rad
+guess   x=+0.500 y=-0.350 yaw=+0.3500 rad
+error   0.610 m, 20.1 deg
+covariance  var_x=var_y=0.25  var_yaw=0.12  (sigma_xy=0.50 m, sigma_yaw=19.8 deg)

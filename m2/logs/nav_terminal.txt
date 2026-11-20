@@ -1,0 +1,1022 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-11-20-02-33-06-663711-Crackhome1-1292
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gz-1]: process started with pid [1297]
+[INFO] [robot_state_publisher-2]: process started with pid [1298]
+[INFO] [create-3]: process started with pid [1299]
+[INFO] [parameter_bridge-4]: process started with pid [1300]
+[INFO] [static_transform_publisher-5]: process started with pid [1301]
+[INFO] [parameter_bridge-6]: process started with pid [1302]
+[INFO] [truth_pose-7]: process started with pid [1303]
+[INFO] [rviz2-8]: process started with pid [1304]
+[static_transform_publisher-5] [INFO] [1795141986.852358626] [static_transform_publisher_QoH7c8UFowziYClB]: Spinning until stopped - publishing transform
+[static_transform_publisher-5] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-5] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-5] from 'laser' to 'project1_bot/base_footprint/lidar'
+[robot_state_publisher-2] [INFO] [1795141986.857570443] [robot_state_publisher]: Robot initialized
+[rviz2-8] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[create-3] [INFO] [1795141986.863997697] [ros_gz_sim]: Requesting list of world names.
+[parameter_bridge-6] [INFO] [1795141986.887246524] [truth_bridge]: Creating GZ->ROS Bridge: [/world/room/dynamic_pose/info (gz.msgs.Pose_V) -> /world/room/dynamic_pose/info (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[rviz2-8] [INFO] [1795141987.100601996] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-8] [INFO] [1795141987.100759832] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[gz-1] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[rviz2-8] [INFO] [1795141987.170491145] [rviz2]: Stereo is NOT SUPPORTED
+[create-3] [INFO] [1795141987.565952040] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-3] [INFO] [1795141987.664747455] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-3]: process has finished cleanly [pid 1299]
+[parameter_bridge-4] [INFO] [1795141987.889379456] [ros_gz_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/Twist) -> cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795141987.892794625] [ros_gz_bridge]: Creating GZ->ROS Bridge: [odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795141987.895608261] [ros_gz_bridge]: Creating GZ->ROS Bridge: [scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795141987.897534405] [ros_gz_bridge]: Creating GZ->ROS Bridge: [joint_states (gz.msgs.Model) -> joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795141987.899219297] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795141987.902035653] [ros_gz_bridge]: Creating GZ->ROS Bridge: [clock (gz.msgs.Clock) -> clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[rviz2-8] [INFO] [1795141992.779018621] [rviz]: Message Filter dropping message: frame 'project1_bot/base_footprint/lidar' at time 1.500 for reason 'discarding message because the queue is full'
+[INFO] [component_container_isolated-9]: process started with pid [1673]
+[INFO] [set_initial_pose-10]: process started with pid [1674]
+[INFO] [pose_logger-11]: process started with pid [1677]
+[INFO] [nav_goals-12]: process started with pid [1678]
+[pose_logger-11] [INFO] [1795141993.431175117] [pose_logger]: logging to /ws/project/m2/logs/amcl_run.csv
+[nav_goals-12] [INFO] [1795141993.498134619] [nav_goals]: waiting for Nav2 (navigate_to_pose) ...
+[component_container_isolated-9] [INFO] [1795141993.591160198] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libamcl_core.so
+[component_container_isolated-9] [INFO] [1795141993.634164113] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[component_container_isolated-9] [INFO] [1795141993.634305555] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[component_container_isolated-9] [INFO] [1795141993.680346585] [amcl]: 
+[component_container_isolated-9] 	amcl lifecycle node launched. 
+[component_container_isolated-9] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-9] [INFO] [1795141993.684639582] [amcl]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/amcl' in container '/nav2_container'
+[component_container_isolated-9] [INFO] [1795141993.691247053] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libcontroller_server_core.so
+[component_container_isolated-9] [INFO] [1795141993.705898523] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-9] [INFO] [1795141993.706005970] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-9] [INFO] [1795141993.748477038] [controller_server]: 
+[component_container_isolated-9] 	controller_server lifecycle node launched. 
+[component_container_isolated-9] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-9] [INFO] [1795141993.783356571] [controller_server]: Creating controller server
+[set_initial_pose-10] [INFO] [1795141993.819719702] [set_initial_pose]: waiting for AMCL to become active ...
+[component_container_isolated-9] [INFO] [1795141993.831990734] [local_costmap.local_costmap]: 
+[component_container_isolated-9] 	local_costmap lifecycle node launched. 
+[component_container_isolated-9] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-9] [INFO] [1795141993.839141523] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+[component_container_isolated-9] [INFO] [1795141993.845013669] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libmap_server_core.so
+[component_container_isolated-9] [INFO] [1795141993.863607825] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::CostmapFilterInfoServer>
+[component_container_isolated-9] [INFO] [1795141993.863695837] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapSaver>
+[component_container_isolated-9] [INFO] [1795141993.863703481] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-9] [INFO] [1795141993.863710786] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-9] [INFO] [1795141993.911113720] [map_server]: 
+[component_container_isolated-9] 	map_server lifecycle node launched. 
+[component_container_isolated-9] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-9] [INFO] [1795141993.911208576] [map_server]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'
+[component_container_isolated-9] [INFO] [1795141993.924486652] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+[component_container_isolated-9] [INFO] [1795141993.926432584] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-9] [INFO] [1795141993.926504664] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-9] [INFO] [1795141993.961857692] [lifecycle_manager_localization]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'
+[component_container_isolated-9] [INFO] [1795141993.971479244] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[component_container_isolated-9] [INFO] [1795141993.972212627] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libsmoother_server_core.so
+[component_container_isolated-9] [INFO] [1795141993.978656966] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-9] [INFO] [1795141993.978730982] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-9] [INFO] [1795141993.998664786] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-9] [INFO] [1795141993.998748665] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[component_container_isolated-9] [INFO] [1795141993.999100448] [map_server]: Configuring
+[component_container_isolated-9] [INFO] [1795141993.999231739] [map_io]: Loading yaml file: /ws/project/m2/maps/world_map.yaml
+[component_container_isolated-9] [INFO] [1795141993.999609805] [map_io]: resolution: 0.05
+[component_container_isolated-9] [INFO] [1795141993.999634537] [map_io]: origin[0]: -1.493
+[component_container_isolated-9] [INFO] [1795141993.999649497] [map_io]: origin[1]: -1.5
+[component_container_isolated-9] [INFO] [1795141993.999655683] [map_io]: origin[2]: 0
+[component_container_isolated-9] [INFO] [1795141993.999660714] [map_io]: free_thresh: 0.196
+[component_container_isolated-9] [INFO] [1795141993.999904941] [map_io]: occupied_thresh: 0.65
+[component_container_isolated-9] [INFO] [1795141993.999930967] [map_io]: mode: trinary
+[component_container_isolated-9] [INFO] [1795141993.999938607] [map_io]: negate: 0
+[component_container_isolated-9] [INFO] [1795141994.000466649] [map_io]: Loading image_file: /ws/project/m2/maps/world_map.pgm
+[component_container_isolated-9] [INFO] [1795141994.002823994] [map_io]: Read map /ws/project/m2/maps/world_map.pgm: 200 X 200 map @ 0.05 m/cell
+[component_container_isolated-9] [INFO] [1795141994.023599518] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[component_container_isolated-9] [INFO] [1795141994.023925935] [amcl]: Configuring
+[component_container_isolated-9] [INFO] [1795141994.024116964] [amcl]: initTransforms
+[component_container_isolated-9] [INFO] [1795141994.057888106] [smoother_server]: 
+[component_container_isolated-9] 	smoother_server lifecycle node launched. 
+[component_container_isolated-9] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-9] [INFO] [1795141994.058897789] [amcl]: initPubSub
+[component_container_isolated-9] [INFO] [1795141994.059912462] [smoother_server]: Creating smoother server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+[component_container_isolated-9] [INFO] [1795141994.065940157] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libplanner_server_core.so
+[component_container_isolated-9] [INFO] [1795141994.072472290] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-9] [INFO] [1795141994.072541190] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-9] [INFO] [1795141994.075211028] [amcl]: Subscribed to map topic.
+[component_container_isolated-9] [INFO] [1795141994.096587354] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[component_container_isolated-9] [INFO] [1795141994.096969586] [map_server]: Activating
+[component_container_isolated-9] [INFO] [1795141994.097517000] [map_server]: Creating bond (map_server) to lifecycle manager.
+[component_container_isolated-9] [INFO] [1795141994.097714490] [amcl]: Received a 200 X 200 map @ 0.050 m/pix
+[component_container_isolated-9] [INFO] [1795141994.133563845] [planner_server]: 
+[component_container_isolated-9] 	planner_server lifecycle node launched. 
+[component_container_isolated-9] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-9] [INFO] [1795141994.134909077] [planner_server]: Creating
+[component_container_isolated-9] [INFO] [1795141994.185666591] [global_costmap.global_costmap]: 
+[component_container_isolated-9] 	global_costmap lifecycle node launched. 
+[component_container_isolated-9] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-9] [INFO] [1795141994.186894505] [global_costmap.global_costmap]: Creating Costmap
+[rviz2-8] [INFO] [1795141994.190840396] [rviz2]: Trying to create a map of size 200 x 200 using 1 swatches
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+[component_container_isolated-9] [INFO] [1795141994.199076895] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libroute_server_core.so
+[component_container_isolated-9] [INFO] [1795141994.201110911] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[component_container_isolated-9] [INFO] [1795141994.201196497] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[component_container_isolated-9] [INFO] [1795141994.212149152] [lifecycle_manager_localization]: Server map_server connected with bond.
+[component_container_isolated-9] [INFO] [1795141994.212270081] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[component_container_isolated-9] [INFO] [1795141994.212704897] [amcl]: Activating
+[component_container_isolated-9] [INFO] [1795141994.212785517] [amcl]: Creating bond (amcl) to lifecycle manager.
+[component_container_isolated-9] [INFO] [1795141994.265521990] [route_server]: 
+[component_container_isolated-9] 	route_server lifecycle node launched. 
+[component_container_isolated-9] 	Waiting on external lifecycle transitions to activate
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/route_server' in container '/nav2_container'
+[component_container_isolated-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-9] [INFO] [1795141994.272920396] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libbehavior_server_core.so
+[component_container_isolated-9] [INFO] [1795141994.276284362] [amcl]: createLaserObject
+[component_container_isolated-9] [INFO] [1795141994.278893306] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-9] [INFO] [1795141994.278958782] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[rviz2-8] [ERROR] [1795141994.281505441] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+[rviz2-8] rviz/glsl120/indexed_8bit_image.frag
+[rviz2-8]  GLSL link result : 
+[rviz2-8] active samplers with a different type refer to the same texture image unit
+[component_container_isolated-9] [INFO] [1795141994.326635208] [lifecycle_manager_localization]: Server amcl connected with bond.
+[component_container_isolated-9] [INFO] [1795141994.326702279] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-9] [INFO] [1795141994.326730908] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[component_container_isolated-9] [INFO] [1795141994.339608471] [behavior_server]: 
+[component_container_isolated-9] 	behavior_server lifecycle node launched. 
+[component_container_isolated-9] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+[component_container_isolated-9] [INFO] [1795141994.349534384] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libbt_navigator_core.so
+[component_container_isolated-9] [INFO] [1795141994.363006881] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-9] [INFO] [1795141994.363101764] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-9] [INFO] [1795141994.419354565] [bt_navigator]: 
+[component_container_isolated-9] 	bt_navigator lifecycle node launched. 
+[component_container_isolated-9] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-9] [INFO] [1795141994.423068648] [bt_navigator]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+[component_container_isolated-9] [INFO] [1795141994.428356977] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libwaypoint_follower_core.so
+[component_container_isolated-9] [INFO] [1795141994.443611878] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-9] [INFO] [1795141994.443728334] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-9] [INFO] [1795141994.501237837] [waypoint_follower]: 
+[component_container_isolated-9] 	waypoint_follower lifecycle node launched. 
+[component_container_isolated-9] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-9] [INFO] [1795141994.505837121] [waypoint_follower]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+[component_container_isolated-9] [INFO] [1795141994.511740218] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libvelocity_smoother_core.so
+[component_container_isolated-9] [INFO] [1795141994.519204332] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-9] [INFO] [1795141994.519301693] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-9] [INFO] [1795141994.576677515] [velocity_smoother]: 
+[component_container_isolated-9] 	velocity_smoother lifecycle node launched. 
+[component_container_isolated-9] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+[component_container_isolated-9] [INFO] [1795141994.581277520] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libcollision_monitor_core.so
+[component_container_isolated-9] [INFO] [1795141994.597650596] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container_isolated-9] [INFO] [1795141994.597761308] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container_isolated-9] [INFO] [1795141994.658697061] [collision_monitor]: 
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'
+[component_container_isolated-9] 	collision_monitor lifecycle node launched. 
+[component_container_isolated-9] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-9] [INFO] [1795141994.669288217] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libopennav_docking_core.so
+[component_container_isolated-9] [INFO] [1795141994.683930915] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[component_container_isolated-9] [INFO] [1795141994.684036556] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[component_container_isolated-9] [INFO] [1795141994.757693084] [docking_server]: 
+[component_container_isolated-9] 	docking_server lifecycle node launched. 
+[component_container_isolated-9] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-9] [INFO] [1795141994.757781951] [docking_server]: Creating docking_server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/docking_server' in container '/nav2_container'
+[component_container_isolated-9] [INFO] [1795141994.767575676] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-9] [INFO] [1795141994.767666729] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-9] [INFO] [1795141994.805885763] [lifecycle_manager_navigation]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'
+[component_container_isolated-9] [INFO] [1795141994.820502984] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[component_container_isolated-9] [INFO] [1795141994.830120841] [amcl]: initialPoseReceived
+[set_initial_pose-10] [INFO] [1795141994.830230758] [set_initial_pose]: initial pose #1 sent: (+0.50, -0.35, +20.1 deg); truth (-0.00, -0.00, -0.0 deg)
+[component_container_isolated-9] [WARN] [1795141994.832711380] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 4.147000 but the latest data is at time 4.114000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-9] [INFO] [1795141994.832943267] [amcl]: Setting pose (4.149000): 0.500 -0.350 0.350
+[component_container_isolated-9] [INFO] [1795141994.931791764] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-9] [INFO] [1795141994.932248605] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[component_container_isolated-9] [INFO] [1795141994.932608320] [controller_server]: Configuring controller interface
+[component_container_isolated-9] [INFO] [1795141994.932633305] [controller_server]: getting progress checker plugins..
+[component_container_isolated-9] [INFO] [1795141994.933072719] [controller_server]: getting goal checker plugins..
+[component_container_isolated-9] [INFO] [1795141994.934340291] [controller_server]: Controller frequency set to 20.0000Hz
+[component_container_isolated-9] [INFO] [1795141994.934471208] [local_costmap.local_costmap]: Configuring
+[component_container_isolated-9] [INFO] [1795141994.957295547] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[component_container_isolated-9] [INFO] [1795141994.981490895] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[component_container_isolated-9] [INFO] [1795141995.011967029] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[component_container_isolated-9] [INFO] [1795141995.012036024] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-9] [INFO] [1795141995.016586801] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-9] [INFO] [1795141995.075889840] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[component_container_isolated-9] [INFO] [1795141995.077521466] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[component_container_isolated-9] [INFO] [1795141995.080928198] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[component_container_isolated-9] [INFO] [1795141995.083152435] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[component_container_isolated-9] [INFO] [1795141995.094774896] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[component_container_isolated-9] [INFO] [1795141995.104614514] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[component_container_isolated-9] [INFO] [1795141995.115480980] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[component_container_isolated-9] [INFO] [1795141995.115580751] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[component_container_isolated-9] [INFO] [1795141995.121775915] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on circular cost.
+[component_container_isolated-9] [INFO] [1795141995.123243903] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[component_container_isolated-9] [INFO] [1795141995.125234063] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[component_container_isolated-9] [INFO] [1795141995.125300289] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[component_container_isolated-9] [INFO] [1795141995.126664297] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[component_container_isolated-9] [INFO] [1795141995.126719177] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[component_container_isolated-9] [INFO] [1795141995.131789374] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[component_container_isolated-9] [INFO] [1795141995.131856092] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[component_container_isolated-9] [INFO] [1795141995.134129861] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[component_container_isolated-9] [INFO] [1795141995.141183777] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[component_container_isolated-9] [INFO] [1795141995.141254689] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[component_container_isolated-9] [INFO] [1795141995.144873671] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[component_container_isolated-9] [INFO] [1795141995.144976155] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[component_container_isolated-9] [INFO] [1795141995.155538575] [controller_server]: Optimizer reset
+[component_container_isolated-9] [INFO] [1795141995.170125459] [MPPIController]: Configured MPPI Controller: FollowPath
+[component_container_isolated-9] [INFO] [1795141995.170172588] [controller_server]: Controller Server has FollowPath  controllers available.
+[component_container_isolated-9] [INFO] [1795141995.203526409] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[component_container_isolated-9] [INFO] [1795141995.204061039] [smoother_server]: Configuring smoother server
+[component_container_isolated-9] [INFO] [1795141995.228657917] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[component_container_isolated-9] [INFO] [1795141995.231866469] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[component_container_isolated-9] [INFO] [1795141995.261030713] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[component_container_isolated-9] [INFO] [1795141995.261395704] [planner_server]: Configuring
+[component_container_isolated-9] [INFO] [1795141995.261487275] [global_costmap.global_costmap]: Configuring
+[component_container_isolated-9] [INFO] [1795141995.295658834] [global_costmap.global_costmap]: Using plugin "static_layer"
+[component_container_isolated-9] [INFO] [1795141995.299876388] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[component_container_isolated-9] [INFO] [1795141995.302038278] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[component_container_isolated-9] [INFO] [1795141995.302088648] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[component_container_isolated-9] [INFO] [1795141995.305577405] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[component_container_isolated-9] [INFO] [1795141995.319885864] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[component_container_isolated-9] [INFO] [1795141995.319963040] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-9] [INFO] [1795141995.323130248] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-9] [INFO] [1795141995.381097540] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 200 X 200 at 0.050000 m/pix
+[component_container_isolated-9] [INFO] [1795141995.386734112] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[component_container_isolated-9] [INFO] [1795141995.386892939] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[component_container_isolated-9] [INFO] [1795141995.392739617] [planner_server]: Planner Server has GridBased  planners available.
+[component_container_isolated-9] [INFO] [1795141995.437013297] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[component_container_isolated-9] [INFO] [1795141995.437389821] [route_server]: Configuring
+[component_container_isolated-9] [INFO] [1795141995.510819449] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[component_container_isolated-9] [INFO] [1795141995.510885651] [route_server]: Configuring geojson graph file loader
+[component_container_isolated-9] [INFO] [1795141995.510896743] [route_server]: No graph file provided to load yet.
+[component_container_isolated-9] [INFO] [1795141995.520566348] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[component_container_isolated-9] [INFO] [1795141995.520652803] [route_server]: Configuring distance scorer.
+[component_container_isolated-9] [INFO] [1795141995.523181378] [route_server]: Created edge cost function plugin CostmapScorer of type nav2_route::CostmapScorer
+[component_container_isolated-9] [INFO] [1795141995.523248615] [route_server]: Configuring costmap scorer.
+[component_container_isolated-9] [INFO] [1795141995.532299750] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[component_container_isolated-9] [INFO] [1795141995.532390201] [route_server]: Configuring Adjust speed limit operation.
+[component_container_isolated-9] [INFO] [1795141995.537104135] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[component_container_isolated-9] [INFO] [1795141995.537163233] [route_server]: Configuring Rerouting service operation.
+[component_container_isolated-9] [INFO] [1795141995.541805934] [route_server]: Created route operation CollisionMonitor of type nav2_route::CollisionMonitor
+[component_container_isolated-9] [INFO] [1795141995.542641696] [route_server]: Using costmap topic: local_costmap/costmap_raw instead of server costmap topic: global_costmap/costmap_raw for CollisionMonitor.
+[component_container_isolated-9] [INFO] [1795141995.554656558] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[component_container_isolated-9] [INFO] [1795141995.557379263] [behavior_server]: Configuring
+[component_container_isolated-9] [INFO] [1795141995.566771472] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[component_container_isolated-9] [INFO] [1795141995.572844594] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[component_container_isolated-9] [INFO] [1795141995.578329145] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[component_container_isolated-9] [INFO] [1795141995.586785737] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[component_container_isolated-9] [INFO] [1795141995.595870686] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[component_container_isolated-9] [INFO] [1795141995.610920423] [behavior_server]: Configuring spin
+[component_container_isolated-9] [INFO] [1795141995.635934003] [behavior_server]: Configuring backup
+[component_container_isolated-9] [INFO] [1795141995.658047659] [behavior_server]: Configuring drive_on_heading
+[component_container_isolated-9] [INFO] [1795141995.682618390] [behavior_server]: Configuring assisted_teleop
+[component_container_isolated-9] [INFO] [1795141995.710682916] [behavior_server]: Configuring wait
+[component_container_isolated-9] [INFO] [1795141995.735783889] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[component_container_isolated-9] [INFO] [1795141995.736318653] [velocity_smoother]: Configuring velocity smoother
+[component_container_isolated-9] [INFO] [1795141995.755174191] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[component_container_isolated-9] [INFO] [1795141995.755793165] [collision_monitor]: Configuring
+[component_container_isolated-9] [INFO] [1795141995.796178682] [collision_monitor]: [scan]: Creating Scan
+[component_container_isolated-9] [INFO] [1795141995.809304846] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[component_container_isolated-9] [INFO] [1795141995.811350221] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[component_container_isolated-9] [INFO] [1795141995.815968596] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on /local_costmap/published_footprint topic
+[component_container_isolated-9] [INFO] [1795141995.833064877] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[component_container_isolated-9] [INFO] [1795141995.833608774] [bt_navigator]: Configuring
+[component_container_isolated-9] [INFO] [1795141995.862653552] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[nav_goals-12] [INFO] [1795141996.006766368] [nav_goals]: waiting for AMCL (map -> base_footprint) and /truth ...
+[rviz2-8] [INFO] [1795141996.078321392] [rviz]: Message Filter dropping message: frame 'project1_bot/base_footprint/lidar' at time 4.000 for reason 'discarding message because the queue is full'
+[nav_goals-12] [INFO] [1795141996.267172965] [nav_goals]: >>> TAKE SCREENSHOT img/cloud_start.png NOW (particle cloud at the start). First goal in 15 s.
+[component_container_isolated-9] [INFO] [1795141996.490049875] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[component_container_isolated-9] [INFO] [1795141996.626364874] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[component_container_isolated-9] [INFO] [1795141996.626598635] [waypoint_follower]: Configuring
+[component_container_isolated-9] [INFO] [1795141996.751100129] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[component_container_isolated-9] [INFO] [1795141996.753960167] [lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[component_container_isolated-9] [INFO] [1795141996.754195684] [docking_server]: Configuring docking_server
+[component_container_isolated-9] [INFO] [1795141996.754272237] [docking_server]: Controller frequency set to 50.0000Hz
+[set_initial_pose-10] [INFO] [1795141996.832292653] [set_initial_pose]: map -> odom is available: AMCL has its (wrong) initial pose.
+[set_initial_pose-10] initial pose sent at sim t = 5.546 s
+[set_initial_pose-10] truth   x=-0.000 y=-0.000 yaw=-0.0000 rad
+[set_initial_pose-10] guess   x=+0.500 y=-0.350 yaw=+0.3500 rad
+[set_initial_pose-10] error   0.610 m, 20.1 deg
+[set_initial_pose-10] covariance  var_x=var_y=0.25  var_yaw=0.12  (sigma_xy=0.50 m, sigma_yaw=19.8 deg)
+[set_initial_pose-10] 
+[component_container_isolated-9] [INFO] [1795141996.885358063] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[component_container_isolated-9] [WARN] [1795141996.926773257] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[component_container_isolated-9] [INFO] [1795141996.926896696] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[component_container_isolated-9] [INFO] [1795141996.940505110] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[component_container_isolated-9] [INFO] [1795141996.941232671] [controller_server]: Activating
+[component_container_isolated-9] [INFO] [1795141996.941308535] [local_costmap.local_costmap]: Activating
+[component_container_isolated-9] [INFO] [1795141996.941323138] [local_costmap.local_costmap]: Checking transform
+[component_container_isolated-9] [INFO] [1795141996.941616488] [local_costmap.local_costmap]: start
+[INFO] [set_initial_pose-10]: process has finished cleanly [pid 1674]
+[component_container_isolated-9] [WARN] [1795141997.148948665] [controller_server]: Parameter controller_server.verbose not found
+[component_container_isolated-9] [INFO] [1795141997.153961626] [controller_server]: Optimizer reset
+[component_container_isolated-9] [INFO] [1795141997.155295111] [MPPIController]: Activated MPPI Controller: FollowPath
+[component_container_isolated-9] [INFO] [1795141997.155415445] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[component_container_isolated-9] [INFO] [1795141997.267608276] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[component_container_isolated-9] [INFO] [1795141997.267701882] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[component_container_isolated-9] [INFO] [1795141997.268367845] [smoother_server]: Activating
+[component_container_isolated-9] [INFO] [1795141997.268467421] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[component_container_isolated-9] [INFO] [1795141997.401251677] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[component_container_isolated-9] [INFO] [1795141997.401348144] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[component_container_isolated-9] [INFO] [1795141997.402785505] [planner_server]: Activating
+[component_container_isolated-9] [INFO] [1795141997.402875754] [global_costmap.global_costmap]: Activating
+[component_container_isolated-9] [INFO] [1795141997.402889956] [global_costmap.global_costmap]: Checking transform
+[component_container_isolated-9] [INFO] [1795141997.403141435] [global_costmap.global_costmap]: start
+[nav_goals-12] [INFO] [1795141997.518793374] [nav_goals]: AMCL position error vs truth:  57.3 cm
+[component_container_isolated-9] [INFO] [1795141998.409443171] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[component_container_isolated-9] [INFO] [1795141998.415492371] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[rviz2-8] [INFO] [1795141998.512792248] [rviz2]: Trying to create a map of size 200 x 200 using 1 swatches
+[component_container_isolated-9] [INFO] [1795141998.532652643] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[component_container_isolated-9] [INFO] [1795141998.532784990] [lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[component_container_isolated-9] [INFO] [1795141998.533568092] [route_server]: Activating
+[component_container_isolated-9] [INFO] [1795141998.534047781] [route_server]: Creating bond (route_server) to lifecycle manager.
+[component_container_isolated-9] [INFO] [1795141998.662802623] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[component_container_isolated-9] [INFO] [1795141998.662915891] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[component_container_isolated-9] [INFO] [1795141998.663612532] [behavior_server]: Activating
+[component_container_isolated-9] [INFO] [1795141998.663660132] [behavior_server]: Activating spin
+[component_container_isolated-9] [INFO] [1795141998.663735530] [behavior_server]: Activating backup
+[component_container_isolated-9] [INFO] [1795141998.663761700] [behavior_server]: Activating drive_on_heading
+[component_container_isolated-9] [INFO] [1795141998.663806113] [behavior_server]: Activating assisted_teleop
+[component_container_isolated-9] [INFO] [1795141998.663826053] [behavior_server]: Activating wait
+[component_container_isolated-9] [INFO] [1795141998.663854632] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[component_container_isolated-9] [INFO] [1795141998.781420518] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[component_container_isolated-9] [INFO] [1795141998.781550842] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[component_container_isolated-9] [INFO] [1795141998.784154509] [velocity_smoother]: Activating
+[component_container_isolated-9] [INFO] [1795141998.784383426] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[component_container_isolated-9] [INFO] [1795141998.904890624] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[component_container_isolated-9] [INFO] [1795141998.905006295] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[component_container_isolated-9] [INFO] [1795141998.905599603] [collision_monitor]: Activating
+[component_container_isolated-9] [INFO] [1795141998.906006581] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[component_container_isolated-9] [INFO] [1795141999.028726840] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[component_container_isolated-9] [INFO] [1795141999.028806513] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[component_container_isolated-9] [INFO] [1795141999.029454270] [bt_navigator]: Activating
+[component_container_isolated-9] [INFO] [1795141999.547546656] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[component_container_isolated-9] [INFO] [1795141999.665764641] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[component_container_isolated-9] [INFO] [1795141999.665849806] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[component_container_isolated-9] [INFO] [1795141999.666974828] [waypoint_follower]: Activating
+[component_container_isolated-9] [INFO] [1795141999.667211624] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[component_container_isolated-9] [INFO] [1795141999.787813180] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[component_container_isolated-9] [INFO] [1795141999.787923767] [lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[component_container_isolated-9] [INFO] [1795141999.788667857] [docking_server]: Activating docking_server
+[component_container_isolated-9] [INFO] [1795141999.871047816] [docking_server]: Creating bond (docking_server) to lifecycle manager.
+[component_container_isolated-9] [INFO] [1795142000.024178430] [lifecycle_manager_navigation]: Server docking_server connected with bond.
+[component_container_isolated-9] [INFO] [1795142000.025883737] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-9] [INFO] [1795142000.025912341] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[nav_goals-12] [INFO] [1795142001.024617295] [nav_goals]: AMCL position error vs truth:  57.3 cm
+[nav_goals-12] [INFO] [1795142004.366642039] [nav_goals]: AMCL position error vs truth:  57.3 cm
+[nav_goals-12] [INFO] [1795142007.616137255] [nav_goals]: AMCL position error vs truth:  57.3 cm
+[pose_logger-11] [INFO] [1795142008.981958500] [pose_logger]: 50 rows written
+[nav_goals-12] [INFO] [1795142010.976738568] [nav_goals]: AMCL position error vs truth:  57.3 cm
+[nav_goals-12] [INFO] [1795142011.270299780] [nav_goals]: goal 1/5 (+7.00, +0.00, +90 deg) sent
+[component_container_isolated-9] [INFO] [1795142011.279725993] [bt_navigator]: Begin navigating from current location (0.50, -0.29) to (7.00, 0.00)
+[component_container_isolated-9] [INFO] [1795142011.302310944] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-9] [WARN] [1795142011.302975458] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[component_container_isolated-9] [WARN] [1795142011.303020511] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[parameter_bridge-4] [INFO] [1795142011.393383235] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[rviz2-8] [INFO] [1795142011.535252568] [rviz]: Message Filter dropping message: frame 'project1_bot/base_footprint/lidar' at time 4.300 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-9] [INFO] [1795142012.353493448] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142013.353507532] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142013.630401728] [pose_logger]: map->odom jump at t=15.4 s: 3.3 cm, 1.23 deg (robot at +0.31, -0.05)
+[component_container_isolated-9] [INFO] [1795142014.403437449] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142014.861033188] [nav_goals]: AMCL position error vs truth:  50.9 cm
+[pose_logger-11] [INFO] [1795142014.861140092] [pose_logger]: map->odom jump at t=16.0 s: 7.6 cm, 2.41 deg (robot at +0.59, -0.14)
+[component_container_isolated-9] [INFO] [1795142015.403448347] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142014.893761196] [pose_logger]: map->odom jump at t=16.6 s: 6.4 cm, 2.95 deg (robot at +0.88, -0.23)
+[pose_logger-11] [INFO] [1795142016.067958063] [pose_logger]: map->odom jump at t=17.2 s: 5.6 cm, 3.33 deg (robot at +1.17, -0.32)
+[component_container_isolated-9] [INFO] [1795142016.434618531] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142017.283693748] [pose_logger]: map->odom jump at t=17.8 s: 6.1 cm, 2.38 deg (robot at +1.46, -0.39)
+[component_container_isolated-9] [INFO] [1795142017.484950769] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142017.639062165] [nav_goals]: AMCL position error vs truth:  42.7 cm
+[pose_logger-11] [INFO] [1795142018.337410799] [pose_logger]: map->odom jump at t=18.4 s: 4.0 cm, 1.81 deg (robot at +1.75, -0.44)
+[component_container_isolated-9] [INFO] [1795142018.484649744] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142019.453573061] [pose_logger]: map->odom jump at t=19.0 s: 3.6 cm, 1.73 deg (robot at +2.05, -0.47)
+[component_container_isolated-9] [INFO] [1795142019.536366431] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142020.534932235] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142021.290581999] [nav_goals]: AMCL position error vs truth:  28.9 cm
+[component_container_isolated-9] [INFO] [1795142021.584677561] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142022.585354988] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142023.634837918] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142023.917655919] [pose_logger]: map->odom jump at t=21.4 s: 4.5 cm, 1.01 deg (robot at +3.24, -0.45)
+[component_container_isolated-9] [INFO] [1795142024.635015489] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142024.934430982] [nav_goals]: AMCL position error vs truth:  23.5 cm
+[pose_logger-11] [INFO] [1795142024.934927809] [pose_logger]: map->odom jump at t=22.0 s: 2.6 cm, 0.09 deg (robot at +3.53, -0.42)
+[component_container_isolated-9] [INFO] [1795142025.684676277] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142026.051853001] [pose_logger]: map->odom jump at t=22.6 s: 8.0 cm, 1.43 deg (robot at +3.82, -0.39)
+[pose_logger-11] [INFO] [1795142026.408389118] [pose_logger]: 100 rows written
+[component_container_isolated-9] [INFO] [1795142026.689023520] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142027.112241993] [pose_logger]: map->odom jump at t=23.2 s: 4.5 cm, 0.73 deg (robot at +4.12, -0.36)
+[component_container_isolated-9] [INFO] [1795142027.735452603] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142028.656953412] [nav_goals]: AMCL position error vs truth:  15.8 cm
+[component_container_isolated-9] [INFO] [1795142028.734724519] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142029.549159743] [pose_logger]: map->odom jump at t=24.4 s: 5.7 cm, 0.51 deg (robot at +4.72, -0.33)
+[component_container_isolated-9] [INFO] [1795142029.784650704] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142030.784682510] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142031.114431734] [pose_logger]: map->odom jump at t=25.0 s: 5.3 cm, 0.45 deg (robot at +5.01, -0.33)
+[component_container_isolated-9] [INFO] [1795142031.835239616] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142032.439744982] [pose_logger]: map->odom jump at t=25.6 s: 7.5 cm, 0.67 deg (robot at +5.32, -0.32)
+[component_container_isolated-9] [INFO] [1795142032.834775306] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142033.223424996] [nav_goals]: AMCL position error vs truth:   8.2 cm
+[pose_logger-11] [INFO] [1795142033.648740660] [pose_logger]: map->odom jump at t=26.2 s: 4.7 cm, 0.55 deg (robot at +5.61, -0.31)
+[component_container_isolated-9] [INFO] [1795142033.885809094] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142034.938002932] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [WARN] [1795142035.088972523] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 83.3333 Hz.
+[component_container_isolated-9] [WARN] [1795142035.194301315] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 100.0000 Hz.
+[pose_logger-11] [INFO] [1795142035.446955088] [pose_logger]: map->odom jump at t=26.8 s: 7.6 cm, 0.80 deg (robot at +5.91, -0.30)
+[component_container_isolated-9] [WARN] [1795142035.568460740] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 250.0000 Hz.
+[component_container_isolated-9] [INFO] [1795142035.927533771] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [WARN] [1795142036.002395657] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 58.8235 Hz.
+[component_container_isolated-9] [WARN] [1795142036.237744806] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 71.4286 Hz.
+[component_container_isolated-9] [WARN] [1795142036.365437529] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 83.3333 Hz.
+[component_container_isolated-9] [WARN] [1795142036.432671455] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 500.0000 Hz.
+[component_container_isolated-9] [WARN] [1795142036.484650071] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 250.0000 Hz.
+[component_container_isolated-9] [WARN] [1795142036.550902373] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 27.7778 Hz.
+[component_container_isolated-9] [WARN] [1795142036.602862275] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 500.0000 Hz.
+[component_container_isolated-9] [WARN] [1795142036.668489376] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 31.2500 Hz.
+[component_container_isolated-9] [WARN] [1795142036.721080674] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 71.4286 Hz.
+[component_container_isolated-9] [INFO] [1795142036.971707661] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [WARN] [1795142037.028497267] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 37.0370 Hz.
+[pose_logger-11] [INFO] [1795142037.549564964] [pose_logger]: map->odom jump at t=27.4 s: 8.7 cm, 0.89 deg (robot at +6.20, -0.28)
+[component_container_isolated-9] [INFO] [1795142037.983229226] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142038.485361655] [nav_goals]: AMCL position error vs truth:   4.7 cm
+[pose_logger-11] [INFO] [1795142038.485442393] [pose_logger]: map->odom jump at t=28.0 s: 2.0 cm, 0.14 deg (robot at +6.47, -0.23)
+[component_container_isolated-9] [INFO] [1795142038.979428014] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [WARN] [1795142039.305761914] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 66.6667 Hz.
+[pose_logger-11] [INFO] [1795142039.687026804] [pose_logger]: map->odom jump at t=28.6 s: 3.5 cm, 0.26 deg (robot at +6.70, -0.17)
+[component_container_isolated-9] [INFO] [1795142040.006468761] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142041.056393316] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142041.352619765] [pose_logger]: map->odom jump at t=29.2 s: 3.1 cm, 0.21 deg (robot at +6.88, -0.08)
+[component_container_isolated-9] [INFO] [1795142042.056498471] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142042.320177348] [pose_logger]: map->odom jump at t=29.6 s: 2.9 cm, 0.30 deg (robot at +6.95, -0.03)
+[component_container_isolated-9] [INFO] [1795142043.106557887] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142043.232561757] [nav_goals]: AMCL position error vs truth:   5.6 cm
+[pose_logger-11] [INFO] [1795142043.980807398] [pose_logger]: map->odom jump at t=30.4 s: 3.8 cm, 0.34 deg (robot at +6.98, +0.01)
+[component_container_isolated-9] [INFO] [1795142044.106470783] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142044.356452563] [controller_server]: Reached the goal!
+[component_container_isolated-9] [INFO] [1795142044.359826539] [controller_server]: Optimizer reset
+[component_container_isolated-9] [INFO] [1795142044.391519177] [bt_navigator]: Goal succeeded
+[component_container_isolated-9] [INFO] [1795142044.401967546] [bt_navigator]: Begin navigating from current location (6.94, 0.05) to (7.00, 7.00)
+[nav_goals-12] [INFO] [1795142044.397183758] [nav_goals]: goal 1: SUCCEEDED after 16.4 s; drove 7.13 m; final error 2.4 cm, 14.2 deg; 0 detours
+[nav_goals-12] [INFO] [1795142044.398178787] [nav_goals]: goal 2/5 (+7.00, +7.00, +180 deg) sent
+[nav_goals-12] [INFO] [1795142044.398756763] [nav_goals]: >>> while the robot drives this goal, TAKE SCREENSHOT img/cloud_mid.png
+[component_container_isolated-9] [INFO] [1795142044.424766786] [controller_server]: Received a goal, begin computing control effort.
+[pose_logger-11] [INFO] [1795142044.121694033] [pose_logger]: map->odom jump at t=31.0 s: 4.0 cm, 0.25 deg (robot at +6.99, +0.06)
+[component_container_isolated-9] [INFO] [1795142045.449581359] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142045.866620763] [pose_logger]: map->odom jump at t=31.8 s: 5.8 cm, 0.45 deg (robot at +7.02, +0.39)
+[component_container_isolated-9] [INFO] [1795142046.500248288] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142046.524348350] [nav_goals]: AMCL position error vs truth:   7.5 cm
+[pose_logger-11] [INFO] [1795142047.139389207] [pose_logger]: map->odom jump at t=32.4 s: 3.5 cm, 0.07 deg (robot at +7.03, +0.69)
+[component_container_isolated-9] [INFO] [1795142047.549571641] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142047.906932687] [pose_logger]: 150 rows written
+[component_container_isolated-9] [INFO] [1795142048.549577416] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142049.433196727] [pose_logger]: map->odom jump at t=33.6 s: 9.0 cm, 0.79 deg (robot at +7.02, +1.29)
+[component_container_isolated-9] [INFO] [1795142049.549740351] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142050.229219401] [nav_goals]: AMCL position error vs truth:   9.0 cm
+[component_container_isolated-9] [INFO] [1795142050.599643708] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142050.604381555] [pose_logger]: map->odom jump at t=34.2 s: 11.2 cm, 1.05 deg (robot at +7.02, +1.58)
+[component_container_isolated-9] [INFO] [1795142051.599703635] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142051.712985226] [pose_logger]: map->odom jump at t=34.8 s: 2.4 cm, 0.22 deg (robot at +7.01, +1.88)
+[component_container_isolated-9] [INFO] [1795142052.599677007] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142053.291253726] [pose_logger]: map->odom jump at t=35.4 s: 3.1 cm, 0.22 deg (robot at +6.99, +2.18)
+[component_container_isolated-9] [INFO] [1795142053.651991087] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142054.588755492] [nav_goals]: AMCL position error vs truth:   6.1 cm
+[component_container_isolated-9] [INFO] [1795142054.650532248] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142055.621974223] [pose_logger]: map->odom jump at t=36.6 s: 15.3 cm, 1.13 deg (robot at +6.94, +2.77)
+[component_container_isolated-9] [INFO] [1795142055.700422713] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142056.749598617] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142056.813357916] [pose_logger]: map->odom jump at t=37.2 s: 11.2 cm, 0.87 deg (robot at +6.92, +3.07)
+[component_container_isolated-9] [INFO] [1795142057.749561625] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142057.892765573] [pose_logger]: map->odom jump at t=37.8 s: 31.7 cm, 2.22 deg (robot at +6.92, +3.37)
+[nav_goals-12] [INFO] [1795142058.220364142] [nav_goals]: AMCL position error vs truth:   4.1 cm
+[component_container_isolated-9] [INFO] [1795142058.749574018] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142058.875714244] [pose_logger]: map->odom jump at t=38.4 s: 14.1 cm, 1.18 deg (robot at +6.91, +3.66)
+[component_container_isolated-9] [INFO] [1795142059.799785649] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142060.799740516] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142061.850643493] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142062.450354886] [nav_goals]: AMCL position error vs truth:   4.6 cm
+[pose_logger-11] [INFO] [1795142062.801839879] [pose_logger]: map->odom jump at t=40.2 s: 13.3 cm, 1.11 deg (robot at +6.91, +4.55)
+[component_container_isolated-9] [INFO] [1795142062.849604543] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142063.849563004] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142064.899650787] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142065.899669038] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142066.788301894] [pose_logger]: map->odom jump at t=42.0 s: 15.6 cm, 0.87 deg (robot at +6.89, +5.45)
+[nav_goals-12] [INFO] [1795142066.797667768] [nav_goals]: AMCL position error vs truth:   7.2 cm
+[component_container_isolated-9] [INFO] [1795142066.949936122] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142067.949687139] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [WARN] [1795142068.358738991] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 166.6667 Hz.
+[component_container_isolated-9] [INFO] [1795142069.010710463] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [WARN] [1795142069.278702704] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 100.0000 Hz.
+[pose_logger-11] [INFO] [1795142069.331715659] [pose_logger]: map->odom jump at t=42.6 s: 2.6 cm, 0.18 deg (robot at +6.88, +5.75)
+[component_container_isolated-9] [WARN] [1795142069.731662450] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 142.8571 Hz.
+[component_container_isolated-9] [INFO] [1795142070.032267250] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142070.222120720] [pose_logger]: 200 rows written
+[component_container_isolated-9] [INFO] [1795142071.032291839] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142071.282212485] [pose_logger]: map->odom jump at t=43.2 s: 12.3 cm, 0.88 deg (robot at +6.88, +6.05)
+[component_container_isolated-9] [INFO] [1795142072.081995976] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142072.595050868] [nav_goals]: AMCL position error vs truth:  12.8 cm
+[component_container_isolated-9] [INFO] [1795142073.082505511] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142072.675305145] [pose_logger]: map->odom jump at t=44.4 s: 14.8 cm, 0.95 deg (robot at +6.92, +6.61)
+[pose_logger-11] [INFO] [1795142073.994126333] [pose_logger]: map->odom jump at t=45.0 s: 5.6 cm, 0.32 deg (robot at +6.96, +6.82)
+[component_container_isolated-9] [INFO] [1795142074.129769729] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142075.129989769] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142075.132616125] [pose_logger]: map->odom jump at t=45.6 s: 8.9 cm, 0.56 deg (robot at +6.97, +6.99)
+[pose_logger-11] [INFO] [1795142075.998920004] [pose_logger]: map->odom jump at t=46.0 s: 11.5 cm, 0.78 deg (robot at +6.96, +7.06)
+[nav_goals-12] [INFO] [1795142075.999477959] [nav_goals]: AMCL position error vs truth:  11.4 cm
+[component_container_isolated-9] [INFO] [1795142076.181876329] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142076.923201903] [pose_logger]: map->odom jump at t=46.4 s: 9.2 cm, 0.60 deg (robot at +6.94, +7.09)
+[component_container_isolated-9] [INFO] [1795142077.179805390] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142077.705132598] [pose_logger]: map->odom jump at t=46.8 s: 14.4 cm, 0.87 deg (robot at +6.94, +7.09)
+[component_container_isolated-9] [INFO] [1795142078.179785893] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142078.519693096] [pose_logger]: map->odom jump at t=47.2 s: 11.8 cm, 0.75 deg (robot at +6.96, +7.08)
+[component_container_isolated-9] [INFO] [1795142079.230941854] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142079.430344082] [controller_server]: Reached the goal!
+[component_container_isolated-9] [INFO] [1795142079.431261242] [controller_server]: Optimizer reset
+[pose_logger-11] [INFO] [1795142079.451477977] [pose_logger]: map->odom jump at t=47.6 s: 3.6 cm, 0.24 deg (robot at +6.98, +7.08)
+[component_container_isolated-9] [INFO] [1795142079.452261281] [bt_navigator]: Goal succeeded
+[nav_goals-12] [INFO] [1795142079.455753362] [nav_goals]: goal 2: SUCCEEDED after 17.0 s; drove 7.14 m; final error 7.8 cm, 13.9 deg; 0 detours
+[nav_goals-12] [INFO] [1795142079.457408076] [nav_goals]: goal 3/5 (+3.50, +7.00, +180 deg) sent
+[component_container_isolated-9] [INFO] [1795142079.460634223] [bt_navigator]: Begin navigating from current location (6.91, 6.98) to (3.50, 7.00)
+[component_container_isolated-9] [INFO] [1795142079.472395257] [controller_server]: Received a goal, begin computing control effort.
+[nav_goals-12] [INFO] [1795142080.301384779] [nav_goals]: AMCL position error vs truth:  11.9 cm
+[component_container_isolated-9] [INFO] [1795142080.522845999] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142080.872753109] [pose_logger]: map->odom jump at t=48.2 s: 4.2 cm, 0.19 deg (robot at +6.87, +7.09)
+[component_container_isolated-9] [INFO] [1795142081.522678039] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142081.977673656] [pose_logger]: map->odom jump at t=48.8 s: 29.2 cm, 1.75 deg (robot at +6.60, +7.11)
+[component_container_isolated-9] [INFO] [1795142082.572726287] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142083.382961814] [pose_logger]: map->odom jump at t=49.4 s: 17.8 cm, 1.17 deg (robot at +6.31, +7.12)
+[component_container_isolated-9] [INFO] [1795142083.572761459] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142084.622875075] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142084.790911789] [pose_logger]: map->odom jump at t=50.0 s: 10.2 cm, 0.66 deg (robot at +6.01, +7.13)
+[nav_goals-12] [INFO] [1795142084.792748325] [nav_goals]: AMCL position error vs truth:  11.1 cm
+[component_container_isolated-9] [INFO] [1795142085.623279287] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142086.674102271] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142087.491026660] [pose_logger]: map->odom jump at t=51.2 s: 6.3 cm, 0.33 deg (robot at +5.41, +7.12)
+[component_container_isolated-9] [INFO] [1795142087.723643122] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142088.722815244] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142089.171670248] [pose_logger]: map->odom jump at t=51.8 s: 8.8 cm, 0.53 deg (robot at +5.12, +7.12)
+[nav_goals-12] [INFO] [1795142089.666297816] [nav_goals]: AMCL position error vs truth:   7.1 cm
+[component_container_isolated-9] [INFO] [1795142089.772719465] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142090.587810674] [pose_logger]: map->odom jump at t=52.4 s: 10.9 cm, 0.70 deg (robot at +4.82, +7.12)
+[component_container_isolated-9] [INFO] [1795142090.772700126] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142091.329942524] [pose_logger]: 250 rows written
+[pose_logger-11] [INFO] [1795142091.694074473] [pose_logger]: map->odom jump at t=53.0 s: 2.8 cm, 0.15 deg (robot at +4.52, +7.11)
+[component_container_isolated-9] [INFO] [1795142091.772742476] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142092.822782526] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142092.823991853] [pose_logger]: map->odom jump at t=53.6 s: 10.4 cm, 0.76 deg (robot at +4.22, +7.11)
+[nav_goals-12] [INFO] [1795142093.545859253] [nav_goals]: AMCL position error vs truth:   6.7 cm
+[component_container_isolated-9] [INFO] [1795142093.822856114] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142093.872229747] [pose_logger]: map->odom jump at t=54.2 s: 8.6 cm, 0.53 deg (robot at +3.96, +7.11)
+[component_container_isolated-9] [INFO] [1795142094.872763732] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142095.023040243] [controller_server]: Reached the goal!
+[component_container_isolated-9] [INFO] [1795142095.026238228] [controller_server]: Optimizer reset
+[component_container_isolated-9] [INFO] [1795142095.049289459] [bt_navigator]: Goal succeeded
+[nav_goals-12] [INFO] [1795142095.054645901] [nav_goals]: goal 3: SUCCEEDED after 7.2 s; drove 3.24 m; final error 27.4 cm, 0.3 deg; 0 detours
+[nav_goals-12] [INFO] [1795142095.056057494] [nav_goals]: goal 4/5 (+0.00, +7.00, -90 deg) sent
+[component_container_isolated-9] [INFO] [1795142095.060854333] [bt_navigator]: Begin navigating from current location (3.74, 7.04) to (0.00, 7.00)
+[component_container_isolated-9] [INFO] [1795142095.084315289] [controller_server]: Received a goal, begin computing control effort.
+[pose_logger-11] [INFO] [1795142095.459437762] [pose_logger]: map->odom jump at t=55.0 s: 6.5 cm, 0.37 deg (robot at +3.72, +7.11)
+[component_container_isolated-9] [INFO] [1795142096.134990431] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142097.134883231] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142097.720789813] [nav_goals]: AMCL position error vs truth:   7.1 cm
+[pose_logger-11] [INFO] [1795142097.721439825] [pose_logger]: map->odom jump at t=56.0 s: 2.4 cm, 0.12 deg (robot at +3.54, +7.09)
+[component_container_isolated-9] [INFO] [1795142098.184689694] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142099.184700568] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142099.263584808] [pose_logger]: map->odom jump at t=56.8 s: 3.3 cm, 0.18 deg (robot at +3.25, +6.99)
+[component_container_isolated-9] [INFO] [1795142100.184658956] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142100.477701875] [pose_logger]: map->odom jump at t=57.4 s: 11.6 cm, 0.84 deg (robot at +2.99, +6.92)
+[component_container_isolated-9] [INFO] [1795142101.234903424] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142101.552965815] [pose_logger]: map->odom jump at t=58.0 s: 7.4 cm, 0.49 deg (robot at +2.72, +6.90)
+[nav_goals-12] [INFO] [1795142101.555380515] [nav_goals]: AMCL position error vs truth:   7.1 cm
+[component_container_isolated-9] [INFO] [1795142102.234757520] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142101.663945753] [pose_logger]: map->odom jump at t=58.6 s: 15.0 cm, 1.32 deg (robot at +2.43, +6.90)
+[pose_logger-11] [INFO] [1795142102.581921779] [pose_logger]: map->odom jump at t=59.2 s: 5.2 cm, 0.46 deg (robot at +2.14, +6.93)
+[component_container_isolated-9] [INFO] [1795142103.295691627] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142103.558323894] [pose_logger]: map->odom jump at t=59.8 s: 7.6 cm, 0.67 deg (robot at +1.84, +6.95)
+[nav_goals-12] [INFO] [1795142103.851861732] [nav_goals]: AMCL position error vs truth:   9.7 cm
+[component_container_isolated-9] [INFO] [1795142104.295789716] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142104.519297099] [pose_logger]: map->odom jump at t=60.4 s: 8.9 cm, 0.72 deg (robot at +1.56, +6.97)
+[component_container_isolated-9] [INFO] [1795142105.345625146] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142105.509350054] [pose_logger]: map->odom jump at t=61.0 s: 3.3 cm, 0.24 deg (robot at +1.26, +6.97)
+[component_container_isolated-9] [INFO] [1795142106.346273850] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142106.642740658] [pose_logger]: map->odom jump at t=61.6 s: 2.2 cm, 0.23 deg (robot at +0.96, +6.97)
+[nav_goals-12] [INFO] [1795142107.287231060] [nav_goals]: AMCL position error vs truth:  10.2 cm
+[component_container_isolated-9] [INFO] [1795142107.404383234] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142107.597848422] [pose_logger]: map->odom jump at t=62.2 s: 7.5 cm, 0.64 deg (robot at +0.67, +6.97)
+[component_container_isolated-9] [INFO] [1795142108.396266278] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142108.619622692] [pose_logger]: 300 rows written
+[pose_logger-11] [INFO] [1795142108.620819275] [pose_logger]: map->odom jump at t=62.8 s: 8.4 cm, 0.89 deg (robot at +0.39, +6.97)
+[component_container_isolated-9] [INFO] [1795142109.450419779] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142109.731568796] [pose_logger]: map->odom jump at t=63.4 s: 3.5 cm, 0.27 deg (robot at +0.17, +6.97)
+[component_container_isolated-9] [INFO] [1795142110.445609362] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142110.832274438] [nav_goals]: AMCL position error vs truth:  12.4 cm
+[pose_logger-11] [INFO] [1795142110.832844849] [pose_logger]: map->odom jump at t=64.0 s: 4.9 cm, 0.40 deg (robot at +0.01, +6.93)
+[component_container_isolated-9] [INFO] [1795142111.445736482] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142112.201999195] [pose_logger]: map->odom jump at t=64.8 s: 14.0 cm, 1.00 deg (robot at -0.08, +6.89)
+[component_container_isolated-9] [INFO] [1795142112.446180462] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142112.843393845] [pose_logger]: map->odom jump at t=65.2 s: 11.8 cm, 0.81 deg (robot at -0.08, +6.89)
+[component_container_isolated-9] [INFO] [1795142113.495757027] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142113.536363135] [pose_logger]: map->odom jump at t=65.6 s: 13.7 cm, 1.16 deg (robot at -0.07, +6.91)
+[component_container_isolated-9] [INFO] [1795142113.695821110] [controller_server]: Reached the goal!
+[component_container_isolated-9] [INFO] [1795142113.698578061] [controller_server]: Optimizer reset
+[component_container_isolated-9] [INFO] [1795142113.725642981] [bt_navigator]: Goal succeeded
+[nav_goals-12] [INFO] [1795142113.726556641] [nav_goals]: goal 4: SUCCEEDED after 10.9 s; drove 3.92 m; final error 11.0 cm, 19.6 deg; 0 detours
+[nav_goals-12] [INFO] [1795142113.727514637] [nav_goals]: goal 5/5 (+0.00, +0.00, +0 deg) sent
+[component_container_isolated-9] [INFO] [1795142113.732431716] [bt_navigator]: Begin navigating from current location (0.02, 6.85) to (0.00, 0.00)
+[component_container_isolated-9] [INFO] [1795142113.754927557] [controller_server]: Received a goal, begin computing control effort.
+[nav_goals-12] [INFO] [1795142114.198967935] [nav_goals]: AMCL position error vs truth:  11.1 cm
+[pose_logger-11] [INFO] [1795142114.575599456] [pose_logger]: map->odom jump at t=66.2 s: 3.8 cm, 0.44 deg (robot at -0.08, +6.85)
+[component_container_isolated-9] [INFO] [1795142114.805301332] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142115.855378953] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142115.879708767] [pose_logger]: map->odom jump at t=67.0 s: 4.1 cm, 0.24 deg (robot at -0.11, +6.54)
+[component_container_isolated-9] [WARN] [1795142116.755897923] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 58.8235 Hz.
+[component_container_isolated-9] [INFO] [1795142116.856351893] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142117.061743340] [pose_logger]: map->odom jump at t=67.6 s: 4.3 cm, 0.27 deg (robot at -0.10, +6.25)
+[nav_goals-12] [INFO] [1795142117.721695146] [nav_goals]: AMCL position error vs truth:  12.0 cm
+[component_container_isolated-9] [INFO] [1795142117.907005729] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142118.054704283] [pose_logger]: map->odom jump at t=68.2 s: 12.4 cm, 1.17 deg (robot at -0.08, +5.95)
+[component_container_isolated-9] [INFO] [1795142118.913116846] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142119.906253557] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142120.267093178] [pose_logger]: map->odom jump at t=69.4 s: 12.3 cm, 1.11 deg (robot at -0.06, +5.36)
+[component_container_isolated-9] [INFO] [1795142120.956172749] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142121.353096457] [nav_goals]: AMCL position error vs truth:  13.0 cm
+[pose_logger-11] [INFO] [1795142121.353381139] [pose_logger]: map->odom jump at t=70.0 s: 21.5 cm, 2.11 deg (robot at -0.03, +5.06)
+[component_container_isolated-9] [INFO] [1795142121.957599503] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142122.374300976] [pose_logger]: map->odom jump at t=70.6 s: 3.8 cm, 0.28 deg (robot at +0.01, +4.77)
+[component_container_isolated-9] [INFO] [1795142123.008455434] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142123.406948325] [pose_logger]: map->odom jump at t=71.2 s: 3.7 cm, 0.48 deg (robot at +0.04, +4.47)
+[component_container_isolated-9] [INFO] [1795142124.006185364] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142124.406553161] [pose_logger]: map->odom jump at t=71.8 s: 4.4 cm, 0.74 deg (robot at +0.06, +4.17)
+[nav_goals-12] [INFO] [1795142124.775163243] [nav_goals]: AMCL position error vs truth:   3.3 cm
+[component_container_isolated-9] [INFO] [1795142125.006888673] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142125.449476671] [pose_logger]: map->odom jump at t=72.4 s: 8.0 cm, 1.08 deg (robot at +0.07, +3.88)
+[component_container_isolated-9] [INFO] [1795142126.056353745] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142126.238367535] [pose_logger]: 350 rows written
+[pose_logger-11] [INFO] [1795142126.606094793] [pose_logger]: map->odom jump at t=73.0 s: 8.5 cm, 1.20 deg (robot at +0.07, +3.58)
+[component_container_isolated-9] [INFO] [1795142127.056374830] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142127.685414831] [pose_logger]: map->odom jump at t=73.6 s: 2.6 cm, 0.50 deg (robot at +0.06, +3.28)
+[component_container_isolated-9] [INFO] [1795142128.106240186] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142128.408118627] [nav_goals]: AMCL position error vs truth:   3.8 cm
+[pose_logger-11] [INFO] [1795142128.764259942] [pose_logger]: map->odom jump at t=74.2 s: 2.2 cm, 0.31 deg (robot at +0.06, +2.98)
+[component_container_isolated-9] [INFO] [1795142129.106176779] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142129.896919707] [pose_logger]: map->odom jump at t=74.8 s: 5.9 cm, 0.97 deg (robot at +0.06, +2.69)
+[component_container_isolated-9] [INFO] [1795142130.106231855] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142130.945259407] [pose_logger]: map->odom jump at t=75.4 s: 6.1 cm, 0.90 deg (robot at +0.06, +2.39)
+[component_container_isolated-9] [INFO] [1795142131.157019068] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142130.862835728] [pose_logger]: map->odom jump at t=76.0 s: 4.3 cm, 0.82 deg (robot at +0.05, +2.10)
+[nav_goals-12] [INFO] [1795142130.865832790] [nav_goals]: AMCL position error vs truth:   4.8 cm
+[pose_logger-11] [INFO] [1795142131.851771593] [pose_logger]: map->odom jump at t=76.6 s: 4.1 cm, 0.60 deg (robot at +0.06, +1.80)
+[component_container_isolated-9] [INFO] [1795142132.162325072] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142132.874338065] [pose_logger]: map->odom jump at t=77.2 s: 2.2 cm, 0.44 deg (robot at +0.09, +1.51)
+[component_container_isolated-9] [INFO] [1795142133.212022586] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142133.962220110] [pose_logger]: map->odom jump at t=77.8 s: 2.7 cm, 0.56 deg (robot at +0.10, +1.22)
+[component_container_isolated-9] [INFO] [1795142134.212097688] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142134.299113660] [nav_goals]: AMCL position error vs truth:   8.3 cm
+[component_container_isolated-9] [INFO] [1795142135.262210114] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142135.980284462] [pose_logger]: map->odom jump at t=79.0 s: 2.2 cm, 0.23 deg (robot at +0.07, +0.62)
+[component_container_isolated-9] [INFO] [1795142136.262094367] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142137.263283970] [controller_server]: Passing new path to controller.
+[nav_goals-12] [INFO] [1795142137.745186937] [nav_goals]: AMCL position error vs truth:   9.2 cm
+[pose_logger-11] [INFO] [1795142138.080093399] [pose_logger]: map->odom jump at t=80.2 s: 3.5 cm, 1.16 deg (robot at +0.07, +0.15)
+[component_container_isolated-9] [INFO] [1795142138.312068667] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142139.312092904] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142140.362897529] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142141.012571848] [pose_logger]: map->odom jump at t=81.6 s: 3.7 cm, 0.04 deg (robot at +0.14, -0.04)
+[component_container_isolated-9] [INFO] [1795142141.369074528] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142141.834038630] [pose_logger]: map->odom jump at t=82.0 s: 1.6 cm, 1.15 deg (robot at +0.13, -0.04)
+[nav_goals-12] [INFO] [1795142141.838506782] [nav_goals]: AMCL position error vs truth:  11.6 cm
+[component_container_isolated-9] [INFO] [1795142142.362177552] [controller_server]: Reached the goal!
+[component_container_isolated-9] [INFO] [1795142142.363160170] [controller_server]: Optimizer reset
+[component_container_isolated-9] [INFO] [1795142142.388708028] [bt_navigator]: Goal succeeded
+[nav_goals-12] [INFO] [1795142142.390622470] [nav_goals]: goal 5: SUCCEEDED after 16.5 s; drove 7.03 m; final error 11.5 cm, 14.8 deg; 0 detours
+[nav_goals-12] [INFO] [1795142142.391650839] [nav_goals]: ALL GOALS DONE -> /ws/project/m2/logs/goals.csv. Take img/cloud_end.png if you have not yet. You can stop the launch with Ctrl-C (or run the optional replan_test first).
+[INFO] [nav_goals-12]: process has finished cleanly [pid 1678]
+[pose_logger-11] [INFO] [1795142143.377379299] [pose_logger]: 400 rows written
+[pose_logger-11] [INFO] [1795142164.048377682] [pose_logger]: 450 rows written
+[pose_logger-11] [INFO] [1795142187.122052281] [pose_logger]: 500 rows written
+[pose_logger-11] [INFO] [1795142207.548258279] [pose_logger]: 550 rows written
+[pose_logger-11] [INFO] [1795142227.012059860] [pose_logger]: 600 rows written
+[pose_logger-11] [INFO] [1795142253.066894345] [pose_logger]: 650 rows written
+[pose_logger-11] [INFO] [1795142275.046090820] [pose_logger]: 700 rows written
+[component_container_isolated-9] [INFO] [1795142292.952558868] [bt_navigator]: Begin navigating from current location (0.17, 0.03) to (7.00, 0.00)
+[component_container_isolated-9] [INFO] [1795142292.965066944] [controller_server]: Received a goal, begin computing control effort.
+[pose_logger-11] [INFO] [1795142293.670381563] [pose_logger]: 750 rows written
+[component_container_isolated-9] [INFO] [1795142294.016017819] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142295.016439887] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142295.153628799] [pose_logger]: map->odom jump at t=153.6 s: 3.8 cm, 0.03 deg (robot at +0.40, -0.06)
+[component_container_isolated-9] [INFO] [1795142296.065669488] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142296.324647087] [pose_logger]: map->odom jump at t=154.2 s: 4.9 cm, 1.36 deg (robot at +0.68, -0.05)
+[component_container_isolated-9] [INFO] [1795142297.065675394] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [WARN] [1795142297.121952590] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 90.9091 Hz.
+[pose_logger-11] [INFO] [1795142297.853600411] [pose_logger]: map->odom jump at t=154.8 s: 2.3 cm, 0.60 deg (robot at +0.98, -0.04)
+[component_container_isolated-9] [INFO] [1795142298.123408211] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142298.229650085] [controller_server]: Optimizer reset
+[component_container_isolated-9] [INFO] [1795142298.241447898] [controller_server]: Optimizer reset
+[component_container_isolated-9] [WARN] [1795142298.241821903] [controller_server]: Optimizer fail to compute path
+[component_container_isolated-9] [INFO] [1795142299.123076713] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142300.172433145] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142301.173487732] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142301.629270051] [pose_logger]: map->odom jump at t=156.6 s: 2.7 cm, 0.33 deg (robot at +1.16, -0.03)
+[component_container_isolated-9] [INFO] [1795142302.172939769] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142303.222484900] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142304.012575447] [pose_logger]: map->odom jump at t=157.8 s: 2.1 cm, 0.73 deg (robot at +1.15, -0.03)
+[component_container_isolated-9] [INFO] [1795142304.273450519] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142305.261556623] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142305.584496954] [pose_logger]: map->odom jump at t=158.8 s: 2.6 cm, 0.40 deg (robot at +1.19, +0.03)
+[component_container_isolated-9] [INFO] [1795142306.310377965] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142307.130276415] [pose_logger]: map->odom jump at t=159.6 s: 2.1 cm, 0.09 deg (robot at +1.19, +0.01)
+[component_container_isolated-9] [INFO] [1795142307.360647379] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142308.360014967] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142309.360136449] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142310.413155906] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142311.460076149] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142312.460024198] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142312.955947974] [pose_logger]: 800 rows written
+[pose_logger-11] [INFO] [1795142312.957561089] [pose_logger]: map->odom jump at t=162.8 s: 12.5 cm, 3.02 deg (robot at +1.17, -0.23)
+[component_container_isolated-9] [INFO] [1795142313.510512277] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142314.512321140] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142315.510075515] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142315.753877158] [pose_logger]: map->odom jump at t=164.4 s: 20.3 cm, 5.89 deg (robot at +1.17, -0.50)
+[component_container_isolated-9] [INFO] [1795142316.564395731] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142317.560411236] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142318.300831324] [pose_logger]: map->odom jump at t=165.8 s: 5.8 cm, 1.21 deg (robot at +1.16, -0.56)
+[component_container_isolated-9] [INFO] [1795142318.610213965] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142319.023581943] [pose_logger]: map->odom jump at t=166.2 s: 2.6 cm, 0.82 deg (robot at +1.17, -0.56)
+[component_container_isolated-9] [INFO] [1795142319.609970349] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142320.648991290] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142321.647290750] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142322.697138585] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142323.747195402] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142323.812231812] [pose_logger]: map->odom jump at t=169.6 s: 3.1 cm, 0.14 deg (robot at +1.95, -0.81)
+[component_container_isolated-9] [INFO] [1795142324.747041480] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142324.800901967] [pose_logger]: map->odom jump at t=170.2 s: 3.1 cm, 0.71 deg (robot at +2.24, -0.85)
+[component_container_isolated-9] [INFO] [1795142325.797240527] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142326.797116918] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142326.968820121] [pose_logger]: map->odom jump at t=171.4 s: 3.0 cm, 0.45 deg (robot at +2.84, -0.76)
+[component_container_isolated-9] [INFO] [1795142327.847076302] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142328.015123882] [pose_logger]: map->odom jump at t=172.0 s: 4.9 cm, 0.75 deg (robot at +3.12, -0.69)
+[component_container_isolated-9] [INFO] [1795142328.897127878] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142329.131678410] [pose_logger]: map->odom jump at t=172.6 s: 7.0 cm, 1.07 deg (robot at +3.41, -0.65)
+[pose_logger-11] [INFO] [1795142329.497302102] [pose_logger]: 850 rows written
+[component_container_isolated-9] [INFO] [1795142329.897014415] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142330.947059597] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142331.241817218] [pose_logger]: map->odom jump at t=173.8 s: 2.7 cm, 0.02 deg (robot at +4.01, -0.59)
+[component_container_isolated-9] [INFO] [1795142331.947123913] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142332.997180190] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142333.250260857] [pose_logger]: map->odom jump at t=175.0 s: 6.1 cm, 0.71 deg (robot at +4.61, -0.54)
+[pose_logger-11] [INFO] [1795142333.838406837] [pose_logger]: map->odom jump at t=175.6 s: 7.8 cm, 0.87 deg (robot at +4.90, -0.50)
+[component_container_isolated-9] [INFO] [1795142333.990244423] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142334.995507753] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142335.745209063] [pose_logger]: map->odom jump at t=176.8 s: 6.0 cm, 0.52 deg (robot at +5.49, -0.43)
+[component_container_isolated-9] [INFO] [1795142336.040230176] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142336.906079788] [pose_logger]: map->odom jump at t=177.4 s: 5.6 cm, 0.44 deg (robot at +5.79, -0.40)
+[component_container_isolated-9] [INFO] [1795142337.040194406] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142337.895315677] [pose_logger]: map->odom jump at t=178.0 s: 10.4 cm, 0.88 deg (robot at +6.09, -0.37)
+[component_container_isolated-9] [INFO] [1795142338.090400891] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142338.908612788] [pose_logger]: map->odom jump at t=178.6 s: 3.9 cm, 0.36 deg (robot at +6.38, -0.32)
+[component_container_isolated-9] [INFO] [1795142339.090258517] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142340.113356982] [pose_logger]: map->odom jump at t=179.2 s: 10.1 cm, 0.94 deg (robot at +6.63, -0.26)
+[component_container_isolated-9] [INFO] [1795142340.140287550] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142341.140335626] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142341.554248102] [pose_logger]: map->odom jump at t=180.0 s: 9.3 cm, 0.66 deg (robot at +6.90, -0.18)
+[component_container_isolated-9] [INFO] [1795142341.740560753] [controller_server]: Reached the goal!
+[component_container_isolated-9] [INFO] [1795142341.741819160] [controller_server]: Optimizer reset
+[component_container_isolated-9] [INFO] [1795142341.764388797] [bt_navigator]: Goal succeeded
+[component_container_isolated-9] [INFO] [1795142341.770617933] [bt_navigator]: Begin navigating from current location (6.84, -0.13) to (3.50, 3.50)
+[component_container_isolated-9] [WARN] [1795142341.774220415] [planner_server]: GridBased plugin failed to plan from (6.84, -0.13) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142341.774437278] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142341.792413712] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-9] [WARN] [1795142342.767162727] [planner_server]: GridBased plugin failed to plan from (6.85, -0.13) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142342.767331436] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142342.781812338] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-9] [INFO] [1795142342.782805086] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-9] [WARN] [1795142343.766157213] [planner_server]: GridBased plugin failed to plan from (6.84, -0.12) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142343.766287256] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142343.782324082] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-9] [WARN] [1795142344.766028709] [planner_server]: GridBased plugin failed to plan from (6.84, -0.12) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142344.766250137] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142344.782954855] [behavior_server]: Running spin
+[component_container_isolated-9] [INFO] [1795142344.783333623] [behavior_server]: Turning 1.57 for spin behavior.
+[pose_logger-11] [INFO] [1795142345.565813622] [pose_logger]: map->odom jump at t=182.4 s: 9.5 cm, 0.72 deg (robot at +6.94, -0.17)
+[pose_logger-11] [INFO] [1795142346.304655991] [pose_logger]: 900 rows written
+[pose_logger-11] [INFO] [1795142346.706839646] [pose_logger]: map->odom jump at t=183.0 s: 6.3 cm, 0.32 deg (robot at +6.95, -0.17)
+[pose_logger-11] [INFO] [1795142347.372146391] [pose_logger]: map->odom jump at t=183.4 s: 10.7 cm, 0.83 deg (robot at +6.95, -0.17)
+[pose_logger-11] [INFO] [1795142347.714326668] [pose_logger]: map->odom jump at t=183.6 s: 5.9 cm, 0.39 deg (robot at +6.95, -0.17)
+[component_container_isolated-9] [INFO] [1795142347.883913963] [behavior_server]: spin completed successfully
+[component_container_isolated-9] [WARN] [1795142347.906852090] [planner_server]: GridBased plugin failed to plan from (6.85, -0.12) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142347.907021226] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142347.922997228] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[pose_logger-11] [INFO] [1795142348.354283560] [pose_logger]: map->odom jump at t=184.0 s: 2.6 cm, 0.22 deg (robot at +6.95, -0.17)
+[component_container_isolated-9] [WARN] [1795142348.769944601] [planner_server]: GridBased plugin failed to plan from (6.89, -0.11) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142348.770302150] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142348.783480159] [behavior_server]: Running wait
+[component_container_isolated-9] [INFO] [1795142357.284475246] [behavior_server]: wait completed successfully
+[component_container_isolated-9] [WARN] [1795142357.305867062] [planner_server]: GridBased plugin failed to plan from (6.89, -0.11) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142357.306274095] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142357.322294010] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-9] [WARN] [1795142357.765817502] [planner_server]: GridBased plugin failed to plan from (6.89, -0.11) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142357.766120827] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142357.785569368] [behavior_server]: Running backup
+[component_container_isolated-9] [INFO] [1795142361.688782590] [behavior_server]: backup completed successfully
+[component_container_isolated-9] [WARN] [1795142361.704063978] [planner_server]: GridBased plugin failed to plan from (6.98, -0.40) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142361.704388700] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142361.721564727] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-9] [WARN] [1795142361.766362508] [planner_server]: GridBased plugin failed to plan from (6.98, -0.41) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142361.766596896] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142361.784549764] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-9] [INFO] [1795142361.785254441] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[pose_logger-11] [INFO] [1795142361.886404669] [pose_logger]: map->odom jump at t=191.8 s: 16.8 cm, 1.26 deg (robot at +7.02, -0.48)
+[component_container_isolated-9] [WARN] [1795142362.768868404] [planner_server]: GridBased plugin failed to plan from (6.98, -0.42) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142362.769225887] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142362.782790054] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[pose_logger-11] [INFO] [1795142362.644112717] [pose_logger]: 950 rows written
+[component_container_isolated-9] [WARN] [1795142362.976550090] [planner_server]: GridBased plugin failed to plan from (6.96, -0.42) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142362.976952955] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142362.990695337] [behavior_server]: Running spin
+[component_container_isolated-9] [INFO] [1795142362.990890412] [behavior_server]: Turning 1.57 for spin behavior.
+[pose_logger-11] [INFO] [1795142364.007431415] [pose_logger]: map->odom jump at t=193.6 s: 9.5 cm, 0.68 deg (robot at +7.02, -0.48)
+[pose_logger-11] [INFO] [1795142364.316916358] [pose_logger]: map->odom jump at t=193.8 s: 18.6 cm, 1.47 deg (robot at +7.02, -0.48)
+[pose_logger-11] [INFO] [1795142364.995770973] [pose_logger]: map->odom jump at t=194.2 s: 40.2 cm, 2.97 deg (robot at +7.03, -0.48)
+[pose_logger-11] [INFO] [1795142365.309097809] [pose_logger]: map->odom jump at t=194.4 s: 18.4 cm, 1.29 deg (robot at +7.03, -0.48)
+[component_container_isolated-9] [INFO] [1795142365.991608717] [behavior_server]: spin completed successfully
+[pose_logger-11] [INFO] [1795142365.998803305] [pose_logger]: map->odom jump at t=194.8 s: 5.8 cm, 0.37 deg (robot at +7.03, -0.48)
+[component_container_isolated-9] [WARN] [1795142366.011801248] [planner_server]: GridBased plugin failed to plan from (6.96, -0.40) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142366.012005996] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142366.030718658] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[pose_logger-11] [INFO] [1795142366.326428706] [pose_logger]: map->odom jump at t=195.0 s: 5.2 cm, 0.39 deg (robot at +7.03, -0.48)
+[component_container_isolated-9] [WARN] [1795142366.717358236] [planner_server]: GridBased plugin failed to plan from (6.96, -0.41) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142366.717579999] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [WARN] [1795142366.743536444] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [ERROR] [1795142366.743874404] [bt_navigator]: Goal failed
+[pose_logger-11] [INFO] [1795142380.769127307] [pose_logger]: 1000 rows written
+[pose_logger-11] [INFO] [1795142396.264827258] [pose_logger]: 1050 rows written
+[pose_logger-11] [INFO] [1795142413.113343388] [pose_logger]: 1100 rows written
+[pose_logger-11] [INFO] [1795142430.369589086] [pose_logger]: 1150 rows written
+[pose_logger-11] [INFO] [1795142448.653306383] [pose_logger]: 1200 rows written
+[pose_logger-11] [INFO] [1795142465.898382881] [pose_logger]: 1250 rows written
+[pose_logger-11] [INFO] [1795142483.831320502] [pose_logger]: 1300 rows written
+[pose_logger-11] [INFO] [1795142501.476580867] [pose_logger]: 1350 rows written
+[pose_logger-11] [INFO] [1795142518.212096788] [pose_logger]: 1400 rows written
+[pose_logger-11] [INFO] [1795142534.764593466] [pose_logger]: 1450 rows written
+[component_container_isolated-9] [INFO] [1795142543.434392467] [bt_navigator]: Begin navigating from current location (6.96, -0.43) to (0.00, 0.00)
+[component_container_isolated-9] [INFO] [1795142543.440710359] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-9] [INFO] [1795142544.491050391] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142545.428814499] [pose_logger]: map->odom jump at t=299.4 s: 3.5 cm, 0.29 deg (robot at +6.81, -0.53)
+[component_container_isolated-9] [INFO] [1795142545.491797072] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142546.541112862] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142546.561551560] [pose_logger]: map->odom jump at t=300.0 s: 7.5 cm, 0.60 deg (robot at +6.55, -0.52)
+[component_container_isolated-9] [WARN] [1795142546.965661831] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 90.9091 Hz.
+[component_container_isolated-9] [INFO] [1795142547.566044541] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142547.758303519] [pose_logger]: map->odom jump at t=300.6 s: 3.2 cm, 0.08 deg (robot at +6.26, -0.49)
+[component_container_isolated-9] [INFO] [1795142548.566320511] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142548.978357932] [pose_logger]: map->odom jump at t=301.2 s: 2.4 cm, 0.17 deg (robot at +5.98, -0.46)
+[component_container_isolated-9] [INFO] [1795142549.616469385] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142550.421668119] [pose_logger]: map->odom jump at t=301.8 s: 4.1 cm, 0.32 deg (robot at +5.69, -0.43)
+[component_container_isolated-9] [INFO] [1795142550.618041044] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142551.616744347] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142551.723884900] [pose_logger]: map->odom jump at t=302.4 s: 4.7 cm, 0.44 deg (robot at +5.39, -0.41)
+[pose_logger-11] [INFO] [1795142552.435731651] [pose_logger]: 1500 rows written
+[component_container_isolated-9] [INFO] [1795142552.666055930] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142552.909295353] [pose_logger]: map->odom jump at t=303.0 s: 10.3 cm, 0.94 deg (robot at +5.10, -0.39)
+[component_container_isolated-9] [INFO] [1795142553.666236827] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142554.291684547] [pose_logger]: map->odom jump at t=303.6 s: 2.6 cm, 0.17 deg (robot at +4.80, -0.37)
+[component_container_isolated-9] [INFO] [1795142554.716131161] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142555.470933144] [pose_logger]: map->odom jump at t=304.2 s: 2.4 cm, 0.29 deg (robot at +4.50, -0.35)
+[component_container_isolated-9] [INFO] [1795142555.766104343] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [WARN] [1795142556.266249147] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 200.0000 Hz.
+[component_container_isolated-9] [WARN] [1795142556.594868326] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 125.0000 Hz.
+[component_container_isolated-9] [WARN] [1795142556.650209998] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 250.0000 Hz.
+[component_container_isolated-9] [WARN] [1795142556.717503421] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 76.9231 Hz.
+[component_container_isolated-9] [WARN] [1795142556.771305153] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 111.1111 Hz.
+[component_container_isolated-9] [INFO] [1795142556.771795202] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [WARN] [1795142556.874640164] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 333.3333 Hz.
+[component_container_isolated-9] [WARN] [1795142556.929833997] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 62.5000 Hz.
+[component_container_isolated-9] [WARN] [1795142557.089264093] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 166.6667 Hz.
+[component_container_isolated-9] [WARN] [1795142557.560284280] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 200.0000 Hz.
+[component_container_isolated-9] [INFO] [1795142557.819185420] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [WARN] [1795142558.165114665] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 62.5000 Hz.
+[component_container_isolated-9] [WARN] [1795142558.318130548] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 166.6667 Hz.
+[component_container_isolated-9] [WARN] [1795142558.376257025] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 83.3333 Hz.
+[component_container_isolated-9] [WARN] [1795142558.470902564] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 43.4783 Hz.
+[component_container_isolated-9] [INFO] [1795142558.822709292] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142559.628535326] [pose_logger]: map->odom jump at t=305.4 s: 2.5 cm, 0.10 deg (robot at +3.91, -0.33)
+[component_container_isolated-9] [INFO] [1795142559.871214670] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142560.872879277] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142561.921342163] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142562.317481502] [pose_logger]: map->odom jump at t=306.6 s: 3.0 cm, 0.31 deg (robot at +3.31, -0.32)
+[component_container_isolated-9] [INFO] [1795142562.505822538] [controller_server]: Optimizer reset
+[component_container_isolated-9] [INFO] [1795142562.527771536] [controller_server]: Optimizer reset
+[component_container_isolated-9] [WARN] [1795142562.527975278] [controller_server]: Optimizer fail to compute path
+[component_container_isolated-9] [WARN] [1795142562.528133850] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 66.6667 Hz.
+[component_container_isolated-9] [INFO] [1795142562.929076828] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142563.978512252] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142564.978316324] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142565.337033983] [pose_logger]: map->odom jump at t=307.8 s: 4.5 cm, 0.56 deg (robot at +3.16, -0.31)
+[pose_logger-11] [INFO] [1795142565.476888254] [pose_logger]: map->odom jump at t=308.2 s: 2.1 cm, 0.19 deg (robot at +3.15, -0.31)
+[component_container_isolated-9] [INFO] [1795142566.023048090] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142566.318054806] [pose_logger]: map->odom jump at t=308.6 s: 2.6 cm, 0.33 deg (robot at +3.14, -0.30)
+[component_container_isolated-9] [INFO] [1795142567.019891345] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142568.070680851] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142568.072883044] [pose_logger]: map->odom jump at t=309.4 s: 9.6 cm, 1.29 deg (robot at +3.09, -0.23)
+[component_container_isolated-9] [INFO] [1795142569.069391228] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142569.687866045] [pose_logger]: map->odom jump at t=310.2 s: 3.5 cm, 0.58 deg (robot at +3.02, -0.06)
+[component_container_isolated-9] [INFO] [1795142570.119704421] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142571.169301772] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142571.729315594] [pose_logger]: map->odom jump at t=311.2 s: 4.1 cm, 0.44 deg (robot at +2.93, +0.23)
+[component_container_isolated-9] [INFO] [1795142572.177464024] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142572.933845642] [pose_logger]: map->odom jump at t=311.8 s: 5.5 cm, 0.85 deg (robot at +2.83, +0.40)
+[component_container_isolated-9] [INFO] [1795142573.220286848] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142573.943285019] [pose_logger]: map->odom jump at t=312.2 s: 2.1 cm, 0.23 deg (robot at +2.74, +0.50)
+[component_container_isolated-9] [INFO] [1795142574.219268818] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142575.269380742] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142575.661017768] [pose_logger]: 1550 rows written
+[pose_logger-11] [INFO] [1795142576.103414759] [pose_logger]: map->odom jump at t=313.0 s: 3.8 cm, 0.60 deg (robot at +2.42, +0.65)
+[component_container_isolated-9] [INFO] [1795142576.269914547] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142577.270884119] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142578.319244501] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142578.581617076] [pose_logger]: map->odom jump at t=314.0 s: 2.9 cm, 0.51 deg (robot at +1.92, +0.70)
+[component_container_isolated-9] [INFO] [1795142579.319312138] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142579.718296889] [pose_logger]: map->odom jump at t=314.6 s: 3.4 cm, 0.92 deg (robot at +1.62, +0.66)
+[component_container_isolated-9] [INFO] [1795142580.370336972] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142581.221962358] [pose_logger]: map->odom jump at t=315.2 s: 2.9 cm, 0.55 deg (robot at +1.33, +0.59)
+[component_container_isolated-9] [INFO] [1795142581.369655742] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142582.421349359] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142583.311841012] [pose_logger]: map->odom jump at t=316.4 s: 3.6 cm, 0.85 deg (robot at +0.78, +0.36)
+[component_container_isolated-9] [INFO] [1795142583.419300750] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142584.419286950] [controller_server]: Passing new path to controller.
+[pose_logger-11] [INFO] [1795142584.626488875] [pose_logger]: map->odom jump at t=317.2 s: 2.7 cm, 0.69 deg (robot at +0.43, +0.20)
+[component_container_isolated-9] [INFO] [1795142585.469388563] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142586.521770364] [controller_server]: Passing new path to controller.
+[component_container_isolated-9] [INFO] [1795142586.919384411] [controller_server]: Reached the goal!
+[component_container_isolated-9] [INFO] [1795142586.920418647] [controller_server]: Optimizer reset
+[component_container_isolated-9] [INFO] [1795142586.943282197] [bt_navigator]: Goal succeeded
+[component_container_isolated-9] [INFO] [1795142586.960860622] [bt_navigator]: Begin navigating from current location (0.10, 0.08) to (3.50, 3.50)
+[component_container_isolated-9] [WARN] [1795142586.967514200] [planner_server]: GridBased plugin failed to plan from (0.10, 0.08) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142586.972462359] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142586.991952942] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-9] [WARN] [1795142587.247578975] [planner_server]: GridBased plugin failed to plan from (0.08, 0.08) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142587.247761405] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142587.263812334] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-9] [INFO] [1795142587.265955224] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-9] [WARN] [1795142588.251905026] [planner_server]: GridBased plugin failed to plan from (0.09, 0.07) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142588.252197651] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142588.267053669] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-9] [WARN] [1795142589.256357073] [planner_server]: GridBased plugin failed to plan from (0.09, 0.07) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142589.256630770] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142589.267637061] [behavior_server]: Running spin
+[component_container_isolated-9] [INFO] [1795142589.267832248] [behavior_server]: Turning 1.57 for spin behavior.
+[pose_logger-11] [INFO] [1795142591.238094976] [pose_logger]: map->odom jump at t=320.8 s: 4.5 cm, 1.70 deg (robot at -0.01, +0.04)
+[component_container_isolated-9] [INFO] [1795142592.772721289] [behavior_server]: spin completed successfully
+[component_container_isolated-9] [WARN] [1795142592.793086794] [planner_server]: GridBased plugin failed to plan from (0.09, 0.07) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142592.793311490] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142592.809362211] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-9] [WARN] [1795142593.249315243] [planner_server]: GridBased plugin failed to plan from (0.09, 0.06) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142593.249461844] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142593.268600517] [behavior_server]: Running wait
+[pose_logger-11] [INFO] [1795142594.171054134] [pose_logger]: 1600 rows written
+[component_container_isolated-9] [INFO] [1795142603.791498091] [behavior_server]: wait completed successfully
+[component_container_isolated-9] [WARN] [1795142603.812166503] [planner_server]: GridBased plugin failed to plan from (0.06, 0.08) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142603.812447501] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142603.828857928] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-9] [WARN] [1795142604.177495498] [planner_server]: GridBased plugin failed to plan from (0.06, 0.08) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142604.177688334] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142604.181001024] [behavior_server]: Running backup
+[pose_logger-11] [INFO] [1795142608.323991409] [pose_logger]: map->odom jump at t=329.0 s: 3.8 cm, 2.79 deg (robot at -0.09, +0.32)
+[component_container_isolated-9] [INFO] [1795142608.481569634] [behavior_server]: backup completed successfully
+[component_container_isolated-9] [WARN] [1795142608.507694752] [planner_server]: GridBased plugin failed to plan from (-0.03, 0.37) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142608.507949824] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142608.519981283] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-9] [WARN] [1795142609.164858395] [planner_server]: GridBased plugin failed to plan from (-0.03, 0.38) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142609.165172146] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142609.171710816] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-9] [INFO] [1795142609.173642732] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-9] [WARN] [1795142610.167231275] [planner_server]: GridBased plugin failed to plan from (-0.02, 0.37) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142610.167453204] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142610.179786373] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-9] [WARN] [1795142611.173562455] [planner_server]: GridBased plugin failed to plan from (-0.02, 0.37) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142611.173915795] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142611.190768607] [behavior_server]: Running spin
+[component_container_isolated-9] [INFO] [1795142611.191178178] [behavior_server]: Turning 1.57 for spin behavior.
+[component_container_isolated-9] [INFO] [1795142615.393710824] [behavior_server]: spin completed successfully
+[component_container_isolated-9] [WARN] [1795142615.412446900] [planner_server]: GridBased plugin failed to plan from (-0.03, 0.39) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142615.412746860] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [INFO] [1795142615.430969557] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-9] [WARN] [1795142616.175468180] [planner_server]: GridBased plugin failed to plan from (-0.02, 0.40) to (3.50, 3.50): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-9] [WARN] [1795142616.175661386] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [WARN] [1795142616.199176903] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-9] [ERROR] [1795142616.199574268] [bt_navigator]: Goal failed
+[pose_logger-11] [INFO] [1795142616.429097111] [pose_logger]: 1650 rows written
+[pose_logger-11] [INFO] [1795142635.792960958] [pose_logger]: 1700 rows written

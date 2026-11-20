@@ -1,0 +1,70 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Global Options:
+    Fixed Frame: map
+    Frame Rate: 10
+    Background Color: 255; 255; 255
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: /map
+      Enabled: true
+      Topic: {Value: /map, Durability Policy: Transient Local}
+    - Class: rviz_default_plugins/Map
+      Name: /global_costmap/costmap
+      Enabled: true
+      Topic: {Value: /global_costmap/costmap}
+      Color Scheme: costmap
+      Alpha: 0.4
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Enabled: true
+      Alpha: 0.6
+      Description Topic: {Value: /robot_description}
+    - Class: rviz_default_plugins/LaserScan
+      Name: /scan (red)
+      Enabled: true
+      Topic: {Value: /scan, Reliability Policy: Best Effort}
+      Size (m): 0.05
+      Color Transformer: FlatColor
+      Color: 230; 60; 20
+    - Class: rviz_default_plugins/Path
+      Name: /plan (blue)
+      Enabled: true
+      Topic: {Value: /plan}
+      Color: 20; 60; 230
+      Line Style: Billboards
+      Line Width: 0.04
+    - Class: nav2_rviz_plugins/ParticleCloud
+      Name: /particle_cloud (AMCL)
+      Enabled: true
+      Topic: {Value: /particle_cloud, Reliability Policy: Best Effort}
+      Shape: Arrow (Flat)
+      Arrow Length: 0.15
+      Color: 30; 90; 230
+    - Class: rviz_default_plugins/Odometry
+      Name: /truth (green)
+      Enabled: true
+      Topic: {Value: /truth}
+      Keep: 400
+      Shape:
+        Value: Arrow
+        Shaft Length: 0.15
+        Head Length: 0.06
+        Shaft Radius: 0.015
+        Head Radius: 0.04
+        Color: 30; 160; 30
+      Covariance: {Value: false}
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Target Frame: map
+      Scale: 55
+      X: 3.5
+      Y: 3.5
+Window Geometry:
+  Width: 960
+  Height: 860
+  X: 0
+  Y: 0
