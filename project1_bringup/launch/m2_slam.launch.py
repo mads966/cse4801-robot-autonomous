@@ -32,13 +32,13 @@ def generate_launch_description():
     st = {'use_sim_time': True}
     return LaunchDescription([
         DeclareLaunchArgument('out_dir', default_value='/ws/project/m2'),
-        DeclareLaunchArgument('world', default_value='room'),
+        DeclareLaunchArgument('world_name', default_value='room'),
         sim,
         Node(package='ros_gz_bridge', executable='parameter_bridge', name='truth_bridge', output='log',
-             arguments=[PythonExpression(["'/world/' + '", LaunchConfiguration('world'),
+             arguments=[PythonExpression(["'/world/' + '", LaunchConfiguration('world_name'),
                                           "' + '/dynamic_pose/info@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V'"])]),
         Node(package='project1_bringup', executable='truth_pose', output='log',
-             parameters=[st, {'world': LaunchConfiguration('world')}]),
+             parameters=[st, {'world': LaunchConfiguration('world_name')}]),
         Node(package='rviz2', executable='rviz2', output='log', parameters=[st],
              arguments=['-d', os.path.join(pkg, 'config', 'm2.rviz')]),
         TimerAction(period=5.0, actions=[slam]),

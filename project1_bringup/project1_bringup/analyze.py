@@ -76,13 +76,44 @@ def read_map_yaml(path):
     return meta['image'], float(meta['resolution']), origin
 
 
+def optimizer_runs(m2):
+    """slam_toolbox's Ceres optimizer runs (loop closures), from logs/slam_terminal.txt.
+
+    Ceres logs one 'preprocessor.cc' warning per optimization, stamped in UTC wall-clock time
+    (Lab 19, Step 5). The pose logger's 'map->odom jump at t=<sim> s' lines carry the ROS wall
+    stamp and the sim time. Each optimizer run is matched to the first jump logged within 3 s
+    (wall clock) after it. Returns [(estimated sim time of the run, sim time of its jump or None)].
+    """
+    import re
+    from datetime import datetime, timezone
+    path = os.path.join(m2, 'logs', 'slam_terminal.txt')
+    if not os.path.exists(path):
+        return []
+    walls, jumps = [], []
+    for line in open(path, errors='ignore'):
+        m = re.search(r'W(\d{8}) (\d\d:\d\d:\d\d\.\d+)\s+\d+ preprocessor\.cc', line)
+        if m:
+            dt = datetime.strptime(m.group(1) + ' ' + m.group(2), '%Y%m%d %H:%M:%S.%f').replace(tzinfo=timezone.utc)
+            walls.append(dt.timestamp())
+        m = re.search(r'\[(\d+\.\d+)\] \[pose_logger\]: map->odom jump at t=([\d.]+) s', line)
+        if m:
+            jumps.append((float(m.group(1)), float(m.group(2))))
+    runs = []
+    for w in walls:
+        near = min(jumps, key=lambda j: abs(j[0] - w)) if jumps else None
+        sim = near[1] - (near[0] - w) if near else float('nan')      # local wall -> sim offset
+        after = [j for j in jumps if 0.0 <= j[0] - w <= 3.0]
+        runs.append((sim, after[0][1] if after else None))
+    return runs
+
+
 def slam_section(m2, out):
     path = os.path.join(m2, 'logs', 'slam_run.csv')
     if not os.path.exists(path):
         return None
     d = read_pose_csv(path)
     ok = ~np.isnan(d['tx']) & ~np.isnan(d['ox']) & ~np.isnan(d['sx'])
-    t = d['t'][ok] - d['t'][ok][0]
+    t = d['t'][ok]                      # sim time [s], the same clock as the terminal log
     tx, ty = d['tx'][ok], d['ty'][ok]
     es = np.hypot(d['sx'][ok] - tx, d['sy'][ok] - ty)
     eo = np.hypot(d['ox'][ok] - tx, d['oy'][ok] - ty)
@@ -103,8 +134,21 @@ def slam_section(m2, out):
             revisit.append(k)
     # size of a jump: translation plus the displacement the rotation causes at the robot
     size = lambda k: dpos[k - 1] + math.radians(dyaw[k - 1]) * math.hypot(tx[k], ty[k])
-    cand = revisit if revisit else jumps
-    lc = max(cand, key=size) if cand else None
+    # Loop closure = the map -> odom jump caused by an optimizer run (Lab 19 method). Each optimizer
+    # run is matched to the first jump within 3 s after it; without the terminal log, fall back to
+    # the largest jump at a revisited place.
+    runs = optimizer_runs(m2)
+    lc_runs = []
+    for r, tj in runs:
+        k = min(jumps, key=lambda k: abs(t[k] - tj)) if (tj is not None and jumps) else None
+        lc_runs.append((r, k if k is not None and abs(t[k] - tj) < 0.5 else None))
+    matched = [k for _, k in lc_runs if k is not None]
+    if matched:
+        lc, lc_method = matched[0], 'first optimizer (Ceres) run'
+    else:
+        cand = revisit if revisit else jumps
+        lc = max(cand, key=size) if cand else None
+        lc_method = 'largest jump at a revisited place (no optimizer runs found in the terminal log)'
     # plot errors
     fig, ax = plt.subplots(figsize=(9, 4.2))
     ax.plot(t, eo * 100, label=f'odometry (RMS {rms_o * 100:.1f} cm)', color='tab:orange')
@@ -113,9 +157,11 @@ def slam_section(m2, out):
         ax.axvline(t[k], color='gray', lw=0.6, alpha=0.5)
     if lc is not None:
         ax.axvline(t[lc], color='red', lw=1.5, label=f'loop closure t = {t[lc]:.1f} s')
-    ax.set_xlabel('time since start of log [s]')
+    for r, _ in lc_runs:
+        ax.axvline(r, color='purple', lw=1.0, ls=':')
+    ax.set_xlabel('sim time [s]')
     ax.set_ylabel('position error vs. /truth [cm]')
-    ax.set_title('Task 1: SLAM vs. odometry position error (gray: map->odom jumps)')
+    ax.set_title('Task 1: SLAM vs. odometry error (gray: map->odom jumps, purple: optimizer runs)')
     ax.grid(alpha=0.3)
     ax.legend()
     fig.tight_layout()
@@ -143,7 +189,7 @@ def slam_section(m2, out):
         fig.savefig(os.path.join(m2, 'img', 'map.png'), dpi=150)
         plt.close(fig)
     out += ['## Task 1: SLAM with a loop closure', '',
-            f'Log: logs/slam_run.csv, {len(t)} rows over {t[-1]:.1f} s, {dist:.1f} m driven (from /truth).', '',
+            f'Log: logs/slam_run.csv, {len(t)} rows over {t[-1] - t[0]:.1f} s (sim t = {t[0]:.1f} to {t[-1]:.1f} s), {dist:.1f} m driven (from /truth).', '',
             '| Estimate | RMS position error | mean | max | mean heading error | max heading error |',
             '|---|---|---|---|---|---|',
             f'| Odometry (odom -> base_footprint) | {rms_o * 100:.1f} cm | {np.mean(eo) * 100:.1f} cm | '
@@ -152,15 +198,19 @@ def slam_section(m2, out):
             f'{np.max(es) * 100:.1f} cm | {np.mean(eys):.2f} deg | {np.max(eys):.2f} deg |', '',
             f'RMS SLAM error < RMS odometry error: **{"YES" if rms_s < rms_o else "NO"}**', '',
             f'map -> odom jumps (> {JUMP_POS * 100:.0f} cm or > {JUMP_YAW:.0f} deg between 0.2 s rows): {len(jumps)}']
-    shown = sorted(set(sorted(jumps, key=size, reverse=True)[:10]) | ({lc} if lc is not None else set()))
+    shown = sorted(set(sorted(jumps, key=size, reverse=True)[:10]) | set(matched) | ({lc} if lc is not None else set()))
     if len(shown) < len(jumps):
         out.append(f'(the {len(shown)} largest are listed; all of them are in logs/slam_jumps.csv)')
     for k in shown:
-        tag = ' **<- loop closure**' if k == lc else (' (revisit)' if k in revisit else '')
+        tag = ' **<- loop closure**' if k == lc else (' (after an optimizer run)' if k in matched else (' (revisit)' if k in revisit else ''))
         out.append(f'- t = {t[k]:6.1f} s: {dpos[k - 1] * 100:5.1f} cm, {dyaw[k - 1]:5.2f} deg, '
                    f'robot at ({tx[k]:+.2f}, {ty[k]:+.2f}){tag}')
+    if runs:
+        out += ['', 'slam_toolbox optimizer (Ceres) runs, from logs/slam_terminal.txt: ' +
+                ', '.join(f't = {r:.1f} s' + (f' (jump at t = {t[k]:.1f} s)' if k is not None else ' (no jump > 2 cm)')
+                          for r, k in lc_runs)]
     if lc is not None:
-        out += ['', f'**Loop closure:** t = {t[lc]:.1f} s after the start of the log, robot at '
+        out += ['', f'**Loop closure** ({lc_method}): sim t = {t[lc]:.1f} s ({t[lc] - t[0]:.1f} s into the log), robot at '
                 f'({tx[lc]:+.2f}, {ty[lc]:+.2f}); map -> odom jumped by {dpos[lc - 1] * 100:.1f} cm and '
                 f'{dyaw[lc - 1]:.2f} deg. Correction after the jump: ({cx[lc]:+.3f} m, {cy[lc]:+.3f} m, '
                 f'{math.degrees(cth[lc]):+.2f} deg).']

@@ -1,0 +1,143 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-11-20-02-18-21-691908-Crackhome1-710
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gz-1]: process started with pid [715]
+[INFO] [robot_state_publisher-2]: process started with pid [716]
+[INFO] [create-3]: process started with pid [717]
+[INFO] [parameter_bridge-4]: process started with pid [720]
+[INFO] [static_transform_publisher-5]: process started with pid [721]
+[INFO] [parameter_bridge-6]: process started with pid [722]
+[INFO] [truth_pose-7]: process started with pid [723]
+[INFO] [rviz2-8]: process started with pid [724]
+[robot_state_publisher-2] [INFO] [1795141101.830543191] [robot_state_publisher]: Robot initialized
+[static_transform_publisher-5] [INFO] [1795141101.855524650] [static_transform_publisher_1tt2VOHADEUtM1z7]: Spinning until stopped - publishing transform
+[static_transform_publisher-5] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-5] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-5] from 'laser' to 'project1_bot/base_footprint/lidar'
+[rviz2-8] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[create-3] [INFO] [1795141101.860286557] [ros_gz_sim]: Requesting list of world names.
+[parameter_bridge-6] [INFO] [1795141101.871340590] [truth_bridge]: Creating GZ->ROS Bridge: [/world/room/dynamic_pose/info (gz.msgs.Pose_V) -> /world/room/dynamic_pose/info (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[rviz2-8] [INFO] [1795141102.048713709] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-8] [INFO] [1795141102.048839581] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[gz-1] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[rviz2-8] [INFO] [1795141102.120848875] [rviz2]: Stereo is NOT SUPPORTED
+[create-3] [INFO] [1795141102.523518400] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-3] [INFO] [1795141102.623562828] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-3]: process has finished cleanly [pid 717]
+[parameter_bridge-4] [INFO] [1795141102.874665411] [ros_gz_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/Twist) -> cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795141102.877762213] [ros_gz_bridge]: Creating GZ->ROS Bridge: [odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795141102.881661680] [ros_gz_bridge]: Creating GZ->ROS Bridge: [scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795141102.884545957] [ros_gz_bridge]: Creating GZ->ROS Bridge: [joint_states (gz.msgs.Model) -> joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795141102.887413497] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795141102.893212586] [ros_gz_bridge]: Creating GZ->ROS Bridge: [clock (gz.msgs.Clock) -> clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[INFO] [async_slam_toolbox_node-9]: process started with pid [1088]
+[rviz2-8] [INFO] [1795141107.643456483] [rviz]: Message Filter dropping message: frame 'project1_bot/base_footprint/lidar' at time 1.500 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-9] [INFO] [1795141107.734412061] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-9] [INFO] [1795141107.741328862] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-9] [INFO] [1795141107.785226528] [slam_toolbox]: Activating
+[async_slam_toolbox_node-9] Info: clipped range threshold to be within minimum and maximum range!
+[async_slam_toolbox_node-9] Registering sensor: [Custom Described Lidar]
+[INFO] [pose_logger-10]: process started with pid [1108]
+[rviz2-8] [INFO] [1795141109.858396697] [rviz2]: Trying to create a map of size 167 x 139 using 1 swatches
+[rviz2-8] [ERROR] [1795141109.948435746] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+[rviz2-8] rviz/glsl120/indexed_8bit_image.frag
+[rviz2-8]  GLSL link result : 
+[rviz2-8] active samplers with a different type refer to the same texture image unit
+[pose_logger-10] [INFO] [1795141110.735838795] [pose_logger]: logging to /ws/project/m2/logs/slam_run.csv
+[INFO] [tour-11]: process started with pid [1123]
+[tour-11] [INFO] [1795141114.689299842] [tour]: route: [(7.0, 0.0), (7.0, 7.0), (0.0, 7.0), (0.0, 0.0), (7.0, 0.0)]
+[tour-11] [INFO] [1795141116.620969270] [tour]: tour started
+[parameter_bridge-4] [INFO] [1795141116.633255892] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[rviz2-8] [INFO] [1795141121.823505632] [rviz2]: Trying to create a map of size 199 x 139 using 1 swatches
+[rviz2-8] [INFO] [1795141122.974258598] [rviz]: Message Filter dropping message: frame 'project1_bot/base_footprint/lidar' at time 2.400 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-8] [INFO] [1795141125.823174210] [rviz2]: Trying to create a map of size 199 x 181 using 1 swatches
+[pose_logger-10] [INFO] [1795141126.467884452] [pose_logger]: 50 rows written
+[pose_logger-10] [INFO] [1795141141.136830952] [pose_logger]: 100 rows written
+[rviz2-8] [INFO] [1795141147.920303283] [rviz2]: Trying to create a map of size 200 x 181 using 1 swatches
+[pose_logger-10] [INFO] [1795141154.409752868] [pose_logger]: 150 rows written
+[rviz2-8] [INFO] [1795141155.930768531] [rviz2]: Trying to create a map of size 200 x 183 using 1 swatches
+[tour-11] [INFO] [1795141158.222374888] [tour]: waypoint 1/5 (+7.0, +0.0) reached
+[pose_logger-10] [INFO] [1795141162.548480055] [pose_logger]: map->odom jump at t=40.2 s: 73.7 cm, 6.00 deg (robot at +6.93, +0.31)
+[rviz2-8] [INFO] [1795141165.942475086] [rviz2]: Trying to create a map of size 200 x 199 using 1 swatches
+[pose_logger-10] [INFO] [1795141168.863904823] [pose_logger]: 200 rows written
+[pose_logger-10] [INFO] [1795141180.446691203] [pose_logger]: map->odom jump at t=53.4 s: 2.8 cm, 0.20 deg (robot at +6.97, +3.61)
+[pose_logger-10] [INFO] [1795141182.042705792] [pose_logger]: 250 rows written
+[pose_logger-10] [INFO] [1795141183.477878172] [pose_logger]: map->odom jump at t=55.6 s: 3.0 cm, 0.20 deg (robot at +6.97, +4.15)
+[pose_logger-10] [INFO] [1795141186.957288320] [pose_logger]: map->odom jump at t=57.8 s: 2.4 cm, 0.20 deg (robot at +6.98, +4.70)
+[rviz2-8] [INFO] [1795141187.926531926] [rviz2]: Trying to create a map of size 200 x 200 using 1 swatches
+[pose_logger-10] [INFO] [1795141190.146240427] [pose_logger]: map->odom jump at t=60.0 s: 2.5 cm, 0.20 deg (robot at +6.98, +5.26)
+[pose_logger-10] [INFO] [1795141193.193948076] [pose_logger]: map->odom jump at t=62.2 s: 2.7 cm, 0.20 deg (robot at +6.99, +5.81)
+[pose_logger-10] [INFO] [1795141196.754586056] [pose_logger]: 300 rows written
+[tour-11] [INFO] [1795141200.493986366] [tour]: waypoint 2/5 (+7.0, +7.0) reached
+[pose_logger-10] [INFO] [1795141204.453606068] [pose_logger]: map->odom jump at t=70.2 s: 56.8 cm, 3.20 deg (robot at +6.70, +6.94)
+[pose_logger-10] [INFO] [1795141207.679374807] [pose_logger]: map->odom jump at t=72.4 s: 3.0 cm, 0.20 deg (robot at +6.15, +6.94)
+[pose_logger-10] [INFO] [1795141210.911188835] [pose_logger]: 350 rows written
+[pose_logger-10] [INFO] [1795141220.408702392] [pose_logger]: map->odom jump at t=81.2 s: 3.1 cm, 0.20 deg (robot at +3.95, +6.96)
+[pose_logger-10] [INFO] [1795141223.513001118] [pose_logger]: map->odom jump at t=83.4 s: 3.0 cm, 0.20 deg (robot at +3.40, +6.97)
+[pose_logger-10] [INFO] [1795141225.153670482] [pose_logger]: 400 rows written
+[pose_logger-10] [INFO] [1795141238.935301084] [pose_logger]: 450 rows written
+[tour-11] [INFO] [1795141242.627652071] [tour]: waypoint 3/5 (+0.0, +7.0) reached
+[pose_logger-10] [INFO] [1795141247.278674998] [pose_logger]: map->odom jump at t=100.4 s: 23.8 cm, 1.60 deg (robot at +0.05, +6.71)
+[pose_logger-10] [INFO] [1795141250.754366534] [pose_logger]: map->odom jump at t=102.6 s: 2.7 cm, 0.20 deg (robot at +0.05, +6.16)
+[pose_logger-10] [INFO] [1795141253.763417264] [pose_logger]: 500 rows written
+[pose_logger-10] [INFO] [1795141267.755063816] [pose_logger]: 550 rows written
+[pose_logger-10] [INFO] [1795141282.579966852] [pose_logger]: 600 rows written
+[tour-11] [INFO] [1795141286.740295809] [tour]: waypoint 4/5 (+0.0, +0.0) reached
+[pose_logger-10] [INFO] [1795141290.580063127] [pose_logger]: map->odom jump at t=130.6 s: 3.6 cm, 2.80 deg (robot at +0.32, +0.06)
+[pose_logger-10] [INFO] [1795141296.565808654] [pose_logger]: 650 rows written
+[async_slam_toolbox_node-9] WARNING: Logging before InitGoogleLogging() is written to STDERR
+[async_slam_toolbox_node-9] W20261120 02:21:40.625988  1088 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 14.  Bounding to maximum number available.
+[pose_logger-10] [INFO] [1795141300.997207083] [pose_logger]: map->odom jump at t=137.2 s: 3.9 cm, 0.38 deg (robot at +1.97, +0.05)
+[pose_logger-10] [INFO] [1795141312.189843535] [pose_logger]: 700 rows written
+[async_slam_toolbox_node-9] W20261120 02:22:00.811721  1088 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 14.  Bounding to maximum number available.
+[pose_logger-10] [INFO] [1795141328.400664885] [pose_logger]: 750 rows written
+[tour-11] [INFO] [1795141333.355634976] [tour]: waypoint 5/5 (+7.0, +0.0) reached
+[tour-11] [INFO] [1795141333.357408224] [tour]: DONE: 34.6 m in 149 s
+[tour-11] waiting 6 s for the last map update ...
+[tour-11] $ ros2 run nav2_map_server map_saver_cli -f /ws/project/m2/maps/world_map --ros-args -p use_sim_time:=true -p save_map_timeout:=10.0
+[tour-11] [INFO] [1795141340.438225689] [map_saver]: 
+[tour-11] 	map_saver lifecycle node launched. 
+[tour-11] 	Waiting on external lifecycle transitions to activate
+[tour-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[tour-11] [INFO] [1795141340.438550939] [map_saver]: Creating
+[tour-11] [INFO] [1795141340.438676960] [map_saver]: Configuring
+[tour-11] [INFO] [1795141340.447928369] [map_saver]: Saving map from 'map' topic to '/ws/project/m2/maps/world_map' file
+[tour-11] [WARN] [1795141340.448015697] [map_saver]: Free threshold unspecified. Setting it to default value: 0.250000
+[tour-11] [WARN] [1795141340.448031768] [map_saver]: Occupied threshold unspecified. Setting it to default value: 0.650000
+[tour-11] [WARN] [1795141341.010232520] [map_io]: Image format unspecified. Setting it to: pgm
+[tour-11] [INFO] [1795141341.011365851] [map_io]: Received a 200 X 200 map @ 0.05 m/pix
+[tour-11] [INFO] [1795141341.096705522] [map_io]: Writing map occupancy data to /ws/project/m2/maps/world_map.pgm
+[tour-11] [INFO] [1795141341.097972153] [map_io]: Writing map metadata to /ws/project/m2/maps/world_map.yaml
+[tour-11] [INFO] [1795141341.098249298] [map_io]: Map saved
+[tour-11] [INFO] [1795141341.098307640] [map_saver]: Map saved successfully
+[tour-11] [INFO] [1795141341.101827786] [map_saver]: Destroying
+[tour-11] MAP SAVE OK: /ws/project/m2/maps/world_map.pgm / .yaml
+[tour-11] $ ros2 service call /slam_toolbox/serialize_map slam_toolbox/srv/SerializePoseGraph {filename: '/ws/project/m2/maps/world_pg'}
+[tour-11] waiting for service to become available...
+[tour-11] requester: making request: slam_toolbox.srv.SerializePoseGraph_Request(filename='/ws/project/m2/maps/world_pg')
+[tour-11] 
+[tour-11] response:
+[tour-11] slam_toolbox.srv.SerializePoseGraph_Response(result=0)
+[tour-11] POSE GRAPH SAVE OK: /ws/project/m2/maps/world_pg.posegraph / .data
+[tour-11] TOUR FINISHED. You can stop the launch with Ctrl-C.
+[INFO] [tour-11]: process has finished cleanly [pid 1123]
+[async_slam_toolbox_node-9] Save To File /ws/project/m2/maps/world_pg.posegraph 
+[async_slam_toolbox_node-9] Mapper <- Module
+[async_slam_toolbox_node-9] Mapper <- m_pSequentialScanMatcher
+[async_slam_toolbox_node-9] Mapper <- m_pGraph
+[async_slam_toolbox_node-9] MapperGraph <- Graph; Graph <- m_Edges; Graph <- m_Vertices
+[async_slam_toolbox_node-9] MapperGraph <- m_pMapper; MapperGraph <- m_pLoopScanMatcher; MapperGraph <- m_pTraversal
+[async_slam_toolbox_node-9] Mapper <- m_pMapperSensorManager
+[async_slam_toolbox_node-9] MapperSensorManager <- m_ScanManagers; MapperSensorManager <- m_Scans
+[async_slam_toolbox_node-9] Mapper <- m_Listeners
+[async_slam_toolbox_node-9] **Finished serializing Mapper**
+[async_slam_toolbox_node-9] Save To File
+[async_slam_toolbox_node-9] **Serializing Dataset**
+[async_slam_toolbox_node-9] Dataset <- m_SensorNameLookup
+[async_slam_toolbox_node-9] Dataset <- m_Data
+[async_slam_toolbox_node-9] Dataset <- m_Lasers
+[async_slam_toolbox_node-9] Dataset <- m_pDatasetInfo
+[async_slam_toolbox_node-9] **Finished serializing Dataset**
+[pose_logger-10] [INFO] [1795141345.137889075] [pose_logger]: 800 rows written
+[pose_logger-10] [INFO] [1795141360.568356100] [pose_logger]: 850 rows written
+[pose_logger-10] [INFO] [1795141376.241800456] [pose_logger]: 900 rows written
