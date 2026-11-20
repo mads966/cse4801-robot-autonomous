@@ -27,7 +27,7 @@
   </link>
   <joint name="base_joint" type="fixed">
     <parent link="base_footprint"/><child link="base_link"/>
-    <origin xyz="0 0 ${r+0.01}"/>
+    <origin xyz="0 0 ${r+bh/2}"/>  <!-- M2: base_footprint on the ground (wheel bottoms at z=0) -->
   </joint>
 
   <xacro:macro name="wheel" params="name y">
@@ -53,8 +53,22 @@
     <inertial><mass value="0.05"/><inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0" ixz="0" iyz="0"/></inertial>
   </link>
   <joint name="caster_joint" type="fixed">
-    <parent link="base_link"/><child link="caster"/><origin xyz="${bl/2-0.03} 0 ${-bh/2-0.01}"/>
+    <parent link="base_link"/><child link="caster"/><origin xyz="${bl/2-0.03} 0 ${-bh/2-r+0.02}"/>
   </joint>
+
+  <!-- M2 (Lab 15 leveling fix): the front caster now touches the ground at the same height as the
+       wheels, and a rear caster stops the robot from rocking. Both casters are frictionless, so the
+       robot sits level and the 2-D LiDAR scans parallel to the floor instead of hitting it. -->
+  <link name="rear_caster">
+    <visual><geometry><sphere radius="0.02"/></geometry><material name="dark"/></visual>
+    <collision><geometry><sphere radius="0.02"/></geometry></collision>
+    <inertial><mass value="0.05"/><inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="rear_caster_joint" type="fixed">
+    <parent link="base_link"/><child link="rear_caster"/><origin xyz="${-bl/2+0.03} 0 ${-bh/2-r+0.02}"/>
+  </joint>
+  <gazebo reference="caster"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
+  <gazebo reference="rear_caster"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
 
   <link name="laser">
     <visual><geometry><cylinder radius="0.03" length="0.04"/></geometry><material name="dark"/></visual>

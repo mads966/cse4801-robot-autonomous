@@ -1,2 +1,11 @@
+# colcon output (rebuilt on every machine)
+build/
+install/
+log/
+# python / OS clutter
+__pycache__/
+*.pyc
 .DS_Store
-project1_bringup/.DS_Store
+# secrets
+PAT.txt
+*.token
