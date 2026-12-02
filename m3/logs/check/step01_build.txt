@@ -1,0 +1,246 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 947B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/air-robotics:jazzy
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [1/3] FROM docker.io/library/air-robotics:jazzy@sha256:511b24023e8987a73aab66d9ce7feb632adc2a2e39d06c5f197f002e9008c4ab
+#4 resolve docker.io/library/air-robotics:jazzy@sha256:511b24023e8987a73aab66d9ce7feb632adc2a2e39d06c5f197f002e9008c4ab 0.0s done
+#4 DONE 0.4s
+
+#4 [1/3] FROM docker.io/library/air-robotics:jazzy@sha256:511b24023e8987a73aab66d9ce7feb632adc2a2e39d06c5f197f002e9008c4ab
+#4 extracting sha256:0926a8eb0e608a5c6888d1cd5594184bdf3ed3aa311dba5b42a547caefdc6f2e
+#4 extracting sha256:0926a8eb0e608a5c6888d1cd5594184bdf3ed3aa311dba5b42a547caefdc6f2e 0.6s done
+#4 DONE 1.0s
+
+#4 [1/3] FROM docker.io/library/air-robotics:jazzy@sha256:511b24023e8987a73aab66d9ce7feb632adc2a2e39d06c5f197f002e9008c4ab
+#4 extracting sha256:7fc144bf2fa9369c1b905a8f5325cb931caa17631addf664424280970d958860 0.1s done
+#4 extracting sha256:45fa819c5593caccc1cfc679df9cd10fefc0371ab95c20f0764ea534fcbb9c4c
+#4 extracting sha256:45fa819c5593caccc1cfc679df9cd10fefc0371ab95c20f0764ea534fcbb9c4c 0.2s done
+#4 DONE 1.2s
+
+#4 [1/3] FROM docker.io/library/air-robotics:jazzy@sha256:511b24023e8987a73aab66d9ce7feb632adc2a2e39d06c5f197f002e9008c4ab
+#4 extracting sha256:b21474dcac3c48681623e4add31db5b211bb573d1869993e142d89c66d69934a 0.0s done
+#4 extracting sha256:54493cf121989fd5a5216b2e3868cf07c378d34d95f3c865571bf414633c408d
+#4 extracting sha256:54493cf121989fd5a5216b2e3868cf07c378d34d95f3c865571bf414633c408d 3.2s done
+#4 DONE 4.4s
+
+#4 [1/3] FROM docker.io/library/air-robotics:jazzy@sha256:511b24023e8987a73aab66d9ce7feb632adc2a2e39d06c5f197f002e9008c4ab
+#4 extracting sha256:cda397495263e78306d155b13b5350b3678458ee610ac6a6bcce5b5b35617aea 0.0s done
+#4 extracting sha256:aa61c3b78b8a527c2c014b1a761bb9782400da95745756d9e7adb8eea62183f3
+#4 extracting sha256:aa61c3b78b8a527c2c014b1a761bb9782400da95745756d9e7adb8eea62183f3 1.8s done
+#4 DONE 6.3s
+
+#4 [1/3] FROM docker.io/library/air-robotics:jazzy@sha256:511b24023e8987a73aab66d9ce7feb632adc2a2e39d06c5f197f002e9008c4ab
+#4 extracting sha256:cfeaea64934d427fdbdd559a19bccced576cb4b8b74af403feee7d56ddd57bc3 0.0s done
+#4 extracting sha256:5a0ac9fceaa8e1d3cff872e59ff443b85fa560d471ddd3175e31db2fad1066f9 0.0s done
+#4 extracting sha256:e8411d72f4b8d1a32d36a409d255c8e7f71951e6eecb2cbb35b4d27a5ca35348
+#4 extracting sha256:e8411d72f4b8d1a32d36a409d255c8e7f71951e6eecb2cbb35b4d27a5ca35348 0.7s done
+#4 DONE 7.1s
+
+#4 [1/3] FROM docker.io/library/air-robotics:jazzy@sha256:511b24023e8987a73aab66d9ce7feb632adc2a2e39d06c5f197f002e9008c4ab
+#4 extracting sha256:39339c9142432bc5580e8ccbab4837e231723fbdb7055a0a98a6e6f35cc3a1ef
+#4 extracting sha256:39339c9142432bc5580e8ccbab4837e231723fbdb7055a0a98a6e6f35cc3a1ef 31.3s done
+#4 DONE 38.4s
+
+#4 [1/3] FROM docker.io/library/air-robotics:jazzy@sha256:511b24023e8987a73aab66d9ce7feb632adc2a2e39d06c5f197f002e9008c4ab
+#4 extracting sha256:73d6480690f4b752b8d2b228a294ee491162a1757e786a74bb5ec935ef735fb7 0.1s done
+#4 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0.1s done
+#4 DONE 38.6s
+
+#4 [1/3] FROM docker.io/library/air-robotics:jazzy@sha256:511b24023e8987a73aab66d9ce7feb632adc2a2e39d06c5f197f002e9008c4ab
+#4 extracting sha256:3a5fa559796492352407f08c4926368265f5d9b1a9dba6bfd6b7aed8eb373cf5 0.0s done
+#4 DONE 38.6s
+
+#5 [2/3] RUN apt-get update && apt-get install -y ros-jazzy-irobot-create-gz-sim ros-jazzy-irobot-create-msgs xvfb     && rm -rf /var/lib/apt/lists/*
+#5 1.460 Get:1 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+#5 1.598 Get:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+#5 1.654 Get:3 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+#5 1.717 Get:4 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1808 kB]
+#5 1.918 Get:5 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
+#5 1.918 Get:6 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
+#5 2.675 Get:7 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
+#5 2.678 Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1863 kB]
+#5 2.733 Get:9 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [61.7 kB]
+#5 2.741 Get:10 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2438 kB]
+#5 2.820 Get:11 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2196 kB]
+#5 2.918 Get:12 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+#5 2.920 Get:13 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
+#5 2.921 Get:14 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
+#5 11.24 Get:15 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+#5 11.36 Get:16 http://packages.ros.org/ros2/ubuntu noble InRelease [4679 B]
+#5 11.38 Get:17 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1544 kB]
+#5 11.53 Get:18 http://packages.ros.org/ros2/ubuntu noble/main Sources [2278 kB]
+#5 11.63 Get:19 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2316 kB]
+#5 11.77 Get:20 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [55.6 kB]
+#5 11.78 Get:21 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1590 kB]
+#5 16.95 Get:22 http://packages.ros.org/ros2/ubuntu noble/main amd64 Packages [2154 kB]
+#5 19.11 Fetched 38.8 MB in 18s (2142 kB/s)
+#5 19.11 Reading package lists...
+#5 20.04 Reading package lists...
+#5 20.84 Building dependency tree...
+#5 20.46 Reading state information...
+#5 20.75 The following additional packages will be installed:
+#5 20.75   libfontenc1 libxfont2 libxkbfile1 libxmuu1 ros-jazzy-gz-ros2-control
+#5 20.75   ros-jazzy-irobot-create-common-bringup ros-jazzy-irobot-create-control
+#5 20.75   ros-jazzy-irobot-create-description ros-jazzy-irobot-create-gz-bringup
+#5 20.75   ros-jazzy-irobot-create-gz-plugins ros-jazzy-irobot-create-gz-toolbox
+#5 20.75   ros-jazzy-irobot-create-nodes ros-jazzy-irobot-create-toolbox
+#5 20.75   ros-jazzy-ros2-control-cmake x11-xkb-utils xauth xfonts-base
+#5 20.75   xfonts-encodings xfonts-utils xserver-common
+#5 20.83 The following NEW packages will be installed:
+#5 20.83   libfontenc1 libxfont2 libxkbfile1 libxmuu1 ros-jazzy-gz-ros2-control
+#5 20.83   ros-jazzy-irobot-create-common-bringup ros-jazzy-irobot-create-control
+#5 20.83   ros-jazzy-irobot-create-description ros-jazzy-irobot-create-gz-bringup
+#5 20.83   ros-jazzy-irobot-create-gz-plugins ros-jazzy-irobot-create-gz-sim
+#5 20.83   ros-jazzy-irobot-create-gz-toolbox ros-jazzy-irobot-create-msgs
+#5 20.83   ros-jazzy-irobot-create-nodes ros-jazzy-irobot-create-toolbox
+#5 20.83   ros-jazzy-ros2-control-cmake x11-xkb-utils xauth xfonts-base
+#5 20.83   xfonts-encodings xfonts-utils xserver-common xvfb
+#5 21.04 0 upgraded, 23 newly installed, 0 to remove and 687 not upgraded.
+#5 21.04 Need to get 11.8 MB of archives.
+#5 21.04 After this operation, 48.2 MB of additional disk space will be used.
+#5 21.04 Get:1 http://archive.ubuntu.com/ubuntu noble/main amd64 libxmuu1 amd64 2:1.1.3-3build2 [8958 B]
+#5 21.09 Get:2 http://archive.ubuntu.com/ubuntu noble/main amd64 xauth amd64 1:1.1.2-1build1 [25.6 kB]
+#5 21.10 Get:3 http://archive.ubuntu.com/ubuntu noble/main amd64 libfontenc1 amd64 1:1.1.8-1build1 [14.0 kB]
+#5 21.11 Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libxfont2 amd64 1:2.0.6-1+deb13u1build0.24.04.2 [94.0 kB]
+#5 21.15 Get:5 http://archive.ubuntu.com/ubuntu noble/main amd64 libxkbfile1 amd64 1:1.1.0-1build4 [70.0 kB]
+#5 21.16 Get:6 http://archive.ubuntu.com/ubuntu noble/main amd64 x11-xkb-utils amd64 7.7+8build2 [170 kB]
+#5 21.21 Get:7 http://archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+#5 21.27 Get:8 http://archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+#5 21.28 Get:9 http://archive.ubuntu.com/ubuntu noble/main amd64 xfonts-base all 1:1.0.5+nmu1 [5941 kB]
+#5 21.43 Get:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 xserver-common all 2:21.1.12-1ubuntu1.9 [35.0 kB]
+#5 21.43 Get:11 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 xvfb amd64 2:21.1.12-1ubuntu1.9 [877 kB]
+#5 31.07 Get:12 http://packages.ros.org/ros2/ubuntu noble/main amd64 ros-jazzy-ros2-control-cmake amd64 0.4.0-1noble.20261025.230630 [7582 B]
+#5 31.15 Get:13 http://packages.ros.org/ros2/ubuntu noble/main amd64 ros-jazzy-gz-ros2-control amd64 1.2.20-1noble.20261105.145510 [226 kB]
+#5 31.50 Get:14 http://packages.ros.org/ros2/ubuntu noble/main amd64 ros-jazzy-irobot-create-control amd64 3.0.4-1noble.20261105.165209 [8940 B]
+#5 31.51 Get:15 http://packages.ros.org/ros2/ubuntu noble/main amd64 ros-jazzy-irobot-create-description amd64 3.0.4-1noble.20261105.165953 [1363 kB]
+#5 32.87 Get:16 http://packages.ros.org/ros2/ubuntu noble/main amd64 ros-jazzy-irobot-create-msgs amd64 3.0.0-2noble.20261105.055708 [832 kB]
+#5 33.67 Get:17 http://packages.ros.org/ros2/ubuntu noble/main amd64 ros-jazzy-irobot-create-toolbox amd64 3.0.4-1noble.20261105.102723 [12.4 kB]
+#5 33.67 Get:18 http://packages.ros.org/ros2/ubuntu noble/main amd64 ros-jazzy-irobot-create-nodes amd64 3.0.4-1noble.20261105.153415 [942 kB]
+#5 34.34 Get:19 http://packages.ros.org/ros2/ubuntu noble/main amd64 ros-jazzy-irobot-create-common-bringup amd64 3.0.4-1noble.20261105.170102 [23.3 kB]
+#5 34.35 Get:20 http://packages.ros.org/ros2/ubuntu noble/main amd64 ros-jazzy-irobot-create-gz-toolbox amd64 3.0.4-1noble.20261105.105803 [419 kB]
+#5 34.61 Get:21 http://packages.ros.org/ros2/ubuntu noble/main amd64 ros-jazzy-irobot-create-gz-bringup amd64 3.0.4-1noble.20261105.170341 [13.4 kB]
+#5 34.61 Get:22 http://packages.ros.org/ros2/ubuntu noble/main amd64 ros-jazzy-irobot-create-gz-plugins amd64 3.0.4-1noble.20261105.170321 [43.0 kB]
+#5 34.61 Get:23 http://packages.ros.org/ros2/ubuntu noble/main amd64 ros-jazzy-irobot-create-gz-sim amd64 3.0.4-1noble.20261105.172207 [6440 B]
+#5 34.95 debconf: delaying package configuration, since apt-utils is not installed
+#5 35.01 Fetched 11.8 MB in 14s (858 kB/s)
+#5 35.05 Selecting previously unselected package libxmuu1:amd64.
+#5 35.05 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 149141 files and directories currently installed.)
+#5 35.29 Preparing to unpack .../00-libxmuu1_2%3a1.1.3-3build2_amd64.deb ...
+#5 35.31 Unpacking libxmuu1:amd64 (2:1.1.3-3build2) ...
+#5 35.36 Selecting previously unselected package xauth.
+#5 35.36 Preparing to unpack .../01-xauth_1%3a1.1.2-1build1_amd64.deb ...
+#5 35.37 Unpacking xauth (1:1.1.2-1build1) ...
+#5 35.43 Selecting previously unselected package libfontenc1:amd64.
+#5 35.44 Preparing to unpack .../02-libfontenc1_1%3a1.1.8-1build1_amd64.deb ...
+#5 35.45 Unpacking libfontenc1:amd64 (1:1.1.8-1build1) ...
+#5 35.52 Selecting previously unselected package libxfont2:amd64.
+#5 35.53 Preparing to unpack .../03-libxfont2_1%3a2.0.6-1+deb13u1build0.24.04.2_amd64.deb ...
+#5 35.54 Unpacking libxfont2:amd64 (1:2.0.6-1+deb13u1build0.24.04.2) ...
+#5 35.59 Selecting previously unselected package libxkbfile1:amd64.
+#5 35.60 Preparing to unpack .../04-libxkbfile1_1%3a1.1.0-1build4_amd64.deb ...
+#5 35.61 Unpacking libxkbfile1:amd64 (1:1.1.0-1build4) ...
+#5 35.66 Selecting previously unselected package ros-jazzy-ros2-control-cmake.
+#5 35.66 Preparing to unpack .../05-ros-jazzy-ros2-control-cmake_0.4.0-1noble.20261025.230630_amd64.deb ...
+#5 35.67 Unpacking ros-jazzy-ros2-control-cmake (0.4.0-1noble.20261025.230630) ...
+#5 35.72 Selecting previously unselected package ros-jazzy-gz-ros2-control.
+#5 35.73 Preparing to unpack .../06-ros-jazzy-gz-ros2-control_1.2.20-1noble.20261105.145510_amd64.deb ...
+#5 35.73 Unpacking ros-jazzy-gz-ros2-control (1.2.20-1noble.20261105.145510) ...
+#5 35.79 Selecting previously unselected package ros-jazzy-irobot-create-control.
+#5 35.80 Preparing to unpack .../07-ros-jazzy-irobot-create-control_3.0.4-1noble.20261105.165209_amd64.deb ...
+#5 35.81 Unpacking ros-jazzy-irobot-create-control (3.0.4-1noble.20261105.165209) ...
+#5 35.85 Selecting previously unselected package ros-jazzy-irobot-create-description.
+#5 35.86 Preparing to unpack .../08-ros-jazzy-irobot-create-description_3.0.4-1noble.20261105.165953_amd64.deb ...
+#5 35.87 Unpacking ros-jazzy-irobot-create-description (3.0.4-1noble.20261105.165953) ...
+#5 36.01 Selecting previously unselected package ros-jazzy-irobot-create-msgs.
+#5 36.01 Preparing to unpack .../09-ros-jazzy-irobot-create-msgs_3.0.0-2noble.20261105.055708_amd64.deb ...
+#5 36.02 Unpacking ros-jazzy-irobot-create-msgs (3.0.0-2noble.20261105.055708) ...
+#5 36.30 Selecting previously unselected package ros-jazzy-irobot-create-toolbox.
+#5 36.31 Preparing to unpack .../10-ros-jazzy-irobot-create-toolbox_3.0.4-1noble.20261105.102723_amd64.deb ...
+#5 36.31 Unpacking ros-jazzy-irobot-create-toolbox (3.0.4-1noble.20261105.102723) ...
+#5 36.37 Selecting previously unselected package ros-jazzy-irobot-create-nodes.
+#5 36.38 Preparing to unpack .../11-ros-jazzy-irobot-create-nodes_3.0.4-1noble.20261105.153415_amd64.deb ...
+#5 36.39 Unpacking ros-jazzy-irobot-create-nodes (3.0.4-1noble.20261105.153415) ...
+#5 36.50 Selecting previously unselected package ros-jazzy-irobot-create-common-bringup.
+#5 36.51 Preparing to unpack .../12-ros-jazzy-irobot-create-common-bringup_3.0.4-1noble.20261105.170102_amd64.deb ...
+#5 36.52 Unpacking ros-jazzy-irobot-create-common-bringup (3.0.4-1noble.20261105.170102) ...
+#5 36.57 Selecting previously unselected package ros-jazzy-irobot-create-gz-toolbox.
+#5 36.58 Preparing to unpack .../13-ros-jazzy-irobot-create-gz-toolbox_3.0.4-1noble.20261105.105803_amd64.deb ...
+#5 36.59 Unpacking ros-jazzy-irobot-create-gz-toolbox (3.0.4-1noble.20261105.105803) ...
+#5 36.66 Selecting previously unselected package ros-jazzy-irobot-create-gz-bringup.
+#5 36.67 Preparing to unpack .../14-ros-jazzy-irobot-create-gz-bringup_3.0.4-1noble.20261105.170341_amd64.deb ...
+#5 36.68 Unpacking ros-jazzy-irobot-create-gz-bringup (3.0.4-1noble.20261105.170341) ...
+#5 36.73 Selecting previously unselected package ros-jazzy-irobot-create-gz-plugins.
+#5 36.74 Preparing to unpack .../15-ros-jazzy-irobot-create-gz-plugins_3.0.4-1noble.20261105.170321_amd64.deb ...
+#5 36.75 Unpacking ros-jazzy-irobot-create-gz-plugins (3.0.4-1noble.20261105.170321) ...
+#5 36.80 Selecting previously unselected package ros-jazzy-irobot-create-gz-sim.
+#5 36.80 Preparing to unpack .../16-ros-jazzy-irobot-create-gz-sim_3.0.4-1noble.20261105.172207_amd64.deb ...
+#5 36.81 Unpacking ros-jazzy-irobot-create-gz-sim (3.0.4-1noble.20261105.172207) ...
+#5 36.86 Selecting previously unselected package x11-xkb-utils.
+#5 36.87 Preparing to unpack .../17-x11-xkb-utils_7.7+8build2_amd64.deb ...
+#5 36.87 Unpacking x11-xkb-utils (7.7+8build2) ...
+#5 36.93 Selecting previously unselected package xfonts-encodings.
+#5 36.93 Preparing to unpack .../18-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+#5 36.94 Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+#5 37.02 Selecting previously unselected package xfonts-utils.
+#5 37.02 Preparing to unpack .../19-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+#5 37.03 Unpacking xfonts-utils (1:7.7+6build3) ...
+#5 37.09 Selecting previously unselected package xfonts-base.
+#5 37.10 Preparing to unpack .../20-xfonts-base_1%3a1.0.5+nmu1_all.deb ...
+#5 37.11 Unpacking xfonts-base (1:1.0.5+nmu1) ...
+#5 37.27 Selecting previously unselected package xserver-common.
+#5 37.27 Preparing to unpack .../21-xserver-common_2%3a21.1.12-1ubuntu1.9_all.deb ...
+#5 37.28 Unpacking xserver-common (2:21.1.12-1ubuntu1.9) ...
+#5 37.34 Selecting previously unselected package xvfb.
+#5 37.34 Preparing to unpack .../22-xvfb_2%3a21.1.12-1ubuntu1.9_amd64.deb ...
+#5 37.35 Unpacking xvfb (2:21.1.12-1ubuntu1.9) ...
+#5 37.43 Setting up ros-jazzy-irobot-create-msgs (3.0.0-2noble.20261105.055708) ...
+#5 37.45 Setting up libfontenc1:amd64 (1:1.1.8-1build1) ...
+#5 37.47 Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+#5 37.49 Setting up ros-jazzy-irobot-create-gz-plugins (3.0.4-1noble.20261105.170321) ...
+#5 37.51 Setting up ros-jazzy-ros2-control-cmake (0.4.0-1noble.20261025.230630) ...
+#5 37.54 Setting up ros-jazzy-irobot-create-control (3.0.4-1noble.20261105.165209) ...
+#5 37.56 Setting up ros-jazzy-gz-ros2-control (1.2.20-1noble.20261105.145510) ...
+#5 37.58 Setting up ros-jazzy-irobot-create-toolbox (3.0.4-1noble.20261105.102723) ...
+#5 37.59 Setting up libxkbfile1:amd64 (1:1.1.0-1build4) ...
+#5 37.61 Setting up ros-jazzy-irobot-create-description (3.0.4-1noble.20261105.165953) ...
+#5 37.63 Setting up libxfont2:amd64 (1:2.0.6-1+deb13u1build0.24.04.2) ...
+#5 37.65 Setting up libxmuu1:amd64 (2:1.1.3-3build2) ...
+#5 37.67 Setting up ros-jazzy-irobot-create-gz-toolbox (3.0.4-1noble.20261105.105803) ...
+#5 37.69 Setting up x11-xkb-utils (7.7+8build2) ...
+#5 37.71 Setting up xfonts-utils (1:7.7+6build3) ...
+#5 37.73 Setting up ros-jazzy-irobot-create-nodes (3.0.4-1noble.20261105.153415) ...
+#5 37.76 Setting up xfonts-base (1:1.0.5+nmu1) ...
+#5 37.83 Setting up xauth (1:1.1.2-1build1) ...
+#5 37.85 Setting up xserver-common (2:21.1.12-1ubuntu1.9) ...
+#5 37.88 Setting up xvfb (2:21.1.12-1ubuntu1.9) ...
+#5 37.91 Setting up ros-jazzy-irobot-create-common-bringup (3.0.4-1noble.20261105.170102) ...
+#5 37.95 Setting up ros-jazzy-irobot-create-gz-bringup (3.0.4-1noble.20261105.170341) ...
+#5 37.97 Setting up ros-jazzy-irobot-create-gz-sim (3.0.4-1noble.20261105.172207) ...
+#5 37.99 Processing triggers for libc-bin (2.39-0ubuntu8.8) ...
+#5 38.19 Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+#5 DONE 38.5s
+
+#6 [3/3] RUN d=/opt/ros/jazzy/share/irobot_create_description/urdf/sensors     && sed -i 's/update_rate:=62.0 fov/update_rate:=20 fov/' $d/ir_intensity.urdf.xacro     && sed -i 's/name="update_rate"         value="62"/name="update_rate"         value="2"/' $d/cliff_sensor.urdf.xacro     && grep -q 'update_rate:=20 fov' $d/ir_intensity.urdf.xacro && grep -q 'name="update_rate" *value="2"' $d/cliff_sensor.urdf.xacro
+#6 DONE 0.4s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 1.6s done
+#7 exporting manifest sha256:3a12d4c5977ace16c15ac4183c7255c165640b190085bec656172ea2f40e0ead 0.0s done
+#7 exporting config sha256:07dbdff4fe321fa19a4427cdce1ddefb313d7495369e48941dc704f1b80a1bee 0.0s done
+#7 exporting attestation manifest sha256:1280904f1a1aa6430e162214711450dd25dc569694d11f8ce51a438ebabbd58f 0.0s done
+#7 exporting manifest list sha256:d9f2f102319adaf240188e54b4c62207a4698f16229047f4f3131b14844d2e0e 0.0s done
+#7 naming to docker.io/library/air-robotics:create3 done
+#7 unpacking to docker.io/library/air-robotics:create3
+#7 unpacking to docker.io/library/air-robotics:create3 0.4s done
+#7 DONE 2.2s

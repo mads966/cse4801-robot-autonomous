@@ -1,0 +1,27 @@
+/cmd_vel
+/hazard_detection
+/imu
+/ir_intensity
+/odom
+/sim_ground_truth_pose
+  frame_id: base_link
+    frame_id: ir_intensity_side_left
+  value: 15
+    frame_id: ir_intensity_left
+  value: 15
+    frame_id: ir_intensity_front_left
+  value: 83
+    frame_id: ir_intensity_front_center_left
+  value: 145
+    frame_id: ir_intensity_front_center_right
+  value: 74
+    frame_id: ir_intensity_front_right
+  value: 15
+    frame_id: ir_intensity_right
+  value: 15
+average rate: 15.848
+average rate: 16.262
+x: 0.26909092942278406
+y: 4.899999114627895
+z: -0.0044109270317600905
+---
