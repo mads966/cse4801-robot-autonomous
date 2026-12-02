@@ -1,0 +1,38 @@
+free cells 1014, D(start) 114.5, step_p {1: ((0, 0.015), (1, 0.97), (2, 0.015)), 2: ((1, 0.025), (2, 0.95), (3, 0.025))}, slip 0.01, p_loc 0.0
+E=50000 seed 0: 50 s; 50 greedy episodes from the start: reached 50/50, return -24.4, bumps 0.04, steps 59.6
+E=50000 seed 1: 50 s; 50 greedy episodes from the start: reached 50/50, return -26.9, bumps 0.00, steps 60.9
+E=50000 seed 2: 48 s; 50 greedy episodes from the start: reached 50/50, return -22.1, bumps 0.04, steps 54.8
+E=50000 seed 3: 52 s; 50 greedy episodes from the start: reached 50/50, return -22.0, bumps 0.02, steps 52.5
+E=50000 seed 4: 49 s; 50 greedy episodes from the start: reached 50/50, return -26.7, bumps 0.00, steps 58.4
+  validation on a belief, seed 0: reached 30/30, bumps 1.30, return -73.6
+  validation on a belief, seed 1: reached 30/30, bumps 0.93, return -54.8
+  validation on a belief, seed 2: reached 30/30, bumps 1.13, return -56.2
+  validation on a belief, seed 3: reached 29/30, bumps 4.87, return -156.7
+  validation on a belief, seed 4: reached 29/30, bumps 3.70, return -149.1
+selected seed 1 (validation on a belief: 0.93 bumps, return -54.8) -> q206_sel.npy
+free cells 1014, D(start) 114.5, step_p {1: ((0, 0.015), (1, 0.97), (2, 0.015)), 2: ((1, 0.025), (2, 0.95), (3, 0.025))}, slip 0.01, p_loc 0.3
+E=50000 seed 0: 53 s; 50 greedy episodes from the start: reached 50/50, return -30.0, bumps 0.00, steps 56.5
+E=50000 seed 1: 54 s; 50 greedy episodes from the start: reached 50/50, return -28.1, bumps 0.00, steps 61.3
+E=50000 seed 2: 55 s; 50 greedy episodes from the start: reached 50/50, return -32.1, bumps 0.00, steps 59.8
+E=50000 seed 3: 54 s; 50 greedy episodes from the start: reached 50/50, return -29.6, bumps 0.02, steps 63.5
+E=50000 seed 4: 55 s; 50 greedy episodes from the start: reached 50/50, return -35.8, bumps 0.00, steps 55.4
+  validation on a belief, seed 0: reached 29/30, bumps 0.80, return -84.1
+  validation on a belief, seed 1: reached 30/30, bumps 0.80, return -54.7
+  validation on a belief, seed 2: reached 30/30, bumps 2.30, return -102.6
+  validation on a belief, seed 3: reached 29/30, bumps 1.30, return -95.4
+  validation on a belief, seed 4: reached 29/30, bumps 2.47, return -113.1
+selected seed 1 (validation on a belief: 0.80 bumps, return -54.7) -> q206_locsel.npy
+== q206_sel
+Q table      true cell      reached 30/30  return  -26.3  bumps 0.00
+Q table      belief         reached 29/30  return -158.2  bumps 4.77
+Q table      belief, NOISY  reached 25/30  return -546.7  bumps 18.13
+greedy on D  true cell      reached 30/30  return  -24.0  bumps 0.13
+greedy on D  belief         reached 30/30  return  -46.5  bumps 0.90
+greedy on D  belief, NOISY  reached 27/30  return -249.7  bumps 7.80
+== q206_locsel
+Q table      true cell      reached 30/30  return  -28.0  bumps 0.00
+Q table      belief         reached 29/30  return -145.9  bumps 4.20
+Q table      belief, NOISY  reached 27/30  return -370.7  bumps 11.60
+greedy on D  true cell      reached 30/30  return  -24.0  bumps 0.13
+greedy on D  belief         reached 30/30  return  -46.5  bumps 0.90
+greedy on D  belief, NOISY  reached 27/30  return -249.7  bumps 7.80

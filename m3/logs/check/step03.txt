@@ -1,0 +1,19 @@
+free cells 1014, D(start) 114.5, step_p {1: ((0, 0.015), (1, 0.97), (2, 0.015)), 2: ((1, 0.025), (2, 0.95), (3, 0.025))}, slip 0.01
+E=2000 seed 0: 4 s; 50 greedy episodes from the start: reached 0/50, return -547.2, bumps 1.10, steps 200.0
+E=10000 seed 0: 20 s; 50 greedy episodes from the start: reached 25/50, return -378.7, bumps 1.42, steps 158.6
+E=50000 seed 0: 52 s; 50 greedy episodes from the start: reached 50/50, return -24.4, bumps 0.04, steps 59.6
+median seed 0 (return -24.4) -> logs/q_E.npy
+free cells 1014, D(start) 114.5, step_p {1: ((0, 0.015), (1, 0.97), (2, 0.015)), 2: ((1, 0.025), (2, 0.95), (3, 0.025))}, slip 0.01
+E=50000 seed 0: 53 s; 50 greedy episodes from the start: reached 50/50, return -24.4, bumps 0.04, steps 59.6
+E=50000 seed 1: 52 s; 50 greedy episodes from the start: reached 50/50, return -26.9, bumps 0.00, steps 60.9
+E=50000 seed 2: 53 s; 50 greedy episodes from the start: reached 50/50, return -22.1, bumps 0.04, steps 54.8
+E=50000 seed 3: 53 s; 50 greedy episodes from the start: reached 50/50, return -22.0, bumps 0.02, steps 52.5
+E=50000 seed 4: 51 s; 50 greedy episodes from the start: reached 50/50, return -26.7, bumps 0.00, steps 58.4
+median seed 0 (return -24.4) -> /m3e/q206.npy
+-> logs/qlearn.png
+Q table      true cell      reached 30/30  return  -23.1  bumps 0.00
+Q table      belief         reached 30/30  return  -62.3  bumps 1.40
+Q table      belief, NOISY  reached 26/30  return -437.9  bumps 14.10
+greedy on D  true cell      reached 30/30  return  -24.0  bumps 0.13
+greedy on D  belief         reached 30/30  return  -46.5  bumps 0.90
+greedy on D  belief, NOISY  reached 27/30  return -249.7  bumps 7.80
