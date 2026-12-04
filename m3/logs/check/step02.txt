@@ -5,3 +5,26 @@ moved  [0.358 9.566] 0.309
 class  [0.305 9.572] 0.29 696
 [-0.0, 0.115, 0.155, None]
 {'L': 2, 'F': 0, 'R': 1} {'L': 1, 'F': 2, 'R': 2}
+{"world": "room206_v1", "k": "1", "result": "STOP door", "success": 1, "stop_err": 0.077, "t": 208.8, "dist": 19.52, "bumps": 16, "p_door": "1.00", "decisions": "69", "unvisited": "0", "end_x": -0.067, "end_y": 10.727, "wall_s": 933, "events": "BUMP zone R | BUMP zone R | BUMP zone F | BUMP zone F | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone L | DOORCHECK run=6.31 gap=0.63 front=True -> door"}
+WIN windows: 216
+1 logs, 210 samples: median error 0.120 m, 90th percentile 0.219 m, error > 2 sd in 0.0% (calibrated: about 2%)
+  room206_v1_1.log: error > 2 sd in 0%, max error 0.30 m
+-> logs/check/belief_v1_1.png
+[   70.8] BUMP zone R gt=(4.56,5.29)
+[   72.2] BUMP zone R gt=(4.55,5.28)
+[   74.2] BUMP zone F gt=(4.56,5.29)
+[  157.9] BUMP zone F gt=(0.30,8.13)
+[  159.5] BUMP zone R gt=(0.29,8.14)
+[  161.1] BUMP zone R gt=(0.28,8.16)
+[  162.6] BUMP zone R gt=(0.27,8.17)
+[  164.2] BUMP zone R gt=(0.27,8.19)
+[  165.8] BUMP zone R gt=(0.26,8.20)
+[  169.7] BUMP zone R gt=(0.29,8.52)
+[  171.1] BUMP zone R gt=(0.28,8.53)
+[  172.6] BUMP zone R gt=(0.28,8.55)
+[  174.1] BUMP zone R gt=(0.27,8.56)
+[  175.8] BUMP zone R gt=(0.27,8.58)
+[  177.5] BUMP zone L gt=(0.25,8.56)
+[  201.9] DOORCHECK run=6.31 gap=0.63 front=True -> door gt=(0.31,10.80)
+[  201.9] ANCHOR pose=(0.31,10.78) from the west and north walls gt=(0.31,10.80)
+[  208.5] STOP door est=(-0.07,10.69) P(doorway)=1.00 decisions=69 unvisited=0 gt=(-0.07,10.73)

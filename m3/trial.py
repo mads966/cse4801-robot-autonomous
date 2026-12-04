@@ -70,7 +70,7 @@ def main():
                             + sys.argv[4:] + ['--ros-args', '-p', 'use_sim_time:=true'],
                             stdout=open(log, 'w'), stderr=subprocess.STDOUT)
     t0 = time.time()
-    while proc.poll() is None and time.time() - t0 < 1500:     # the mission's own timeout is 600 s of sim time
+    while proc.poll() is None and time.time() - t0 < 3600:     # the mission's own timeout is 600 s of sim time
         rclpy.spin_once(n, timeout_sec=0.1)
     for _ in range(10):                                         # the last status lines and poses
         rclpy.spin_once(n, timeout_sec=0.1)

@@ -1,0 +1,38 @@
+room206_v3    9  no   5.75  375.4  27.97    72  NO_RESULT
+success 24/40 = 60% (95% Wilson interval 45-74%)
+successful trials: median stop error 0.06 m, median time 198 s, mean bumps 15.9
+-> logs/sim_trials.png
+sim     k=1: 1095 moves, step_p ((0, 0.058), (1, 0.915), (2, 0.026))   (model ((0, 0.015), (1, 0.97), (2, 0.015)))
+sim     k=2:  824 moves, step_p ((1, 0.051), (2, 0.914), (3, 0.035))   (model ((1, 0.025), (2, 0.95), (3, 0.025)))
+sim     slip 0.06   (model 0.01)
+40 logs, 12386 samples: median error 0.193 m, 90th percentile 0.506 m, error > 2 sd in 44.0% (calibrated: about 2%)
+  room206_v1_6.log: error > 2 sd in 94%, max error 0.68 m
+  room206_v3_3.log: error > 2 sd in 92%, max error 0.67 m
+  room206_v2_4.log: error > 2 sd in 87%, max error 0.32 m
+  room206_v2_9.log: error > 2 sd in 87%, max error 0.41 m
+  room206_v2_3.log: error > 2 sd in 77%, max error 0.51 m
+free cells 1014, D(start) 114.5, step_p {1: ((0, 0.058), (1, 0.915), (2, 0.026)), 2: ((1, 0.051), (2, 0.914), (3, 0.035))}, slip 0.06, p_loc 0.0
+E=50000 seed 0: 314 s; 50 greedy episodes from the start: reached 50/50, return -25.6, bumps 0.00, steps 58.5
+E=50000 seed 1: 288 s; 50 greedy episodes from the start: reached 50/50, return -24.5, bumps 0.06, steps 58.4
+E=50000 seed 2: 285 s; 50 greedy episodes from the start: reached 50/50, return -27.5, bumps 0.04, steps 57.2
+E=50000 seed 3: 298 s; 50 greedy episodes from the start: reached 50/50, return -24.3, bumps 0.00, steps 58.9
+E=50000 seed 4: 296 s; 50 greedy episodes from the start: reached 50/50, return -28.5, bumps 0.02, steps 59.4
+median seed 0 (return -25.6) -> q206_sim.npy
+Q table      true cell      reached 30/30  return  -23.4  bumps 0.00
+Q table      belief         reached 29/30  return -150.2  bumps 4.53
+Q table      belief, NOISY  reached 24/30  return -687.3  bumps 23.70
+greedy on D  true cell      reached 30/30  return  -24.0  bumps 0.13
+greedy on D  belief         reached 30/30  return  -46.5  bumps 0.90
+greedy on D  belief, NOISY  reached 27/30  return -249.7  bumps 7.80
+24 logs, 5532 samples: median error 0.107 m, 90th percentile 0.324 m, error > 2 sd in 18.9% (calibrated: about 2%)
+  room206_v2_3.log: error > 2 sd in 77%, max error 0.51 m
+  room206_v2_0.log: error > 2 sd in 59%, max error 0.45 m
+  room206_v2_6.log: error > 2 sd in 56%, max error 0.47 m
+  room206_v2_7.log: error > 2 sd in 56%, max error 1.00 m
+  room206_v2_1.log: error > 2 sd in 39%, max error 0.57 m
+16 logs, 6854 samples: median error 0.314 m, 90th percentile 0.544 m, error > 2 sd in 64.3% (calibrated: about 2%)
+  room206_v1_6.log: error > 2 sd in 94%, max error 0.68 m
+  room206_v3_3.log: error > 2 sd in 92%, max error 0.67 m
+  room206_v2_4.log: error > 2 sd in 87%, max error 0.32 m
+  room206_v2_9.log: error > 2 sd in 87%, max error 0.41 m
+  room206_v3_5.log: error > 2 sd in 68%, max error 0.56 m

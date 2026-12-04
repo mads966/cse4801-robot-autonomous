@@ -1,0 +1,1 @@
+{"world": "room206_v1", "k": "4", "result": "STOP", "success": 1, "stop_err": 0.1, "t": 218.3, "dist": 18.89, "bumps": 3, "p_door": "1.00", "decisions": "70", "unvisited": "1", "end_x": -0.029, "end_y": 10.739, "wall_s": 1785, "events": "BUMP zone F | BUMP zone F | BUMP zone R | DECIDE UNVISITED s_hat=(54,11,W) a=W1 Q=[0 0 0 0 0 0 0 0] est=(0.11,10.62) P(doorway)=0.78"}

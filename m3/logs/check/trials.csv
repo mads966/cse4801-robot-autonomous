@@ -1,0 +1,2 @@
+world,k,result,success,stop_err,t,dist,bumps,p_door,decisions,unvisited,end_x,end_y,wall_s,events
+room206_v1,1,STOP door,1,0.077,208.8,19.52,16,1.00,69,0,-0.067,10.727,933,BUMP zone R | BUMP zone R | BUMP zone F | BUMP zone F | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone L | DOORCHECK run=6.31 gap=0.63 front=True -> door

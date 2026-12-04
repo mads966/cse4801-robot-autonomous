@@ -48,7 +48,7 @@ def package_dir():
 
 PKG = package_dir()
 sys.path.insert(0, os.path.join(PKG, 'provided'))
-from room206 import GridMap, Room206Nav, P_C_GIVEN_MAP, FLAT, DIRS, doorway                    # noqa: E402
+from room206 import GridMap, Room206Nav, P_C_GIVEN_MAP, FLAT, DIRS, INF, doorway               # noqa: E402
 from particle_filter import FilterModel, ParticleFilter                                         # noqa: E402
 
 # IR model (Equation 2): I = I0 exp(-r / SCALE), r the distance from the bumper; no return below I_MIN. These are the
@@ -360,6 +360,11 @@ class Execution:
             self.n_unvisited += 1
         else:
             a, why = int(np.argmax(q)), 'Q'
+        if self.a.bump_memory and self.found.any() and self.blocked(i, j, A[a]):     # OURS: bump memory
+            a2 = greedy_d(self.model, (i, j, h))           # around the found obstacles, on the updated D
+            if a2 is not None:
+                a, why = a2, 'AVOID'
+                self.n_avoid += 1
         self.n_dec += 1
         x, y = self.mean()
         self.log(f'DECIDE {why} s_hat=({i},{j},{"ENWS"[h]}) a={"ENWS"[A[a][0]]}{A[a][1]} '
@@ -441,6 +446,8 @@ class Execution:
             self.send(0.0, 0.0)
             self.log(f'BUMP zone {self.zone}' if t - self.t_bump < 0.3 else 'CONTACT front IR')
             s['phase'], s['d0'], s['bump'] = 'back', self.dist, True
+            if self.a.bump_memory:                         # OURS: bump memory
+                self.remember_bump(t - self.t_bump < 0.3, d)
             return
         x, y = self.mean()
         ux, uy = math.cos(ang), math.sin(ang)
@@ -450,20 +457,69 @@ class Execution:
             self.send(0.0, 0.0)
             self.act = None
             return
-        lat = self.wall_servo(x, y, ang, lat)
+        bias = self.lat_bias if self.a.bump_memory and self.dist < self.bias_until else 0.0   # OURS
+        lat = self.wall_servo(x, y, ang, lat, bias)
         want = ang + math.atan2(lat, max(along, 0.25))
         self.send(min(self.V_MAX, 0.6 * along + 0.04), 2.5 * wrap(want - self.theta))
 
-    def wall_servo(self, x, y, ang, lat):
+    def wall_servo(self, x, y, ang, lat, bias=0.0):
         """Lateral error (m, positive to the left) from the side IR when the map has a wall beside the move: hold
-        the side range at R_ROBOT + R_REF instead of following the belief."""
+        the side range at R_ROBOT + R_REF instead of following the belief. OURS: bias (m, positive to the left) shifts
+        the held line away from a side that bumped; beside a wall the held range shrinks or grows by it, but the
+        bumper stays at least 5 cm from the wall."""
         for side, sgn in (('L', 1.0), ('R', -1.0)):
             rm = self.map_range(x, y, ang + sgn * math.pi / 2)
             if rm is None:                         # no wall within 0.6 m on this side of the map
                 continue
             r = self.side_range(side)              # the IR range when the wall is seen, else the map's
-            return sgn * max(-0.1, min(0.1, (r if r is not None else rm) - (R_ROBOT + self.a.r_ref)))
-        return lat
+            ref = max(R_ROBOT + 0.05, R_ROBOT + self.a.r_ref - sgn * bias)
+            return sgn * max(-0.1, min(0.1, (r if r is not None else rm) - ref))
+        return lat + bias
+
+    # --- OURS: bump memory (--bump-memory). A fixed table chooses the same action every time it estimates the same
+    # cell, so an unmapped chair is hit again and again (12 times in our first trial). Two remedies:
+    #   side bump (zone L or R): the next BIAS_RUN m are driven BIAS_STEP further from that side (up to BIAS_MAX);
+    #   front bump: the cell of the contact point becomes a found obstacle of the model (Room206Nav.update), D is
+    #   recomputed, and an action of the table that would enter that cell is replaced by greedy-on-D around it.
+    BIAS_STEP, BIAS_MAX, BIAS_RUN = 0.04, 0.10, 0.6
+
+    def remember_bump(self, bumper, d):
+        if bumper and self.zone in ('L', 'R'):
+            step = self.BIAS_STEP if self.zone == 'R' else -self.BIAS_STEP
+            if self.dist >= self.bias_until:
+                self.lat_bias = 0.0
+            self.lat_bias = max(-self.BIAS_MAX, min(self.BIAS_MAX, self.lat_bias + step))
+            self.bias_until = self.dist + self.BIAS_RUN
+            self.log(f'MEMORY side bump {self.zone}: hold {abs(self.lat_bias):.2f} m to the '
+                     f'{"left" if self.lat_bias > 0 else "right"} for {self.BIAS_RUN} m')
+            return
+        # The found obstacle is the cell that the blocked action was entering, seen from the cell the decision used
+        # (s_hat, the most likely cell): the belief's mean can be far off by then, because the wheels keep turning
+        # against the obstacle and the odometry counts motion that did not happen (0.42 m in room206_v3_0).
+        si, sj, _ = self.snap(*self.s_hat())
+        di, dj = DIRS[d]
+        i, j = si + di, sj + dj
+        if not (0 <= i < self.m.ny and 0 <= j < self.m.nx) or self.m.occ[i, j] or self.model.goal[i, j]:
+            return
+        if self.found[i, j]:                       # already known: the next decision avoids it
+            return
+        self.found[i, j] = True
+        self.model.update(self.found)
+        if self.model.D[si, sj] >= INF / 2:        # the found cells cut the robot off from the door: forget them
+            self.found[:] = False
+            self.model.update(self.found)
+            self.log(f'MEMORY found obstacle ({i},{j}) would block the way: forgotten, all found cells cleared')
+            return
+        self.log(f'MEMORY found obstacle at cell ({i},{j}) = ({self.m.center(i, j)[0]:.2f},{self.m.center(i, j)[1]:.2f})')
+
+    def blocked(self, i, j, a):
+        """True when the macro-action a = (d, k) from cell (i, j) enters a found obstacle."""
+        di, dj = DIRS[a[0]]
+        for n in range(1, a[1] + 1):
+            ii, jj = i + n * di, j + n * dj
+            if 0 <= ii < self.m.ny and 0 <= jj < self.m.nx and self.found[ii, jj]:
+                return True
+        return False
 
     def map_range(self, x, y, a, reach=0.6):
         """Distance from (x, y) along direction a to the first mapped wall or other flat surface (None when the
@@ -550,7 +606,8 @@ class Execution:
         self.stop()
         x, y = self.mean()
         self.log(f'{why} est=({x:.2f},{y:.2f}) P(doorway)={self.p_region():.2f} decisions={self.n_dec} '
-                 f'unvisited={self.n_unvisited}')
+                 f'unvisited={self.n_unvisited}' + (f' avoid={self.n_avoid} found={int(self.found.sum())}'
+                                                    if self.a.bump_memory else ''))
         self.done = True
 
 
@@ -612,6 +669,8 @@ class Mission(Node, Localization, Execution, Safety):
         self.door_ev, self.side_r = None, []
         self.done, self.t0, self.gt = False, None, None
         self.n_dec, self.n_unvisited, self.next_dump = 0, 0, 0.0
+        self.found = np.zeros(self.m.occ.shape, bool)                # OURS: bump memory (--bump-memory)
+        self.lat_bias, self.bias_until, self.n_avoid = 0.0, 0.0, 0
         self.door_c = tuple(a.door)
         self.model = Room206Nav(self.m, doorway(self.m, self.door_c, radius=0.25))   # for ok, D and the fallback
         q = qos_profile_sensor_data
@@ -646,6 +705,8 @@ def arguments(argv=None):
     ap.add_argument('--calib', help='IR calibration JSON of tools/ir_calib.py (Step 9)')
     ap.add_argument('--one-move', type=int, nargs=2, metavar=('D', 'K'),
                     help='execute only the macro-action (d, k) and STOP (Step 9, real move statistics)')
+    ap.add_argument('--bump-memory', action='store_true',
+                    help='OURS: shift away from a side bump, route around a front bump (off = the reference)')
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--timeout', type=float, default=600.0)
     ap.add_argument('--debug-gt', action='store_true', help='simulation: log /sim_ground_truth_pose')

@@ -1,0 +1,1 @@
+{"world": "room206_v1", "k": "1", "result": "STOP", "success": 1, "stop_err": 0.177, "t": 213.7, "dist": 18.79, "bumps": 3, "p_door": "1.00", "decisions": "69", "unvisited": "0", "end_x": 0.043, "end_y": 10.782, "wall_s": 1701, "events": "BUMP zone F | BUMP zone F"}
