@@ -1,0 +1,1 @@
+{"world": "room206_v2", "k": "8", "result": "STOP door", "success": 1, "stop_err": 0.077, "t": 215.2, "dist": 18.47, "bumps": 3, "p_door": "1.00", "decisions": "65", "unvisited": "0", "end_x": -0.074, "end_y": 10.727, "wall_s": 1308, "events": "BUMP zone R | BUMP zone F | DOORCHECK run=4.48 gap=0.64 front=True -> door"}

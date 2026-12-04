@@ -1,0 +1,5 @@
+selftest PASS
+Summary: 1 package finished [3.84s]
+m3e mission
+usage: mission [-h] [--map MAP] [--q Q] [--start START START START]
+               [--start-sigma START_SIGMA] [--door DOOR DOOR]

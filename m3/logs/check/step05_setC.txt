@@ -1,0 +1,9 @@
+success 38/40 = 95% (95% Wilson interval 83-99%)
+successful trials: median stop error 0.06 m, median time 196 s, mean bumps 8.5
+-> logs/ours_final/sim_trials.png
+sim     k=1: 1394 moves, step_p ((0, 0.039), (1, 0.93), (2, 0.03))   (model ((0, 0.015), (1, 0.97), (2, 0.015)))
+sim     k=2: 1047 moves, step_p ((0, 0.001), (1, 0.06), (2, 0.908), (3, 0.031))   (model ((1, 0.025), (2, 0.95), (3, 0.025)))
+sim     slip 0.063   (model 0.01)
+40 logs, 9373 samples: median error 0.106 m, 90th percentile 0.242 m, error > 2 sd in 4.3% (calibrated: about 2%)
+-> /m3e/paper/figures/team09_qlearn.pdf
+-> /m3e/paper/figures/team09_sim_paths.pdf

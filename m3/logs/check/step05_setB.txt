@@ -1,0 +1,8 @@
+room206_v3    9 yes   0.30  222.1  19.40     4  STOP
+success 37/40 = 92% (95% Wilson interval 80-97%)
+successful trials: median stop error 0.06 m, median time 205 s, mean bumps 9.2
+-> logs/ours_bm/sim_trials.png
+sim     k=1: 1385 moves, step_p ((0, 0.066), (1, 0.897), (2, 0.037))   (model ((0, 0.015), (1, 0.97), (2, 0.015)))
+sim     k=2: 1015 moves, step_p ((1, 0.054), (2, 0.91), (3, 0.035))   (model ((1, 0.025), (2, 0.95), (3, 0.025)))
+sim     slip 0.061   (model 0.01)
+40 logs, 9071 samples: median error 0.100 m, 90th percentile 0.248 m, error > 2 sd in 8.6% (calibrated: about 2%)

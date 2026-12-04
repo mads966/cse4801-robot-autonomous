@@ -1,0 +1,13 @@
+reference        seed 0: true cell 30/30 ret   -23.1 bumps  0.00 | belief 30/30 ret   -62.3 bumps  1.40 | belief, NOISY 26/30 ret  -437.9 bumps 14.10
+reference        seed 1: true cell 30/30 ret   -26.3 bumps  0.00 | belief 29/30 ret  -158.2 bumps  4.77 | belief, NOISY 25/30 ret  -546.7 bumps 18.13
+reference        seed 2: true cell 30/30 ret   -20.8 bumps  0.00 | belief 29/30 ret   -89.0 bumps  1.90 | belief, NOISY 27/30 ret  -229.2 bumps  5.20
+reference        seed 3: true cell 30/30 ret   -21.9 bumps  0.07 | belief 30/30 ret   -47.6 bumps  0.93 | belief, NOISY 30/30 ret  -122.0 bumps  3.53
+reference        seed 4: true cell 30/30 ret   -27.4 bumps  0.00 | belief 28/30 ret  -226.1 bumps  6.93 | belief, NOISY 29/30 ret  -257.7 bumps  7.37
+ours_p0.3        seed 0: true cell 30/30 ret   -29.7 bumps  0.00 | belief 29/30 ret  -121.1 bumps  2.63 | belief, NOISY 26/30 ret  -399.3 bumps 11.80
+ours_p0.3        seed 1: true cell 30/30 ret   -28.0 bumps  0.00 | belief 29/30 ret  -145.9 bumps  4.20 | belief, NOISY 27/30 ret  -370.7 bumps 11.60
+ours_p0.3        seed 2: true cell 30/30 ret   -30.5 bumps  0.00 | belief 30/30 ret   -53.2 bumps  0.70 | belief, NOISY 26/30 ret  -391.2 bumps 11.60
+ours_p0.3        seed 3: true cell 30/30 ret   -28.9 bumps  0.00 | belief 30/30 ret   -61.9 bumps  0.70 | belief, NOISY 24/30 ret  -305.3 bumps  6.50
+ours_p0.3        seed 4: true cell 30/30 ret   -35.3 bumps  0.00 | belief 29/30 ret  -107.0 bumps  2.27 | belief, NOISY 25/30 ret  -461.0 bumps 14.67
+reference        ALL 5 seeds: true cell 150/150 ret   -23.9 bumps  0.01 | belief 146/150 ret  -116.6 bumps  3.19 | belief, NOISY 137/150 ret  -318.7 bumps  9.67
+ours_p0.3        ALL 5 seeds: true cell 150/150 ret   -30.5 bumps  0.00 | belief 147/150 ret   -97.8 bumps  2.10 | belief, NOISY 128/150 ret  -385.5 bumps 11.23
+-> paper/team09_seed_table.tex
