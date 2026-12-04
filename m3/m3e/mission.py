@@ -320,7 +320,7 @@ class Localization:
             np.savez(os.path.join(self.a.dump_particles, f'particles_{self.next_dump:04.1f}.npz'), x=self.pf.P['x'],
                      y=self.pf.P['y'], w=self.pf.w, gt=np.array(self.gt or (np.nan, np.nan)), t=self.now() - self.t0,
                      cell=np.array(self.m.center(*self.mode_cell())))
-            self.next_dump += 2.0
+            self.next_dump += self.a.dump_every
         if not self.done:
             x, y = self.mean()
             gt = f' gt=({self.gt[0]:.2f},{self.gt[1]:.2f})' if self.gt else ''
@@ -739,6 +739,8 @@ def arguments(argv=None):
     ap.add_argument('--debug-gt', action='store_true', help='simulation: log /sim_ground_truth_pose')
     ap.add_argument('--log-windows', action='store_true', help='print the classes of every window (WIN lines)')
     ap.add_argument('--dump-particles', metavar='DIR', help='save the particles every 2 m driven (Step 2)')
+    ap.add_argument('--dump-every', type=float, default=2.0,
+                    help='OURS: m driven between two particle dumps (2 m in the reference; 0.1 for a video)')
     return ap.parse_known_args(argv)
 
 
