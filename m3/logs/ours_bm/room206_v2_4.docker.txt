@@ -1,0 +1,2 @@
+[37;1m2026-12-04 02:47:36.720 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastrtps_port7027: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+{"world": "room206_v2", "k": "4", "result": "STOP door", "success": 1, "stop_err": 0.065, "t": 205.8, "dist": 18.15, "bumps": 4, "p_door": "1.00", "decisions": "64", "unvisited": "0", "end_x": -0.07, "end_y": 10.715, "wall_s": 1846, "events": "BUMP zone R | BUMP zone R | BUMP zone R | BUMP zone F | DOORCHECK run=4.65 gap=0.63 front=True -> door"}

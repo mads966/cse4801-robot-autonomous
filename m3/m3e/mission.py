@@ -68,6 +68,8 @@ Q_BIAS = 0.008                 # rad per sqrt(m) driven: random walk of each par
 BIAS0 = 0.045                  # rad, initial spread of the heading bias (the robot is placed by hand, up to 4 deg)
 SIGMA_R = 0.03                 # m, side wall range: IR against the map (IR noise plus the grid's wall placement)
 FLOOR_R = 0.05                 # likelihood floor, for a wall seen behind a chair that the map does not have
+CONTACT_S = 1.0                # OURS (--slip-aware): s after a bump during which the robot counts as in contact
+KICK_SD = 0.05                 # OURS (--slip-aware): m, scatter of the particles at the start of a contact
 SIDE_SIN = {'side_left': math.sin(math.radians(75)), 'left': math.sin(math.radians(50)),
             'right': math.sin(math.radians(75)), 'front_right': math.sin(math.radians(50))}
 
@@ -105,12 +107,28 @@ class Room206Filter(FilterModel):
         self.m = m
 
     def transition(self, P, u, rng):
-        """ds along each particle's heading, plus noise growing with sqrt(ds); the bias takes a random walk."""
-        ds, theta = u
-        n, s = len(P['x']), math.sqrt(abs(ds))
+        """ds along each particle's heading, plus noise growing with sqrt(ds); the bias takes a random walk.
+        OURS (--slip-aware): u = (ds, theta, contact). In contact (just after a bump, or something within 7 cm in
+        front) the wheels can turn without the robot moving, so a particle moves forward only the fraction P['k'] of
+        ds; u = ('kick', sd) starts a contact: every particle is scattered by sd and draws its own fraction
+        k ~ U(0, 1), kept for the whole contact (a new draw per odometry message would average out to ds / 2)."""
+        n = len(P['x'])
+        if u[0] == 'kick':
+            P['x'] += u[1] * rng.standard_normal(n)
+            P['y'] += u[1] * rng.standard_normal(n)
+            P['k'] = rng.random(n)
+            return
+        ds, theta = u[0], u[1]
+        contact = len(u) > 2 and u[2]
+        s = math.sqrt(abs(ds))
         P['b'] += Q_BIAS * s * rng.standard_normal(n)
         th = theta + P['b']
-        da = ds + Q_ALONG * s * rng.standard_normal(n)
+        if contact and ds > 0:
+            if 'k' not in P:
+                P['k'] = rng.random(n)
+            da = ds * P['k'] + Q_ALONG * s * rng.standard_normal(n)
+        else:
+            da = ds + Q_ALONG * s * rng.standard_normal(n)
         dl = Q_ALONG * s * rng.standard_normal(n)
         P['x'] += da * np.cos(th) - dl * np.sin(th)
         P['y'] += da * np.sin(th) + dl * np.cos(th)
@@ -170,6 +188,9 @@ class Localization:
     def on_hazard(self, m):
         for d in m.detections:
             if d.type == d.BUMP:
+                if self.a.slip_aware and self.now() - self.t_bump > CONTACT_S:   # OURS: a new contact
+                    self.pf.predict(('kick', KICK_SD))
+                    self.n_kick += 1
                 f = d.header.frame_id
                 self.zone = ('L' if 'left' in f and 'front' not in f else
                              'R' if 'right' in f and 'front' not in f else 'F')
@@ -216,7 +237,9 @@ class Localization:
         self.travel += abs(ds)
         self.dist += abs(ds)
         if ds != 0.0:
-            self.pf.predict((ds, self.theta))
+            contact = self.a.slip_aware and (self.now() - self.t_bump < CONTACT_S or
+                                             (self.front() is not None and self.front() < 0.07))   # OURS
+            self.pf.predict((ds, self.theta, contact))
 
     def window(self):
         """Close the window every 0.1 m driven or 0.35 rad turned: classify each group and correct the belief."""
@@ -607,7 +630,8 @@ class Execution:
         x, y = self.mean()
         self.log(f'{why} est=({x:.2f},{y:.2f}) P(doorway)={self.p_region():.2f} decisions={self.n_dec} '
                  f'unvisited={self.n_unvisited}' + (f' avoid={self.n_avoid} found={int(self.found.sum())}'
-                                                    if self.a.bump_memory else ''))
+                                                    if self.a.bump_memory else '')
+                 + (f' contacts={self.n_kick}' if self.a.slip_aware else ''))
         self.done = True
 
 
@@ -671,6 +695,7 @@ class Mission(Node, Localization, Execution, Safety):
         self.n_dec, self.n_unvisited, self.next_dump = 0, 0, 0.0
         self.found = np.zeros(self.m.occ.shape, bool)                # OURS: bump memory (--bump-memory)
         self.lat_bias, self.bias_until, self.n_avoid = 0.0, 0.0, 0
+        self.n_kick = 0                                              # OURS: contacts seen (--slip-aware)
         self.door_c = tuple(a.door)
         self.model = Room206Nav(self.m, doorway(self.m, self.door_c, radius=0.25))   # for ok, D and the fallback
         q = qos_profile_sensor_data
@@ -707,6 +732,8 @@ def arguments(argv=None):
                     help='execute only the macro-action (d, k) and STOP (Step 9, real move statistics)')
     ap.add_argument('--bump-memory', action='store_true',
                     help='OURS: shift away from a side bump, route around a front bump (off = the reference)')
+    ap.add_argument('--slip-aware', action='store_true',
+                    help='OURS: in contact, trust only part of the wheel motion and scatter the belief (off = the reference)')
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--timeout', type=float, default=600.0)
     ap.add_argument('--debug-gt', action='store_true', help='simulation: log /sim_ground_truth_pose')

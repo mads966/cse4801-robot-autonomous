@@ -1,1 +1,13 @@
 nohup: ignoring input
+set B done at Fri Dec  4 02:26:57 EST 2026
+Archive:  /mnt/c/Users/nevai/Downloads/m3_slip_aware.zip
+  inflating: /home/nevaildem/air_ws/project/m3/m3e/mission.py  
+done room206_v0 1
+done room206_v0 0
+done room206_v0 2
+done room206_v0 3
+done room206_v0 5
+done room206_v0 4
+done room206_v0 6
+done room206_v0 7
+Terminated
