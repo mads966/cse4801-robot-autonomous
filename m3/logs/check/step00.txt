@@ -1,0 +1,7 @@
+key                       site.yaml   measured     diff
+room.W                        8.900      8.839   -0.061
+room.L                       11.100      6.960   -4.140  >= one cell
+door.width                    0.900      0.889   -0.011
+table.sx                      1.800      1.524   -0.276  >= one cell
+table.sy                      0.600      0.610   +0.010
+2 difference(s) of one map cell or more

@@ -89,7 +89,7 @@ ros2 topic echo /sim_ground_truth_pose --once --field pose.pose.position' 2>&1 |
 GUI check (Gazebo window, CPU only): `room206_v0` with the robot at the start (`img/step01_gazebo_start.png`);
 teleop into a table leg gave `BUMP` (`type: 1`) on `bump_front_left` (`img/step01_bump.png`, `logs/check/step01_bump.txt`).
 
-### Step 2. Localization on the known map (code and checks done, Neva; trial check next)
+### Step 2. Localization on the known map (done, Neva)
 
 ```bash
 m3 "python3 provided/examples/corridor.py | tail -1"
@@ -99,6 +99,17 @@ m3 "python3 provided/examples/corridor.py | tail -1"
 Our room model `Room206Filter` on three pieces of evidence, the IR model and the window classes: **all six lines identical
 to the handout** (`before [0.458 9.081] 0.328` ... `class [0.305 9.572] 0.29 696`, `[-0.0, 0.115, 0.155, None]`,
 `{'L': 2, 'F': 0, 'R': 1} {'L': 1, 'F': 2, 'R': 2}`), see `logs/check/step02.txt`.
+
+One trial with the particles saved every 2 m, and the belief along it (`logs/check/belief_v1_1.png`):
+
+```bash
+docker run --rm -e ROS_DOMAIN_ID=12 -v "$PWD:/m3e" air-robotics:create3 /m3e/sim/in_sim.sh room206_v1 7.867 8.882 3.1120 \
+    python3 /m3e/trial.py room206_v1 1 /m3e/logs/check/trials.csv --dump-particles /m3e/logs/check/p_v1_1
+m3 "python3 tools/belief_check.py logs/check/room206_v1_1.log --route --particles logs/check/p_v1_1 -o logs/check/belief_v1_1.png"
+```
+
+216 evidence windows (handout: about 200); STOP in the doorway, stop error 0.077 m. Belief error median 0.12 m, max
+0.30 m: it grows in the open lane and the aisle (no IR return) and drops at contacts and at the door check's anchor.
 
 ### Step 3. Q-learning in the model (done, Neva)
 
@@ -121,6 +132,72 @@ Model test (30 episodes each; **identical to the handout**):
 |---|---|---|---|
 | Q table (`q206.npy`) | 30/30, return -23.1, 0 bumps | 30/30, return -62.3, 1.40 bumps | 26/30, return -437.9, 14.10 bumps |
 | greedy on D | 30/30, return -24.0, 0.13 bumps | 30/30, return -46.5, 0.90 bumps | 27/30, return -249.7, 7.80 bumps |
+
+### Steps 4-5. The mission in Gazebo: 40 trials per set (done, Neva)
+
+`trials.py` runs the 40 starts of `worlds/starts.csv` (4 worlds x 10), 2 at a time, one container each; about 9 hours
+per set on our laptop. `trial.py`'s wall-time limit was raised from 1500 s to 3600 s (see `logs/check/checks.md`).
+
+```bash
+nohup python3 trials.py > logs/trials_ref_run.txt 2>&1 &                                       # A: reference
+nohup python3 trials.py --out logs/ours_bm/sim_trials.csv -- --bump-memory > logs/trials_bm_run.txt 2>&1 &     # B
+nohup python3 trials.py --out logs/ours_final/sim_trials.csv -- --q /m3e/q206_sim.npy --bump-memory --slip-aware \
+    > logs/trials_final_run.txt 2>&1 &                                                         # C: final mission
+python3 trials.py --skip-done ...                       # rerun only the missing rows after an interruption
+m3 "python3 tools/plot_trials.py logs/ours_final/sim_trials.csv -o logs/ours_final/sim_trials.png"
+m3 "python3 tools/moves.py logs/moves_sim.csv"           # Gazebo move statistics
+m3 "python3 tools/belief_check.py logs/ours_final/room206_v*.log"   # belief calibration
+m3 "python3 m3e/qlearn.py --moves logs/moves_sim.csv --tag _sim -o q206_sim.npy"   # retrain on the Gazebo moves
+```
+
+| Set | Success (95 % Wilson) | per world v0/v1/v2/v3 | Stop err. | Time | Bumps/trial | Belief error > 2 sd |
+|---|---|---|---|---|---|---|
+| A: reference | 24/40 (45-74 %) | 10/9/5/0 | 0.06 m | 198 s | 46.0 | 44.0 % |
+| B: reference table + `--bump-memory` | 37/40 (80-97 %) | 10/8/10/9 | 0.06 m | 205 s | 13.5 | 8.6 % |
+| **C: `q206_sim.npy` + `--bump-memory` + `--slip-aware`** | **38/40 (83-99 %)** | 10/8/10/10 | 0.06 m | 196 s | 8.1 | 4.3 % |
+
+Gazebo moved one cell for a one-cell command in 0.915 of 1095 moves (model 0.97), two cells for a two-cell command
+in 0.914 of 824 (model 0.95), and slipped sideways in 0.06 (model 0.01): every value differs by 0.03 or more, so the
+table was retrained (`q206_sim.npy`) and the 40 trials were run again with it (set C). **Set C is the mission that
+runs on the robot.**
+
+### Step 6. Safety test in simulation (done, Neva)
+
+```bash
+docker run --rm -e ROS_DOMAIN_ID=11 -v "$PWD:/m3e" air-robotics:create3 /m3e/sim/in_sim.sh room206_v0 7.9 8.9 3.1416 \
+    python3 /m3e/tools/safety_test.py > logs/check/step06.txt 2>&1
+```
+
+5 of 6 PASS (limits: max 0.150 m/s, 0.191 rad/s). "stale: stops within 1 s" fails only because the test measures
+wall-clock time while the simulation runs at 0.23x real time (see `logs/check/checks.md`).
+
+Laptop network for the robot (Windows, once): `[wsl2] networkingMode=mirrored` in `%UserProfile%\.wslconfig`,
+`wsl --shutdown`, and in an administrator PowerShell
+`Set-NetFirewallHyperVVMSetting -Name '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' -DefaultInboundAction Allow`.
+
+### Step 8. Package (done, Neva; robot part next)
+
+```bash
+m3 "cd /tmp && colcon build --base-paths /m3e --packages-select m3e --build-base /tmp/build --install-base /tmp/install \
+    && source /tmp/install/setup.bash && ros2 pkg executables m3e && ros2 run m3e mission --help | head -2"
+```
+
+### Steps 7-11. The real Create 3 in room 206 (next)
+
+The mission on the robot (set C):
+
+```bash
+ros2 run m3e mission --q $(ros2 pkg prefix m3e)/share/m3e/q206_sim.npy --bump-memory --slip-aware \
+    --calib logs/ir_calib.json --r-ref <R_REF of Step 9> --ros-args -p use_sim_time:=false -p stamped:=<Step 7b>
+```
+
+### Paper
+
+```bash
+m3 "python3 paper/make_figures.py"      # paper/figures/team09_qlearn.pdf, team09_sim_paths.pdf
+m3 "python3 paper/make_tables.py"       # paper/tables/team09_tab_*.tex and every number quoted in the text
+m3 "python3 tools/seed_compare.py -j 2 --latex paper/team09_seed_table.tex"   # the 5-seed comparison
+```
 
 ---
 
@@ -171,3 +248,25 @@ varies more between two sets of 30 episodes than between tables, so 30 episodes 
 negative result.
 
 ---
+
+### Execution: bump memory (`--bump-memory`, Neva)
+
+**Problem.** A fixed table chooses the same action every time it estimates the same cell, so the reference robot hit
+the same unmapped chair up to 192 times and never got through the aisle of v3 (0/10).
+**Change.** After a side bump the robot holds its line 0.04 m further from that side (at most 0.10 m) for 0.6 m;
+after a front bump the cell the blocked action was entering (one cell ahead of s_hat) becomes a found obstacle,
+`Room206Nav.update` recomputes D, and a table action entering a found cell is replaced by greedy-on-D (`DECIDE
+AVOID`). **Result (A vs B, same 40 starts):** 24/40 -> 37/40, bumps per trial 46.0 -> 13.5.
+
+### Localization: slip-aware motion model (`--slip-aware`, Neva)
+
+**Problem.** The reference belief was overconfident (error > 2 RMS radii in 44 % of samples, 64 % in failed trials),
+because the wheels keep turning against an unmapped chair and the odometry counts motion that did not happen.
+**Change.** For 1 s after a bump, or while the front IR reads < 0.07 m, each particle moves only k_i of the forward
+odometry, with k_i ~ U(0, 1) drawn once per contact; at the start of a contact the particles are scattered by 0.05 m.
+**Result:** error > 2 sd in 4.3 % of samples in set C (8.6 % in B, 44.0 % in A), median error 0.11 m.
+
+### Stopping rule
+
+c_F = 200 s (a wrong stop costs a full rerun; our median trial time), c_M = 50 s (going on when already in the
+doorway: about two macro-actions and a door check), p* = c_F / (c_F + c_M) = 0.8.

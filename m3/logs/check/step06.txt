@@ -1,0 +1,7 @@
+FAIL stale: stops within 1 s
+PASS stale: stays stopped
+PASS stale: drives on after the sensor returns
+PASS Ctrl-C: last command is zero
+PASS Ctrl-C: robot stops within 1 s
+PASS limits: max |v| = 0.150 <= 0.2, max |w| = 0.191 <= 1.2 (103 commands)
+SOME FAILED

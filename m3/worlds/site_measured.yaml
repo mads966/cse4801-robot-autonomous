@@ -1,0 +1,14 @@
+# Room 206, measured with a tape on 2026-12-04 (Ivan Marriott; sheet "Robot AI meshurments - Sheet1", values in
+# inches, converted here to meters: 1 in = 0.0254 m). Same keys as worlds/site.yaml, so that
+#     python3 tools/site_diff.py worlds/site.yaml worlds/site_measured.yaml
+# prints each measured number next to the floor-plan value. Only the keys that the sheet gives without ambiguity
+# are filled in; the positions of the door, the rows, the aisle and the cabinet in the room's frame were not
+# measured from the SW corner and are left out.
+room:
+  W: 8.839        # "room x length" 348 in
+  L: 6.960        # "room y length" 274 in  -- 4.1 m less than site.yaml (11.1 m): to be re-measured on site
+door:
+  width: 0.889    # "door way width" 35 in
+table:
+  sx: 1.524       # table "length" 60 in (site.yaml: nominal 1.8 m; the length fits the block)
+  sy: 0.610       # table "width" 24 in
