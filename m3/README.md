@@ -182,14 +182,111 @@ m3 "cd /tmp && colcon build --base-paths /m3e --packages-select m3e --build-base
     && source /tmp/install/setup.bash && ros2 pkg executables m3e && ros2 run m3e mission --help | head -2"
 ```
 
-### Steps 7-11. The real Create 3 in room 206 (next)
+### Steps 7-11. Running the mission on the real Create 3 (room 206)
 
-The mission on the robot (set C):
+Follow these steps in order. Do not skip to Step 8: without Steps 3-7 the robot cannot be seen from the laptop, and
+without the IR calibration (Step 6) it drives on the simulator's sensor values and gets lost.
+
+**Rules (handout, Step 6):** the instructor or a TA in the room; one person walking beside the robot, ready to lift
+it (lifting stops the motors); battery at 80 % or more; the robot signed out and back in. Do not change the code in
+the repository; if you test something, keep the outputs and send them to Neva.
+
+**Step 1. Get the code** (Ubuntu terminal, on the laptop)
 
 ```bash
-ros2 run m3e mission --q $(ros2 pkg prefix m3e)/share/m3e/q206_sim.npy --bump-memory --slip-aware \
-    --calib logs/ir_calib.json --r-ref <R_REF of Step 9> --ros-args -p use_sim_time:=false -p stamped:=<Step 7b>
+cd ~/air_ws/project && git fetch && git checkout milestone3 && git pull
 ```
+
+**Step 2. Build the simulator image** (once per laptop; it also has the Create 3 message types)
+
+```bash
+cd ~/air_ws/project/m3 && docker build -t air-robotics:create3 sim
+```
+
+**Step 3. Put the laptop on the robot's network** (once per laptop)
+
+- The laptop and the robot must be on the same Wi-Fi: 2.4 GHz, not a guest network (ask the TA which one).
+- Windows with WSL: WSL must use mirrored networking, or the robot's topics never reach it. Write the two lines
+  `[wsl2]` and `networkingMode=mirrored` into `C:\Users\<you>\.wslconfig`, then in an **administrator** PowerShell:
+
+```powershell
+Set-NetFirewallHyperVVMSetting -Name '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' -DefaultInboundAction Allow
+wsl --shutdown
+```
+
+- Reopen Ubuntu and check: `wslinfo --networking-mode` must print `mirrored`.
+
+**Step 4. Power on the robot**
+
+- Put the robot on its plugged-in dock; wait until the light ring is solid white and it plays its sound.
+- Its ROS 2 domain ID and Wi-Fi are set on its web page (hold buttons 1 and 2 for 3 s, join the `Create-XXXX`
+  Wi-Fi, open http://192.168.10.1): Application > Configuration: domain ID, RMW `rmw_fastrtps_cpp`; Connect: the
+  room's Wi-Fi. Note the domain ID.
+
+**Step 5. Open a terminal that can talk to the robot** (every session; replace `<ID>` with the robot's domain ID)
+
+```bash
+docker run -it --rm --net=host -e ROS_DOMAIN_ID=<ID> -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp \
+    -v ~/air_ws/project/m3:/m3e -w /m3e air-robotics:create3 bash
+source /opt/ros/jazzy/setup.bash
+ros2 topic list --no-daemon --spin-time 10      # must list /ir_intensity /odom /hazard_detection /imu /cmd_vel ...
+ros2 topic info /cmd_vel                        # Twist -> use stamped:=false below; TwistStamped -> stamped:=true
+ros2 topic echo /battery_state --once           # percentage must be 0.8 or more
+```
+
+If only `/parameter_events` and `/rosout` appear: wrong domain ID, different Wi-Fi, or WSL not mirrored (Step 3).
+If topics appear but `ros2 topic echo /ir_intensity` prints nothing, the robot's firmware is ROS 2 Humble: ask Neva
+(the same commands then run in a `ros:humble` container).
+
+**Step 6. Calibrate the IR sensors** (Step 9 of the handout; once per session, before any mission)
+
+For each of the 7 sensors (`side_left left front_left front_center_left front_center_right front_right right`),
+facing the wall at 1, 2, ..., 20 cm (tape marks), then the fit and the wall-servo range:
+
+```bash
+python3 tools/ir_calib.py record --sensor front_center_left --dist 0.05      # one call per sensor and distance
+python3 tools/ir_calib.py record --sensor front_center_left --dist 0.05 --target table_leg
+python3 tools/ir_calib.py fit logs/ir_raw.csv -o logs/ir_calib.json
+python3 tools/ir_calib.py rref --calib logs/ir_calib.json                    # robot at 0.30 m from a wall on its left
+```
+
+Write down the `--r-ref` value it prints.
+
+**Step 7. Undock and check the odometry** (Step 8 of the handout)
+
+```bash
+ros2 action send_goal /undock irobot_create_msgs/action/Undock "{}"
+python3 tools/odom_check.py drive --distance 1.0     # 3 times; type the distance measured on the tape
+python3 tools/odom_check.py turn                     # 3 times
+```
+
+**Step 8. Run the mission** (our final version: Gazebo-move table, bump memory, slip-aware filter)
+
+Put the robot on the taped start (x 7.9, y 8.9: beside the cabinet, 1 m from the east wall), facing west.
+Terminal 1 records the trial, terminal 2 runs the mission (open terminal 2 with the same `docker run` as Step 5):
+
+```bash
+# terminal 1: record (k = trial number)
+ros2 bag record -o logs/real_<k> /ir_intensity /hazard_detection /imu /odom /mouse /cmd_vel /m3e/status
+# terminal 2: the mission
+python3 m3e/mission.py --q q206_sim.npy --bump-memory --slip-aware --calib logs/ir_calib.json --r-ref <Step 6> \
+    --ros-args -p use_sim_time:=false -p stamped:=<false or true, Step 5>
+```
+
+The robot stops by itself in the doorway (`STOP` on the console). Ctrl-C stops it at any time and sends a zero
+command; lifting the robot stops the motors at once. After `STOP` or `TIMEOUT`, Ctrl-C both terminals.
+
+**Step 9. Record the trial** (Step 10 of the handout; after every trial)
+
+Measure with a tape the distance from the robot's center to the middle of the doorway, take a photo of the chairs
+from the door, then:
+
+```bash
+python3 tools/real_trial.py <k> --stop-err <m> --placement "mark" --photo photos/real_<k>.jpg
+```
+
+Repeat Steps 8-9 at least 10 times (trials 1-3 from the mark, the others with a small placement error that you
+measure), with a video of every trial.
 
 ### Paper
 
