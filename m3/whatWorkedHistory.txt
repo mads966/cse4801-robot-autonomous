@@ -1,0 +1,174 @@
+myname@myname-Apple-Virtualization-Generic-Platform:~/shared/shared/cse4801-robot-autonomous/m3$ history
+    1  cd sh*/s*/cse*
+    2  ls
+    3  cd Experiments
+    4  ls
+    5  cat commandsToTry2.txt
+    6  python3 Scripts/fake_pose.py --ros-args -p use_sim_time:=true
+    7  ls
+    8  cat commandsToTry5.txt
+    9  history
+   10  cd ../..;cd s*/cse*
+   11  source /opt/ros/jazzy/setup.bash && source ./install/setup.bash && cd . &&   ros2 run project1_bringup replan_test --ros-args -p use_sim_time:=true -p goal:='[0.0, 0.0, 3.1416]' -p drop_after:=8.0   2>&1 | tee m2/logs/replan_terminal.txt
+   12  ls
+   13  cd ../../..; cds*/cse*
+   14  cd ..
+   15  ip addr show enp0s1
+   16  ip route
+   17  ip addr
+   18  sudo dhclient -r enp0s1 && sudo dhclient enp0s1
+   19  apt install dhclient
+   20  sudo poweroff
+   21  cd s*/sh*
+   22  ls
+   23  cat mountDrive.txt
+   24  ls
+   25  lssudo mount -t virtiofs share ~/shared
+   26  sudo mount -t virtiofs share ~/shared
+   27  cd s*/sh*
+   28  ls
+   29  cat clipBoard.txt
+   30  nano clipBoard.txt
+   31  ls
+   32  cat mountDrive.txt
+   33  sudo mount -t virtiofs share ~/shared
+   34  ping 192.168.10.1
+   35  cd s*/sh*
+   36  ls
+   37  cd rea*
+   38  ls
+   39  cd *
+   40  cd test
+   41  ls
+   42  source ./bashrc
+   43  drive_forward.py
+   44  python3 drive_forward.py
+   45  ros2 topic list
+   46  sudo -v
+   47  ls
+   48  cat ../../../clipBoard.txt
+   49  bash ../../../clipBoard.txt
+   50  cat ../../../clipBoard.txt
+   51  bash ../../../clipBoard.txt
+   52  sudo apt install -y iptables
+   53  ros2 daemon stop
+   54  ros2 topic list --no-daemon --spin-time 15
+   55  sudo iptables -t nat -A OUTPUT -d 10.154.28.194 -j DNAT --to-destination 192.168.10.1
+   56  ros2 topic pub --rate 10 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.1}}"
+   57  sudo iptables -t nat -L OUTPUT -n
+   58  nano smartTest
+   59  cat smartTest
+   60  ros2 topic list --no-daemon --spin-time 15
+   61  ros2 topic pub --rate 10 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.1}}"
+   62  nano fixedIt.txt
+   63  ros2 topic list --no-daemon --spin-time 15
+   64  ros2 topic info /cmd_vel -v
+   65  ros2 topic pub --rate 10 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.1}}"
+   66  cd ~; cd ~/shared/shared/realRobotTests/my_create3_bot/test
+   67  ls
+   68  ros2 topic echo /ir_intensity --once
+   69  ros2 topic echo /ir_intensity
+   70  ros2 topic list --no-daemon --spin-time 15
+   71  ros2 topic echo /ir_intensity --spin-time 15
+   72  ros2 topic pub --rate 10 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.1}}"
+   73  cd ~; cd ~/shared/shared/realRobotTests/my_create3_bot/test
+   74  ls
+   75  cd ~; cd ~/shared/shared/realRobotTests/my_create3_bot/test
+   76  ls
+   77  ros2 topic list --no-daemon --spin-time 15
+   78  cat bashrc
+   79  source bashrc
+   80  ls
+   81  cat fixedIt.txt
+   82  sudo iptables -t nat -A OUTPUT -d 10.154.28.194 -j DNAT --to-destination 192.168.10.1
+   83  ros2 topic list --no-daemon --spin-time 15
+   84  ros2 topic pub --rate 10 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.1}}"
+   85  hystory
+   86  history
+   87  sudo iptables -t nat -L OUTPUT -n
+   88  ros2 topic list --no-daemon --spin-time 15
+   89  ros2 topic pub --rate 10 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.1}}"
+   90  python3 ~/shared/shared/cse4801-robot-autonomous/m3/m3e/mission.py --q q206_sim.npy --bump-memory --slip-aware --calib logs/ir_calib.json --r-ref <Step 6>     --ros-args -p use_sim_time:=false -p stamped:=<false or true, Step 5>
+   91  python3 ~/shared/shared/cse4801-robot-autonomous/m3/m3e/mission.py --q q206_sim.npy --bump-memory --slip-aware --calib logs/ir_calib.json --r-ref <Step 6> --ros-args -p use_sim_time:=false -p stamped:=<false or true, Step 5>
+   92  python3 ~/shared/shared/cse4801-robot-autonomous/m3/m3e/mission.py --q q206_sim.npy --bump-memory --slip-aware --calib logs/ir_calib.json --r-ref <Step 6>     --ros-args -p use_sim_time:=false -p stamped:=<false or true, Step 5>
+   93  python3 ~/shared/shared/cse4801-robot-autonomous/m3/m3e/mission.py --q q206_sim.npy --bump-memory --slip-aware --calib logs/ir_calib.json --ros-args -p use_sim_time:=false -p stamped:=true
+   94  python3 ~/shared/shared/cse4801-robot-autonomous/m3/m3e/mission.py --q ~/shared/shared/cse4801-robot-autonomous/m3/q206_sim.npy --bump-memory --slip-aware --calib ~/shared/shared/cse4801-robot-autonomous/m3/logs/ir_calib.json --ros-args -p use_sim_time:=false -p stamped:=true
+   95  cd ~/shared/shared/cse4801-robot-autonomous/m3
+   96  python3 ~/shared/shared/cse4801-robot-autonomous/m3/m3e/mission.py --q ~/shared/shared/cse4801-robot-autonomous/m3/q206_sim.npy --bump-memory --slip-aware --calib ~/shared/shared/cse4801-robot-autonomous/m3/logs/ir_calib.json --ros-args -p use_sim_time:=false -p stamped:=true
+   97  sudo apt install -y ros-jazzy-irobot-create-msgs
+   98  python3 -c "from irobot_create_msgs.msg import HazardDetectionVector, IrIntensityVector; print('ok')"
+   99  python3 ~/shared/shared/cse4801-robot-autonomous/m3/m3e/mission.py --q ~/shared/shared/cse4801-robot-autonomous/m3/q206_sim.npy --bump-memory --slip-aware --calib ~/shared/shared/cse4801-robot-autonomous/m3/logs/ir_calib.json --ros-args -p use_sim_time:=false -p stamped:=true
+  100  ls
+  101  cd m3e
+  102  python3 ~/shared/shared/cse4801-robot-autonomous/m3/m3e/mission.py --q ~/shared/shared/cse4801-robot-autonomous/m3/q206_sim.npy --bump-memory --slip-aware --calib ~/shared/shared/cse4801-robot-autonomous/m3/m3e/logs/ir_calib.json --ros-args -p use_sim_time:=false -p stamped:=true
+  103  ls
+  104  python3 ~/shared/shared/cse4801-robot-autonomous/m3/m3e/mission.py --q ~/shared/shared/cse4801-robot-autonomous/m3/q206_sim.npy --bump-memory --slip-aware --calib ~/shared/shared/cse4801-robot-autonomous/logs/ir_calib.json --ros-args -p use_sim_time:=false -p stamped:=true
+  105  python3 ~/shared/shared/cse4801-robot-autonomous/m3/m3e/mission.py --q ~/shared/shared/cse4801-robot-autonomous/m3/q206_sim.npy --bump-memory --slip-aware --calib ~/shared/shared/cse4801-robot-autonomous/m3/logs/ir_calib.json --ros-args -p use_sim_time:=false -p stamped:=true
+  106  python3 tools/ir_calib.py record --sensor front_center_left --dist 0.05
+  107  python3 ../tools/ir_calib.py record --sensor front_center_left --dist 0.05
+  108  python3 tools/odom_check.py drive --distance 1.0
+  109  python3 ../tools/odom_check.py drive --distance 1.0
+  110  ros2 topic pub --rate 10 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.1}}"
+  111  ros2 topic list --no-daemon --spin-time 15
+  112  ls
+  113  cd ~/shared/shared/realRobotTests/my_create3_bot/test
+  114  ros2 topic list --no-daemon --spin-time 15
+  115  ls
+  116  scource bashrc
+  117  scorce bashrc
+  118  history
+  119  source bashrc
+  120  ros2 topic list --no-daemon --spin-time 15
+  121  sudo iptables -t nat -F OUTPUT
+  122  sudo iptables -t nat -L OUTPUT -n
+  123  ls
+  124  fixedIt.txt
+  125  cat fixedIt.txt
+  126  sudo iptables -t nat -A OUTPUT -d 10.154.28.194 -j DNAT --to-destination 192.168.10.1
+  127  ls
+  128  cat ./smartTest
+  129  jobs
+  130  bash ./smartTest
+  131  ros2 topic list --no-daemon --spin-time 15
+  132  sudo iptables -t nat -L OUTPUT -n
+  133  sudo iptables -t nat -F OUTPUT
+  134  sudo iptables -t nat -L OUTPUT -n
+  135  bash ./smartTest
+  136  jobs
+  137  ros2 topic list --no-daemon --spin-time 15
+  138  history
+  139  bash ./smartTest
+  140  ros2 topic list --no-daemon --spin-time 15
+  141  python3 tools/odom_check.py drive --distance 1.0
+  142  history
+  143  cd ~/shared/shared/realRobotTests/my_create3_bot/test
+  144  python3 tools/odom_check.py drive --distance 1.0
+  145  cd ~/shared/shared/cse4801-robot-autonomous/m3/m3e
+  146  cd ..
+  147  python3 tools/odom_check.py drive --distance 1.0
+  148  python3 tools/ir_calib.py record --sensor front_center_left --dist 0.05
+  149  python3 tools/ir_calib.py record --sensor front_center_left --dist 0.05 --target table_leg
+  150  python3 tools/ir_calib.py fit logs/ir_raw.csv -o logs/ir_calib.json
+  151  python3 tools/ir_calib.py rref --calib logs/ir_calib.json
+  152  python3 tools/odom_check.py turn
+  153  ros2 bag record -o logs/real_<k> /ir_intensity /hazard_detection /imu /odom /mouse /cmd_vel /m3e/status
+  154  ls
+  155  python3 ~/shared/shared/cse4801-robot-autonomous/m3/m3e/mission.py --q ~/shared/shared/cse4801-robot-autonomous/m3/q206_sim.npy --bump-memory --slip-aware --calib ~/shared/shared/cse4801-robot-autonomous/m3/logs/ir_calib.json --ros-args -p use_sim_time:=false -p stamped:=true
+  156  python3 ~/shared/shared/cse4801-robot-autonomous/m3/m3e/mission.py   --q ~/shared/shared/cse4801-robot-autonomous/m3/q206_sim.npy   --bump-memory --slip-aware --timeout 60   --ros-args -p use_sim_time:=false -p stamped:=true
+  157  ros2 topic echo /imu --once
+  158  ros2 topic list --no-daemon --spin-time 15
+  159  ros2 topic echo /imu --once
+  160  ros2 topic echo /odom --once
+  161  python3 ~/shared/shared/cse4801-robot-autonomous/m3/m3e/mission.py   --q ~/shared/shared/cse4801-robot-autonomous/m3/q206_sim.npy   --bump-memory --slip-aware --timeout 60   --ros-args -p use_sim_time:=false -p stamped:=true
+  162  ros2 topic pub --rate 10 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.1}}"
+  163  python3 ~/shared/shared/cse4801-robot-autonomous/m3/m3e/mission.py   --q ~/shared/shared/cse4801-robot-autonomous/m3/q206_sim.npy   --bump-memory --slip-aware --timeout 120   --ros-args -p use_sim_time:=false -p stamped:=true
+  164  ros2 topic pub -w 1 --rate 10 /cmd_vel geometry_msgs/msg/TwistStamped "{header: {frame_id: 'base_link'}, twist: {linear: {x: 0.1}}}"
+  165  ros2 topic list --no-daemon --spin-time 15
+  166  ros2 topic pub -w 1 --rate 10 /cmd_vel geometry_msgs/msg/TwistStamped "{header: {frame_id: 'base_link'}, twist: {linear: {x: 0.1}}}"
+  167  ros2 topic pub -w 1 --rate 10 /cmd_vel geometry_msgs/msg/TwistStamped "{header: {stamp: now, frame_id: 'base_link'}, twist: {linear: {x: 0.1}}}"
+  168  ros2 topic pub --rate 10 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.1}}"
+  169  ros2 topic pub --rate 10 /cmd_vel geometry_msgs/msg/TwistStamped "{header: {frame_id: 'base_link'}, twist: {linear: {x: 0.1}}}"
+  170  ros2 topic pub - --rate 10 /cmd_vel geometry_msgs/msg/TwistStamped "{header: {stamp: now, frame_id: 'base_link'}, twist: {linear: {x: 0.1}}}"
+  171  ros2 topic pub --rate 10 /cmd_vel geometry_msgs/msg/TwistStamped "{header: {stamp: now, frame_id: 'base_link'}, twist: {linear: {x: 0.1}}}"
+  172  python3 ~/shared/shared/cse4801-robot-autonomous/m3/m3e/mission.py   --q ~/shared/shared/cse4801-robot-autonomous/m3/q206_sim.npy   --bump-memory --slip-aware --timeout 60   --ros-args -p use_sim_time:=false -p stamped:=false
+  173  history
