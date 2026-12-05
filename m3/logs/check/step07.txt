@@ -1,0 +1,105 @@
+# Step 7, connection to the real Create 3 from Madison's laptop, 2026-12-05 (robot in the lab, not yet in room 206)
+# Robot web server (http://192.168.10.1, About): firmware I.0.0.FastDDS (ROS 2 Iron), SKU RCi3099, battery 100 %.
+# Application > Configuration: domain ID 0, namespace empty, RMW rmw_fastrtps_cpp (Save + Restart Application to clear
+# the 'middleware not installed' warning). Network: the laptop on the robot's own access point Create-88FA (192.168.10.2).
+# Laptop: ROS 2 Jazzy in the air-robotics:create3 image, docker run --net=host --ipc=host, WSL mirrored networking.
+# Note: with a second laptop connected to Create-88FA at the same time (a teammate's m3e_mission running), the topics
+# were listed but no message arrived (step07c below, 13:37); with this laptop alone every sensor topic arrived (step07d).
+
+## step07b: topic list and /cmd_vel type (13:16)
+=== topic list (10 s)
+/battery_state
+/cliff_intensity
+/cmd_audio
+/cmd_lightring
+/cmd_vel
+/cmd_vel_stamped
+/dock_status
+/hazard_detection
+/imu
+/interface_buttons
+/ir_intensity
+/ir_opcode
+/kidnap_status
+/mobility_monitor/transition_event
+/mouse
+/odom
+/parameter_events
+/robot_state/transition_event
+/rosout
+/slip_status
+/static_transform/transition_event
+/stop_status
+/tf
+/tf_static
+/wheel_status
+/wheel_ticks
+/wheel_vels
+=== /cmd_vel type
+Type: geometry_msgs/msg/Twist
+Publisher count: 1
+Subscription count: 1
+=== rates
+
+## step07c: with a teammate's laptop connected too (13:37)
+=== rates, 20 s per topic (expect /odom 20, /imu ~100, /ir_intensity ~62, /wheel_vels ~60, /battery_state ~0.1-1)
+/odom: no messages in 20 s
+/imu: no messages in 20 s
+/ir_intensity: no messages in 20 s
+/hazard_detection: no messages in 20 s
+/wheel_vels: no messages in 20 s
+/mouse: no messages in 20 s
+/battery_state: no messages in 20 s
+Done.
+
+## step07d: this laptop alone, after Restart Application (14:40)
+=== 1. what the robot advertises (15 s of discovery traffic)
+participant from 192.168.10.1    name=/              advertises: 192.168.10.1:7410 192.168.10.1:7411
+=== 2. no unreachable robot address found; no redirect needed
+=== 3. topic rates, 20 s each (expect /odom ~20, /imu ~100, /ir_intensity ~62)
+/odom: average rate: 19.651
+/imu: average rate: 11.348
+/ir_intensity: average rate: 62.417
+/hazard_detection: no messages in 20 s
+/battery_state: average rate: 0.205
+--- one IR reading:
+Done.
+
+## step07e: bumper watch and a 15 s bag of the trial topics (14:53), robot not moving
+>>> 1. PRESS THE BUMPER a few times now (15 s)
+>>> 2. recording 15 s of the trial topics (leave the robot alone)
+Duration:          9.710521757s
+Topic information: Topic: /battery_state | Type: sensor_msgs/msg/BatteryState | Count: 2 | Serialization Format: cdr
+                   Topic: /cmd_vel | Type: geometry_msgs/msg/Twist | Count: 0 | Serialization Format: cdr
+                   Topic: /hazard_detection | Type: irobot_create_msgs/msg/HazardDetectionVector | Count: 0 | Serialization Format: cdr
+                   Topic: /imu | Type: sensor_msgs/msg/Imu | Count: 317 | Serialization Format: cdr
+                   Topic: /ir_intensity | Type: irobot_create_msgs/msg/IrIntensityVector | Count: 589 | Serialization Format: cdr
+                   Topic: /mouse | Type: irobot_create_msgs/msg/Mouse | Count: 296 | Serialization Format: cdr
+                   Topic: /odom | Type: nav_msgs/msg/Odometry | Count: 191 | Serialization Format: cdr
+bag copied to logs/check/step07_bagtest
+Done.
+
+## step07f-h: /hazard_detection (15:24-15:31)
+# On the dock: the publisher (robot_state) is listed, but 0 messages in 15-30 s, also with the bumper pressed (07e, 07f, 07g).
+# Off the dock, with a direct rclpy subscriber (tools/hazard_probe.py): the type hashes of the robot's publisher and our
+# subscriber match, and the hazards arrive while the bumper is pressed and the robot lifted (11 messages in 30 s).
+# The real robot publishes /hazard_detection only while a hazard is active (no empty messages, unlike the simulation),
+# so 0 messages with nothing touching the robot is expected; on the dock no bump reached the laptop.
+>>> PRESS THE BUMPER a few times, then LIFT the robot ~3 s and put it down
+   0 s   hazard messages     0   ir messages     0
+   5 s   hazard messages     0   ir messages    20
+--- graph of /hazard_detection:
+  10 s   hazard messages     0   ir messages   226
+Node name: robot_state
+Node namespace: /
+Topic type hash: RIHS01_90913822b0a9155a64b12352ba73b2ca9248d73874ebf7700ed277b2dca57edd
+Endpoint type: PUBLISHER
+Node name: m3e_hazard_probe
+Node namespace: /
+Topic type hash: RIHS01_90913822b0a9155a64b12352ba73b2ca9248d73874ebf7700ed277b2dca57edd
+Endpoint type: SUBSCRIPTION
+  15 s   hazard messages    11   ir messages   384
+  20 s   hazard messages    11   ir messages   695
+  25 s   hazard messages    11   ir messages  1006
+hazards seen: {'BUMP bump_front_center': 2, 'STALL left_wheel': 7, 'STALL right_wheel': 8, 'CLIFF cliff_front_left': 7, 'CLIFF cliff_front_right': 7, 'CLIFF cliff_side_right': 5, 'BUMP bump_left': 1, 'BUMP bump_front_left': 1}
+Done.

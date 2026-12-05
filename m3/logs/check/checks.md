@@ -105,6 +105,26 @@ Laptop network (Step 6a, Windows side): WSL switched to mirrored networking (`.w
 
 Change: `setup.py` installs every table (`q206*.npy`) instead of only `q206.npy`, so that the robot can run the final mission's `q206_sim.npy`.
 
-## Steps 7, 8 (robot part), 9, 10, 11
+## Step 7. Network and ROS 2 connection to the real Create 3 (2026-12-05, Madison, robot in the lab)
+
+Laptop: Madison's, Windows 11 (build 26200) + WSL 2 (Ubuntu 24.04), Docker; the mission's image `air-robotics:create3`
+(ROS 2 Jazzy), run with `--net=host --ipc=host`. Step 6a on this laptop: mirrored networking and the Hyper-V inbound
+rule, talker/listener between two containers (`step06a_laptop_madison.txt`). Robot: firmware I.0.0.FastDDS (ROS 2 Iron,
+irobot_create_msgs 2.1.0, message files identical to Jazzy's 3.0.0), domain ID 0, RMW `rmw_fastrtps_cpp`. Network: the
+laptop on the robot's own access point `Create-88FA` (laptop 192.168.10.2, robot 192.168.10.1). Raw output: `step07.txt`.
+
+| Check | Handout | Ours | Difference and reason |
+|---|---|---|---|
+| `ros2 topic list` | about 25 topics | 27, among them `/cmd_vel /hazard_detection /imu /ir_intensity /mouse /odom /wheel_vels /battery_state` | none |
+| `ros2 topic info /cmd_vel` | Twist (Humble) or TwistStamped (newer) | `geometry_msgs/msg/Twist` on Iron firmware | the mission runs on the robot with `-p stamped:=false` |
+| `/ir_intensity` rate | about 62 Hz | 62.4 Hz | none |
+| `/odom` rate | about 20 Hz | 19.7 Hz | none |
+| `/imu` rate | not given | 11.3 Hz (20 s), 33 Hz in a 10 s bag | best-effort messages are probably dropped on the robot's 54 Mbit/s access point (802.11g); still enough for the mission's heading. To compare in room 206 on the class network |
+| `/battery_state` | percentage | 1.00 (web server); 0.2 Hz | none |
+| `/hazard_detection` | BUMP detections when the bumper is pressed | off the dock: BUMP, CLIFF and STALL while the bumper was pressed and the robot lifted; type hashes of the robot's publisher and our subscriber equal | the real robot publishes only while a hazard is active (the simulation also sends empty messages); the mission's `on_hazard` uses only the detections, so nothing changes. On the dock no bump reached the laptop |
+| a bag of the trial topics | every topic with messages | 15 s bag (`step07_bagtest/`): /ir_intensity 589, /imu 317, /mouse 296, /odom 191, /battery_state 2, /cmd_vel and /hazard_detection 0 | the robot did not move and nothing touched it |
+| two laptops on the robot at once | - | topics listed, no message delivered to either (13:37) | probably more traffic than the robot and its access point can carry; with one laptop everything arrived. One laptop at a time |
+
+## Steps 8 (robot part), 9, 10, 11
 
 To be added after the robot session in room 206.

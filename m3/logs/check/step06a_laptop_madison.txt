@@ -1,0 +1,55 @@
+# Step 6a, laptop network check on Madison's laptop (Windows 11 build 26200, WSL 2 Ubuntu 24.04, Docker), 2026-12-05
+# .wslconfig networkingMode=mirrored + Hyper-V firewall inbound Allow; then wslinfo, interfaces, and a talker/listener
+# between two --net=host containers (the robot itself served as the second machine in Step 7).
+
+=== .wslconfig now:
+[wsl2]
+networkingMode=mirrored
+=== Hyper-V firewall: allow inbound to WSL
+
+
+Name                  : {40E0AC32-46A5-438A-A0B2-2B479E8F2E90}
+DefaultInboundAction  : Allow
+DefaultOutboundAction : NotConfigured
+Enabled               : NotConfigured
+=== Windows Wi-Fi address (WSL should show the same one after the restart)
+10.152.48.37
+=== shutting WSL down
+
+done
+
+=== WSL interfaces (mirrored: you should see your Wi-Fi address here, not 172.x on eth0)
+lo 127.0.0.1/8
+lo 10.255.255.254/32
+eth1 10.152.48.37/18
+docker0 172.17.0.1/16
+=== wslinfo
+mirrored
+=== Windows Wi-Fi address
+10.152.48.37
+=== internet from WSL
+github.com HTTP 200
+=== docker after restart
+docker server 29.7.2
+=== ROS 2 in the course image
+RMW default: (unset)
+demo_nodes_cpp
+rmw_fastrtps_cpp
+teleop_twist_keyboard
+=== talker/listener across two containers with --net=host (Fast DDS, domain 9)
+[INFO] [1796491032.131103423] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+Done.
+
+# talker/listener with log output unbuffered (RCUTILS_LOGGING_BUFFERED_STREAM=0):
+=== 2. two containers, --net=host --ipc=host, talker log shown
+-- talker log:
+[INFO] [1796491748.766269122] [talker]: Publishing: 'Hello World: 1'
+[INFO] [1796491749.775514280] [talker]: Publishing: 'Hello World: 2'
+-- listener:
+[INFO] [1796491752.768330562] [listener]: I heard: [Hello World: 5]
+[INFO] [1796491753.776425983] [listener]: I heard: [Hello World: 6]
+write /dev/stdout: broken pipe
+-- what the listener container discovers:
+/chatter
+/parameter_events
+/rosout
