@@ -234,6 +234,8 @@ class Localization:
 
     def predict(self, ds):
         """At every /odom message: the motion update with the distance driven and the IMU heading."""
+
+        ds *= self.a.odom_scale#added
         self.travel += abs(ds)
         self.dist += abs(ds)
         if ds != 0.0:
@@ -656,12 +658,26 @@ class Safety:
 
     def stale(self, t):
         """True (and a zero command) when a sensor has been silent for STALE seconds."""
+        """
         if t - min(self.t_ir or 0, self.t_odom or 0) > self.STALE:
             if not self.waiting:
                 self.log('WAIT sensors silent')
             self.waiting = True
             self.send(0.0, 0.0)
             return True
+        self.waiting = False
+        return False
+        """
+        age_ir = t - self.t_ir if self.t_ir else float('inf')
+        age_odom = t - self.t_odom if self.t_odom else float('inf')
+        if max(age_ir, age_odom) > self.STALE:
+            if not self.waiting:
+                self.log(f'WAIT sensors silent: ir {age_ir:.1f}s odom {age_odom:.1f}s')
+            self.waiting = True
+            self.send(0.0, 0.0)
+            return True
+        if self.waiting:
+            self.log('RESUME sensors back')
         self.waiting = False
         return False
 
@@ -741,6 +757,7 @@ def arguments(argv=None):
     ap.add_argument('--dump-particles', metavar='DIR', help='save the particles every 2 m driven (Step 2)')
     ap.add_argument('--dump-every', type=float, default=2.0,
                     help='OURS: m driven between two particle dumps (2 m in the reference; 0.1 for a video)')
+    ap.add_argument('--odom-scale', type=float, default=1.0, help='multiplier on the distance from /odom (tape / odom, from tools/odom_check.py)')
     return ap.parse_known_args(argv)
 
 

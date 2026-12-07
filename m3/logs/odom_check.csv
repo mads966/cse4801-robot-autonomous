@@ -1,0 +1,2 @@
+mode,commanded,tape,odom,mouse,odom_err,mouse_err,imu_turn_deg,imu_err_deg
+drive,1.0,1.1176,1.007,1.0063,-0.1106,-0.1113,,
