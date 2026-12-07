@@ -240,7 +240,7 @@ class Localization:
         self.dist += abs(ds)
         if ds != 0.0:
             contact = self.a.slip_aware and (self.now() - self.t_bump < CONTACT_S or
-                                             (self.front() is not None and self.front() < 0.07))   # OURS
+                                             (self.front() is not None and self.front() < self.a.front_stop))   # OURS
             self.pf.predict((ds, self.theta, contact))
 
     def window(self):
@@ -443,7 +443,7 @@ class Execution:
         return False
 
     def contact(self, t):
-        return t - self.t_bump < 0.3 or (self.front() is not None and self.front() < 0.07)
+        return t - self.t_bump < 0.3 or (self.front() is not None and self.front() < self.a.front_stop)
 
     def execute(self, t):
         """Drive the macro-action: turn to its direction, then pursue the target cell's center (steering toward a
@@ -758,6 +758,8 @@ def arguments(argv=None):
     ap.add_argument('--dump-every', type=float, default=2.0,
                     help='OURS: m driven between two particle dumps (2 m in the reference; 0.1 for a video)')
     ap.add_argument('--odom-scale', type=float, default=1.0, help='multiplier on the distance from /odom (tape / odom, from tools/odom_check.py)')
+    ap.add_argument('--front-stop', type=float, default=0.07,
+                help='m: a front IR range below this counts as a contact, like a bump')
     return ap.parse_known_args(argv)
 
 
