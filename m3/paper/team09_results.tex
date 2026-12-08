@@ -1,0 +1,214 @@
+\subsection{Experimental Results: Simulation and the Real Create 3}
+\label{team09:sec:results}
+
+\paragraph{Learning.}
+Figure~\ref{team09:fig:qlearn} shows the learning curves for our five seeds.
+Every seed stays at zero success until about 10\,000 episodes and then jumps
+to 100\% by 12\,000, so training for 50\,000 episodes gave us a lot of margin.
+In Table~\ref{team09:tab:model} we tested the tables inside the grid model, 30
+episodes per condition: on the true cell, on a particle belief, and on a
+belief in the noisy model, where moves fail three times as often as in
+training. On the true cell, both the reference table and greedy-on-$D$ always
+reach the door. On a belief, the table bumps more (1.40 against 0.90 per
+episode), which is the price of acting on an estimate with a policy that was
+learned on the true state. Over all five seeds, our localization-aware
+training cut the bumps on a belief by about a third (3.19 to 2.10 per episode)
+with the same success. It did not help in the noisy model, because those
+bumps come from failed moves and not from a wrong cell, and its routes on the
+true cell are a bit longer (return $-30.5$ against $-23.9$). The table we
+retrained on the Gazebo move statistics reaches the door just as often but
+bumps more on a belief (4.53), since it was trained for a less reliable robot
+and takes riskier short moves in the model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/team09_qlearn.pdf}
+\caption{Learning curves: success of 20 greedy episodes from the marked
+start, every 1\,000 training episodes, for five seeds.}
+\label{team09:fig:qlearn}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lccc}
+\hline
+Policy & True cell & Belief & Belief, noisy \\
+\hline
+Q table (reference) & 30/30, 0.00 & 30/30, 1.40 & 26/30, 14.10 \\
+Greedy on $D$ & 30/30, 0.13 & 30/30, 0.90 & 27/30, 7.80 \\
+Q table (Gazebo moves) & 30/30, 0.00 & 29/30, 4.53 & 24/30, 23.70 \\
+\hline
+5 seeds, reference & 150/150, 0.01 & 146/150, 3.19 & 137/150, 9.67 \\
+5 seeds, $p_{\mathrm{loc}}=0.3$ & 150/150, 0.00 & 147/150, 2.10 & 128/150, 11.23 \\
+\hline
+\end{tabular}
+\caption{Policies tested in the grid model: episodes that reached the door,
+and bumps per episode.}
+\label{team09:tab:model}
+\end{table}
+
+\paragraph{Simulated trials.}
+We ran the 40 trials (4 worlds $\times$ 10 starts) three times with the same
+starts (Table~\ref{team09:tab:sim}): the reference mission (A), the reference
+table with our bump memory (B), and our final mission (C), which adds the
+table retrained on the Gazebo moves and the slip-aware filter. The reference
+reached the door in only 24 of 40 trials. It never made it through the worlds
+where a chair sticks into the aisle (5/10 in v2, 0/10 in v3,
+Figure~\ref{team09:fig:paths}). Bump memory alone raised this to 37/40, and
+the final mission reached 38/40 (10/10 in v0, v2 and v3, and 8/10 in v1) with
+82\% fewer bumps than the reference. The Wilson intervals of A and C do not
+overlap, so the improvement is not luck. When the robot did reach the door,
+all three versions stopped equally well (median stop error 0.06\,m), and the
+extra caution of B and C did not slow down the successful runs. Almost every
+decision was made in a state that training had visited (0, 2 and 0 decisions
+in unvisited states).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\hline
+Set & Success (95\% CI) & Stop err. & Time & Bumps \\
+\hline
+A: reference & 24/40 (45--74\%) & 0.06\,m & 198\,s & 46.0 \\
+B: + bump memory & 37/40 (80--97\%) & 0.06\,m & 205\,s & 13.5 \\
+C: final mission & 38/40 (83--99\%) & 0.06\,m & 196\,s & 8.1 \\
+\hline
+\end{tabular}
+\caption{The 40 simulated trials of each set: success with its Wilson
+interval, median stop error and time of the successful trials, and bumps per
+trial (all trials).}
+\label{team09:tab:sim}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/team09_sim_paths.pdf}
+\caption{True paths in the two worlds with a chair in the aisle: the
+reference mission (top) and our final mission (bottom). Solid green: stopped
+in the doorway; dashed red and $\times$: failed.}
+\label{team09:fig:paths}
+\end{figure}
+
+\paragraph{Localization in simulation.}
+During a trial, the estimation error grows while the robot crosses the open
+lane and the aisle, where no IR sensor sees anything and the belief only
+follows the odometry (up to 0.30\,m in our check trial). It drops back to a
+few centimeters at contacts and when the door check anchors the pose on the
+west and north walls. Over all trials, the reference belief was badly
+overconfident: its error was more than twice its RMS radius in 44.0\% of the
+samples instead of about 2\%, almost always while the robot was pushing
+against a chair. Fewer contacts (B) brought this down to 8.6\%, and our
+slip-aware motion model (C) to 4.3\%, with a median error of 0.11\,m.
+
+\paragraph{Failures in simulation.}
+All 16 failures of the reference were the same loop: the robot hit an
+unmapped chair (in the aisle of v2 and v3, or beside the west wall in v1),
+backed off, estimated the same cell, picked the same action and hit the chair
+again, up to 192 times, while the spinning wheels pushed the belief up to
+0.42\,m away from the true pose. Set B failed three times: once squeezed
+between the west wall and a chair, where the left and right bumps cancelled
+each other's side shifts; once 0.6\,m short of the door because the belief
+lagged 0.5\,m behind the robot and the door check never triggered; and once
+in a loop between three cells whose Q values were barely trained. The two
+failures of the final mission (v1, starts 4 and 6) are a two-cell loop
+beside a chair near the west wall: bump memory turned a blocked move west
+into a step east, and from that new cell the table chose west again. Keeping
+the detour until the robot has passed the obstacle would fix this loop.
+
+\paragraph{Move statistics.}
+The move statistics we measured in Gazebo were the same in all three sets (a
+one-cell command moved one cell in 0.90--0.93 of 1\,095 to 1\,394 moves, a
+two-cell command moved two cells in 0.91, and the robot slipped one cell
+sideways in 0.06), so they describe the simulated robot and not one
+controller. We did not get to measure them on the real robot.
+
+\paragraph{Physical experiments.}
+We ran the final mission on the room 206 Create~3 (firmware I.0.0, ROS~2
+Iron, Fast DDS) from a laptop running ROS~2 Jazzy, in two sessions, always
+from the taped start at $(7.9, 8.9)$ facing west. We did not have a working
+IR calibration: a quick attempt gave a flat 7--9 counts for the side-left
+sensor at every distance from 2 to 20~cm, so the mission used the
+simulator's IR model. Our odometry check showed that the robot under-reports
+distance: for a commanded 1.0~m drive, the tape gave 1.118~m, \texttt{/odom}
+1.007~m and the floor sensor 1.006~m, which is 11\% short. In the first
+session we ran the mission code unchanged (trials 1--5). For the second
+session we added two options, \texttt{--odom-scale}, a factor on the
+\texttt{/odom} distance, and \texttt{--front-stop}, the front IR range that
+counts as a contact (7~cm before), and ran one logged trial with a hand-tuned
+scale of 1.68 and a front stop of 0.18~m (trial~6).
+Table~\ref{team09:tab:real} lists all six trials. None of them stopped within
+0.35~m of the doorway center (0/6, Wilson 95\% interval 0--39\%).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{clrrrrc}
+\hline
+$k$ & Outcome & $t$ (s) & Bumps & Waits & Still (s) & Last estimate \\
+\hline
+1 & loop, aborted      & 240 & --  & --  & --  & (6.90, 7.08) \\
+2 & stuck in aisle     & 259 & 4   & 36  & 170 & (6.94, 4.93) \\
+3 & stuck near start   &  99 & 5   & 17  &  53 & (7.14, 8.21) \\
+4 & stuck in aisle     & 125 & 3   & 22  &  42 & (6.32, 5.04) \\
+5 & stuck in aisle     & 126 & 2   & 17  &  68 & (7.25, 5.24) \\
+\hline
+6 & STOP, $\sim$1~m off & 225 & 0  & 20  &  76 & ($-$0.09, 10.59) \\
+\hline
+\end{tabular}
+\caption{Real trials. 1--5: unchanged code; 6: odometry scale 1.68 and
+front stop 0.18~m. Waits: times the laptop got no IR or odometry for 0.5~s
+and stopped the robot. Still: seconds in which the estimate did not move
+although a motion was commanded. Trial~1 comes from a screen photo, so its
+counts are missing; the stop of trial~6 is judged from its video, not taped.}
+\label{team09:tab:real}
+\end{table}
+
+\paragraph{Failures on the robot.}
+Our first real trials failed mainly for two reasons. The real room is not
+exactly the simulated one (the chairs stand in slightly different places, 
+their thin legs are not modeled, and the tables' placements and sizes are not identical to the version of the room the robot was trained on), and the real sensors do not behave like the
+simulated ones (the IR readings were much weaker than the simulator's model,
+and the odometry was 11\% short).
+The learned plan itself carried over: in trials 2, 4 and 5 the robot drove
+0.6~m west, turned south, covered about 3.8~m by its odometry and turned west
+into the aisle, which is the same route as in simulation. Because of the
+11\% shortfall, it had really driven about 4.2~m, past the middle of the
+aisle, so it clipped chair and table legs (14 bumps over trials 2--5) and
+then stood still for 42--170~s, either blocked by a table foot under the
+bumper or waiting for commands lost on the Wi-Fi. Trial~3 hit a chair about
+1~m from the start and never got past it, and trial~1 repeated the two-cell
+loop of Set~C. Trial~6 was our best run: the robot followed the whole route
+without a single bump (south from the start, west along the aisle, north
+along the west wall, then west into the door), with 59 decisions, no
+unvisited state and two detours around obstacles the front IR found. It
+stopped with $P(\text{doorway}) = 1.0$ and an estimate at the doorway center,
+but the video shows the robot about 1~m from the doorway. The IR classes were
+\emph{none} in 98\% of its windows, and the belief only shrank from 0.18 to
+0.03~m along the west wall because particles that crossed into the mapped
+wall were thrown out. In other words, the filter became confident without
+any real evidence, and the hand-tuned scale (1.68, against the 1.11 we
+measured) made the estimate run ahead of the robot. In a later classroom
+demonstration with the same settings, the robot again completed the route
+and stopped about 1.2~m (4~ft) from the doorway. That run was not logged, so
+it is not in the table.
+
+\paragraph{Simulation vs.\ reality.}
+The mission that reached the door in 38/40 simulated trials (83--99\%) did
+not reach it in any of the six real ones, and the logs point to four causes.
+First, odometry: the real robot under-reports distance by 11\%, but the moves
+were learned with Gazebo's odometry, so the unchanged code overshot every
+long straight move, and the hand-tuned scale of trial~6 overcorrected.
+Second, perception: without a calibration, the IR classes stayed \emph{none}
+for all three groups in 31--98\% of the windows, so the filter had almost
+nothing to correct the odometry with. Third, the room: chairs pushed into the
+aisle and thin legs that the simulated chairs do not have caused contacts the
+map could not predict. Fourth, the link: the robot's access point dropped
+often enough that the 0.5~s watchdog fired 17--36 times per trial. Still,
+trial~6 and the demonstration show that the learned route fits the real room,
+because the robot can follow it from start to end. What is missing is good
+localization near the goal: using the measured odometry scale and a
+calibrated IR model, so that the belief is narrow because of real evidence
+and the stop lands inside the doorway.

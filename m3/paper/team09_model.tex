@@ -1,0 +1,88 @@
+\subsection{Our Model: Q-Learning on a Particle Belief with Bump Memory and a Slip-Aware Filter}
+\label{team09:sec:model}
+
+We started from the provided grid model, particle filter and executor (\ref{sec:common}) and changed three
+things: the move statistics the Q-table is trained on, how the particle filter handles contacts, and what the
+robot remembers after it bumps into something. Each change can be switched on with a command-line option
+(\texttt{--moves}, \texttt{--slip-aware}, \texttt{--bump-memory}); with the options off, our code runs exactly
+like the reference.
+
+\paragraph{Learning model.}
+We kept the states, actions and rewards of \texttt{Room206Nav} (\ref{sec:common}). A state is a 0.2\,m cell
+plus one of four headings, $s=(i,j,h)$, and an action $a=(d,k)$ turns the robot to direction $d$ and moves it
+$k\in\{1,2\}$ cells. The only values we changed are the move statistics. We measured them in Gazebo from the
+1\,919 macro-actions of our 40 reference trials. When told to move one cell, the robot moved 0, 1 or 2 cells
+with probabilities 0.058, 0.915 and 0.026 (the model assumes 0.015, 0.97 and 0.015). When told to move two
+cells, it moved 1, 2 or 3 cells with 0.051, 0.914 and 0.035 (model: 0.025, 0.95, 0.025), and it ended up one
+cell to the side 6\% of the time (model: 1\%). Since every one of these differs from the model by at least
+0.03, we retrained the table with the measured values and used that table in our final mission.
+
+\paragraph{Learning.}
+We used tabular Q-learning \cite{team09:watkins1992}:
+\begin{equation}
+Q(s,a) \leftarrow Q(s,a) + \alpha\,[\,r + \gamma \max_{a'} Q(s',a') - Q(s,a)\,],
+\label{team09:eq:q}
+\end{equation}
+where the target is just $r$ when the robot reaches the doorway. The table starts at zero, which is optimistic
+because every step costs something, so untried actions get explored. The robot picks a random action with
+probability $\epsilon$, which drops from 0.5 to 0.05 over the first 80\% of training. Every episode starts in a
+free cell within three cells of the marked start, facing a random direction, and ends after at most 200 actions.
+We kept $\alpha=0.2$ and $\gamma=1$: episodes always end, so we do not need discounting, and $\gamma=1$ makes
+the table prefer the cheapest route. We trained for 50\,000 episodes because the route to the door is about 60
+decisions long; with 2\,000 or 10\,000 episodes the learned policy reached the door in only 0 or 25 of 50
+tests. We trained five seeds and kept the median one, ranked by its return.
+
+\paragraph{Localization-aware training.}
+The table is trained knowing the robot's true cell, but on the robot it only gets the filter's guess, which is
+sometimes one cell off. We tried a training variant that imitates this: with probability
+$p_{\mathrm{loc}}=0.3$, the cell the policy sees, $\tilde{s}$, is shifted by one cell, along the heading 80\% of
+the time (most of the filter's error comes from how far the robot actually drove) and sideways 20\% of the time
+(slip). The robot still moves from its true cell, and Equation~\ref{team09:eq:q} is applied to $\tilde{s}$
+and $\tilde{s}'$. We only tested this variant inside the grid model (see Results).
+
+\paragraph{Estimated cell.}
+The policy acts on $\hat{s}$, the cell that holds the most particles. Our room model for the provided particle
+filter is the reference one: 1\,000 particles $(x,y,b)$, where $b$ is a heading bias; motion noise of 0.02\,m
+and 0.008\,rad per $\sqrt{\mathrm{m}}$ driven; and corrections from the IR classes of the three sensor groups
+($P(C\mid M)$) and from the side wall range ($\sigma=0.03$\,m).
+
+\paragraph{Slip-aware motion model.}
+In our reference trials the filter was too sure of itself: its error was larger than twice its RMS radius in
+44\% of the samples (64\% in the failed trials), when a well-calibrated belief should be around 2\%. The worst
+errors happened while the robot was pushing against a chair that is not on the map: the wheels keep turning,
+so the odometry reports motion that never happened. With \texttt{--slip-aware}, the robot counts as being in
+contact for 1\,s after a bump, or while its front IR reads under 0.07\,m. When a contact starts, every particle
+is nudged and picks its own slip fraction,
+\begin{equation}
+x_i,\,y_i \mathrel{+}= \mathcal{N}(0,\,0.05^2), \qquad k_i \sim \mathcal{U}(0,1),
+\label{team09:eq:kick}
+\end{equation}
+and for the rest of the contact a forward odometry step $\Delta s$ moves particle $i$ by
+$k_i\,\Delta s + \mathcal{N}(0,\,0.02^2|\Delta s|)$ instead of the full $\Delta s$. Each particle keeps the
+same $k_i$ for the whole contact, so the belief honestly spreads between ``the robot did not move'' and ``it
+moved all the way''. (If we drew a new $k_i$ at every odometry message, they would average out and every
+particle would move about $\Delta s/2$.)
+
+\paragraph{Execution.}
+The executor is the reference one. The robot takes $a=\arg\max_a Q(\hat{s},a)$; if the table was never updated
+in $\hat{s}$ (all values still zero), it takes the action toward the lowest cost-to-go $D$ instead. It drives
+to the center of the target cell with pure pursuit at up to 0.15\,m/s, holds the side IR range at 0.13\,m
+next to a mapped wall (the wall servo), backs up 6\,cm after any contact, and recognizes the door when the left
+wall ends while it is heading north.
+
+\paragraph{Bump memory.}
+Because the table always picks the same action for the same estimated cell, the reference robot kept hitting
+the same unmapped chair, up to 190 times in one trial. With \texttt{--bump-memory}, the robot remembers its
+bumps. After a side bump, it shifts its path 0.04\,m away from that side (at most 0.10\,m) for the next 0.6\,m;
+next to a wall, the wall servo then holds $\max(0.05,\;0.13-\sigma b)$\,m instead of 0.13\,m, where $b$ is
+the shift and $\sigma=\pm1$ for a wall on the left or right. After a front bump, the cell the robot was trying
+to enter (one cell ahead of $\hat{s}$) is marked as an obstacle, the free cells and $D$ are recomputed with
+\texttt{Room206Nav.update}, and any table action that would enter a marked cell is replaced by the action that
+is greedy on the new $D$. If the marked cells would cut the robot off from the door, all of them are cleared.
+
+\paragraph{Stopping rule.}
+The robot stops when $P(\text{doorway})\geq p^*$, where $P(\text{doorway})$ is the weight of the particles within
+0.25\,m of the door's center. Stopping in the wrong place fails the mission and means a full rerun, so we set
+$c_F = 200$\,s (our median trial time). Driving on when the robot is already in the doorway costs about two
+macro-actions and a door check, so we set $c_M = 50$\,s. Equation~1 of \ref{sec:common} then gives
+$p^* = c_F/(c_F + c_M) = 200/250 = 0.8$.

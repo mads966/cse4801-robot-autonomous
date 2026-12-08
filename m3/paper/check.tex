@@ -1,0 +1,40 @@
+%File: check.tex -- compile check of our two sections for the joint paper (Milestone 3E)
+\documentclass[letterpaper]{article}
+\usepackage{aaai}
+\usepackage{times}
+\usepackage{helvet}
+\usepackage{courier}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\frenchspacing
+\setlength{\pdfpagewidth}{8.5in}
+\setlength{\pdfpageheight}{11in}
+\pdfinfo{
+/Title (Milestone 3E: Learning to Reach the Door of Room 206 with a Create 3 by Q-Learning)
+/Author t}
+\setcounter{secnumdepth}{0}
+
+\begin{document}
+
+\title{Milestone 3E: Learning to Reach the Door of Room 206\\with a Create 3 by Q-Learning}
+\author{Neva Ildem, Madison Sujanani, \and Ivan Marriott\\
+Florida Institute of Technology\\
+Fall 2026
+}
+\nocopyright
+\maketitle
+
+% Stand-in for the common setup section, so that \ref{sec:common} resolves in this check.
+\section{Common Setup (written by the instructors)}
+\label{sec:common}
+Placeholder for the joint paper's common setup.
+
+\section{Team Sections}
+\input{team09_model}
+\input{team09_results}
+
+\nocite{team09:watkins1992}
+\bibliographystyle{aaai}
+\bibliography{team09}
+
+\end{document}
